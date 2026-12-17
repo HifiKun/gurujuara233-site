@@ -242,6 +242,9 @@ const JUDUL={dashboard:"Dashboard",perangkat:"Perangkat Pembelajaran",lkpd:"LKPD
 jadwal:"Jadwal & Penilaian",admin:"Administrasi",laporan:"Laporan",pengaturan:"Pengaturan"};
 let NAVKEY="dashboard";
 let TOKEN=localStorage.getItem("gj_token")||"", USER=null, DEMO=false, PAGE="dashboard";
+/* Nomor urut render halaman: tiap pindah menu menaikkannya, sehingga hasil
+   render async yang selesai belakangan (basi) tidak menimpa halaman aktif. */
+let RENDER_SEQ=0;
 
 /* ---------- API: /api proxy (seperti Pejuang Subuh), fallback demo lokal ---------- */
 async function apiRaw(fn,...args){
@@ -506,7 +509,7 @@ function go(p,anchor){PAGE=p;
     if(m){NAVKEY=m.key;renderNav();}}
   const fn=({dashboard:pgDashboard,perangkat:pgPerangkat,lkpd:pgLKPD,jadwal:pgJadwal,admin:pgAdmin,
     laporan:pgLaporan,pengaturan:pgPengaturan})[p];
-  const r=fn();
+  const r=fn(++RENDER_SEQ);
   if(anchor){const gulir=()=>{const el=document.getElementById(anchor);
     if(el)el.scrollIntoView({behavior:"smooth",block:"start"})};
     if(r&&r.then)r.then(()=>setTimeout(gulir,60));else setTimeout(gulir,60);}
@@ -522,13 +525,15 @@ if(localStorage.getItem("gj_tema")==="gelap")document.addEventListener("DOMConte
   document.body.classList.add("gelap");const b=$("temaBtn");if(b)b.textContent="☀️";});
 const kelasOpts=sel=>CLASSES.map(c=>`<option ${c===sel?"selected":""}>${c}</option>`).join("");
 
-async function pgDashboard(){
+async function pgDashboard(seq){
+  seq=seq??++RENDER_SEQ;
   const now=new Date(),bulan=now.toISOString().slice(0,7),tgl=now.getDate();
   const [d,jadwal,siswaPerKelas,gridPerKelas]=await Promise.all([
     api("dashboard",TOKEN),
     api("list",TOKEN,"Jadwal").catch(()=>[]),
     Promise.all(CLASSES.map(k=>api("listSiswa",TOKEN,k).catch(()=>[]))),
     Promise.all(CLASSES.map(k=>api("getAbsensiGrid",TOKEN,k,bulan).catch(()=>({data:{}}))))]);
+  if(seq!==RENDER_SEQ)return; /* sudah pindah halaman: abaikan render basi */
   const totalSiswa=siswaPerKelas.reduce((a,x)=>a+x.length,0);
   const mapel=new Set(jadwal.map(j=>String(j.mapel||"").trim()).filter(Boolean)).size;
   let hadir=0,terisi=0;
@@ -661,8 +666,10 @@ Catatan guru: ..................................................................
   return head+(isi[jenis]||umum)+
     `\n\nMengetahui,\nKepala Sekolah\t\t\tGuru Kelas/Mapel\n\nPATMAWATI, S.Hi.,M.Si.\t\t${USER.nama}`;
 }
-async function pgPerangkat(){
+async function pgPerangkat(seq){
+  seq=seq??++RENDER_SEQ;
   const docs=await api("list",TOKEN,"Dokumen");
+  if(seq!==RENDER_SEQ)return;
   $("page").innerHTML=`<div class="card"><h3>Buat Perangkat Pembelajaran</h3>
   <div class="col2"><div><label>Jenis Dokumen</label>
   <select id="dJenis" onchange="toggleAlokasi()">${JENIS.map(j=>`<option>${j}</option>`).join("")}</select></div>
@@ -732,8 +739,10 @@ function linkSiswa(kode){
   const dasar=location.protocol==="file:"?"https://gurujuara233.pages.dev/":location.origin+location.pathname;
   return dasar+"?lkpd="+encodeURIComponent(kode);
 }
-async function pgLKPD(){
+async function pgLKPD(seq){
+  seq=seq??++RENDER_SEQ;
   const daftar=await api("listLKPD",TOKEN);
+  if(seq!==RENDER_SEQ)return;
   $("page").innerHTML=`<div class="card"><h3>LKPD Interaktif Saya</h3>
   <p class="muted">Buat LKPD yang dikerjakan siswa langsung di HP/laptop lewat link, tanpa login.
   Nilai dihitung otomatis dan hasilnya tersimpan di sini.</p>
@@ -760,7 +769,9 @@ async function hapusLKPD(id){
   await api("deleteLKPD",TOKEN,id);pgLKPD();
 }
 async function lihatHasilLKPD(kode,judul){
+  const seq=++RENDER_SEQ;
   const hasil=await api("listHasilLKPD",TOKEN,kode);
+  if(seq!==RENDER_SEQ)return;
   $("page").innerHTML=`<div class="card"><h3>Hasil Siswa — ${esc(judul)}</h3>
   <p class="muted">Kode LKPD: <span class="chip">${esc(kode)}</span> · Link siswa: ${esc(linkSiswa(kode))}</p>
   <p class="row"><button class="btn2" onclick="pgLKPD()">⬅ Kembali</button>
@@ -780,6 +791,7 @@ function soalBaru(tipe){
   return{tipe:"bs",pertanyaan:"",kunci:"Benar",poin:10};
 }
 function buatLKPD(){
+  ++RENDER_SEQ;
   lkpdSoal=[soalBaru("pg")];
   $("page").innerHTML=`<div class="card"><h3>Buat LKPD Interaktif</h3>
   <label>Judul LKPD</label><input id="lkJudul" placeholder="mis. LKPD Fotosintesis">
@@ -942,8 +954,10 @@ function renderHasilSiswa(nama,h){
 }
 
 /* ---------- Jadwal & Penilaian ---------- */
-async function pgJadwal(){
+async function pgJadwal(seq){
+  seq=seq??++RENDER_SEQ;
   const [jadwal,nilai]=await Promise.all([api("list",TOKEN,"Jadwal"),api("list",TOKEN,"Nilai")]);
+  if(seq!==RENDER_SEQ)return;
   $("page").innerHTML=`<div class="card" id="secJadwal"><h3>Jadwal Pelajaran</h3>
   <div class="col2"><div><label>Kelas</label><select id="jKelas">${kelasOpts()}</select></div>
   <div><label>Hari</label><select id="jHari">${["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"].map(h=>`<option>${h}</option>`).join("")}</select></div>
@@ -974,8 +988,10 @@ let absState={kelas:"1",bulan:"",siswa:[],data:{},libur:{}};
 let rekapState={mode:"bulan",bulan:"",kelas:"",semester:"1",ta:"",hasil:null,judul:""};
 const NAMA_BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
   "September","Oktober","November","Desember"];
-async function pgAdmin(){
+async function pgAdmin(seq){
+  seq=seq??++RENDER_SEQ;
   const ag=await api("list",TOKEN,"Agenda");
+  if(seq!==RENDER_SEQ)return;
   const today=new Date().toISOString().slice(0,10);
   if(!absState.bulan)absState.bulan=today.slice(0,7);
   if(!rekapState.bulan)rekapState.bulan=absState.bulan;
@@ -1053,17 +1069,20 @@ function normalLibur(libur){
   return out;
 }
 async function muatAbsensi(){
+  const seq=RENDER_SEQ,kelas=absState.kelas,bulan=absState.bulan;
+  if(!$("absWrap"))return;
   $("absWrap").innerHTML='<p class="muted">Memuat daftar siswa...</p>';
   try{
     const [siswa,grid]=await Promise.all([
-      api("listSiswa",TOKEN,absState.kelas),
-      api("getAbsensiGrid",TOKEN,absState.kelas,absState.bulan)]);
+      api("listSiswa",TOKEN,kelas),
+      api("getAbsensiGrid",TOKEN,kelas,bulan)]);
+    if(seq!==RENDER_SEQ||kelas!==absState.kelas||bulan!==absState.bulan||!$("absWrap"))return;
     absState.siswa=siswa;absState.data=grid.data||{};
     absState.libur=normalLibur(grid.libur);
     renderAbsensi();
-    $("absInfo").textContent=grid.updated?"Terakhir disimpan: "+
+    if($("absInfo"))$("absInfo").textContent=grid.updated?"Terakhir disimpan: "+
       String(grid.updated).slice(0,16).replace("T"," "):"Belum ada isian tersimpan untuk bulan ini.";
-  }catch(e){$("absWrap").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+'</p>'}
+  }catch(e){if(seq===RENDER_SEQ&&$("absWrap"))$("absWrap").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+'</p>'}
 }
 function renderAbsensi(){
   const [th,bl]=absState.bulan.split("-").map(Number);
@@ -1234,12 +1253,14 @@ function tabelRekapSiswa(k){
   <p class="muted">Baris merah muda: siswa dengan A (tanpa keterangan) 3 kali atau lebih.</p>`;
 }
 async function muatRekap(){
+  const seq=RENDER_SEQ;
   const wrap=$("rekapWrap");if(!wrap)return;
   wrap.innerHTML='<p class="muted">Menghitung rekap...</p>';
   try{
     const {list,judul}=bulanRekap();
     rekapState.judul=judul;
     const hasil=await api("rekapAbsensi",TOKEN,list,rekapState.kelas);
+    if(seq!==RENDER_SEQ||!document.body.contains(wrap))return;
     rekapState.hasil=hasil;
     const cakupan=rekapState.kelas==="semua"?"Semua Kelas":"Kelas "+rekapState.kelas;
     wrap.innerHTML=`<div class="kopRekap"><h3>REKAP ABSENSI SISWA</h3>
@@ -1247,7 +1268,7 @@ async function muatRekap(){
     <div class="muted">UPT SDN 233 Ussu · Kabupaten Luwu Timur</div></div>
     ${tabelRekapKelas(hasil)}
     ${hasil.perKelas.map(tabelRekapSiswa).join("")}`;
-  }catch(e){wrap.innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+'</p>'}
+  }catch(e){if(seq===RENDER_SEQ&&document.body.contains(wrap))wrap.innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+'</p>'}
 }
 function cetakRekap(){
   if(!rekapState.hasil){alert("Tampilkan rekap dulu sebelum mencetak.");return}
@@ -1295,10 +1316,12 @@ function cetakRekap(){
 }
 
 /* ---------- Laporan ---------- */
-async function pgLaporan(){
+async function pgLaporan(seq){
+  seq=seq??++RENDER_SEQ;
   const bulanIni=new Date().toISOString().slice(0,7);
   const [d,guru,rekap]=await Promise.all([api("dashboard",TOKEN),api("listGuru",TOKEN),
     api("rekapAbsensi",TOKEN,[bulanIni],"semua").catch(()=>null)]);
+  if(seq!==RENDER_SEQ)return;
   $("page").innerHTML=`<div class="card"><h3>Laporan Administrasi Guru</h3>
   <p><b>UPT SDN 233 Ussu</b> · Kabupaten Luwu Timur<br>
   Kepala Sekolah: PATMAWATI, S.Hi.,M.Si.<br>Email: sdn233ussumalili@gmail.com</p>
@@ -1314,8 +1337,10 @@ async function pgLaporan(){
 }
 
 /* ---------- Pengaturan ---------- */
-async function pgPengaturan(){
+async function pgPengaturan(seq){
+  seq=seq??++RENDER_SEQ;
   const [p,guru]=await Promise.all([api("getPengaturan",TOKEN),api("listGuru",TOKEN)]);
+  if(seq!==RENDER_SEQ)return;
   const admin=USER.role==="admin";
   $("page").innerHTML=`
   <div class="card"><h3>Data Sekolah</h3>
