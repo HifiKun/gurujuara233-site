@@ -254,7 +254,7 @@ async function apiRaw(fn,...args){
       if(!j.ok) throw new Error(j.error);
       return j.data;
     }catch(e){
-      if(fn==="login" && /salah/i.test(e.message)) throw e;
+      if(e.message && !/Failed to fetch|NetworkError|Load failed/i.test(e.message)) throw e;
       // Mode demo HANYA untuk preview lokal, tidak pernah di situs online.
       if(location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname)){
         DEMO=true; demoInfo();
