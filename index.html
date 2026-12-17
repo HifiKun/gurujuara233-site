@@ -64,6 +64,12 @@ input.st-H{background:#dcfce7;color:#166534}input.st-S{background:#fef9c3;color:
 input.st-I{background:#dbeafe;color:#1e40af}input.st-A{background:#fee2e2;color:#991b1b}
 table.absen td.total{font-weight:800;min-width:34px;background:#f8fafc}
 .legenda span{display:inline-block;border-radius:6px;padding:2px 9px;font-weight:800;margin-right:6px}
+
+table.rekap{border-collapse:collapse}table.rekap th,table.rekap td{border:1px solid #cfded4;padding:6px 8px;text-align:center}
+table.rekap thead th{background:#dcfce7;color:#14532d}
+table.rekap td.namaSiswa{text-align:left;font-weight:600}
+table.rekap tr.alpaBanyak td{background:#fee2e2}
+.kopRekap{text-align:center;margin-bottom:10px}.kopRekap h3{margin:2px 0;color:#14532d}
 @media print{@page{size:landscape}.absWrap{overflow:visible;max-height:none;border:0}
 table.absen{font-size:10px}input.selAbs{width:22px;height:20px;border:0;font-size:11px}
 #main{max-width:none}}
@@ -126,7 +132,7 @@ async function apiRaw(fn,...args){
 
 /* Cache baca: klik menu tampil seketika dari cache, data segar diambil di latar. */
 const CACHE={};
-const READ_FNS=["dashboard","list","listGuru","getPengaturan","listLKPD","listHasilLKPD","listSiswa","getAbsensiGrid"];
+const READ_FNS=["dashboard","list","listGuru","getPengaturan","listLKPD","listHasilLKPD","listSiswa","getAbsensiGrid","rekapAbsensi"];
 async function api(fn,...args){
   const key=fn+":"+args.slice(1).join(":");
   if(READ_FNS.includes(fn)&&CACHE[key]!==undefined){
@@ -152,12 +158,24 @@ const DEMO_SEED={Guru:[
    return{id:"g"+(i+1),nama:n,jabatan:j,username:"",password:"",role:"guru"}})],
  Dokumen:[],Jadwal:[],Nilai:[],Absensi:[],Agenda:[],LKPD:[],HasilLKPD:[],
  Siswa:CLASSES.flatMap(k=>[1,2,3,4,5,6].map(i=>({id:"demo-"+k+"-"+i,kelas:k,
-   nama:"SISWA CONTOH "+i+" KELAS "+k,lp:i%2?"L":"P",nipd:"",nisn:""}))),
- AbsensiGrid:[],
+   nama:"SISWA CONTOH "+i+" KELAS "+k,lp:i%2?"L":"P",
+   nipd:String(i).padStart(3,"0")+"2025",nisn:"3188"+String(100000+i*137)}))),
+ AbsensiGrid:(()=>{const now=new Date(),out=[];
+   [0,1].forEach(off=>{const d=new Date(now.getFullYear(),now.getMonth()-off,1);
+     const bulan=d.toISOString().slice(0,7),jml=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+     CLASSES.forEach(k=>{const data={};
+       [1,2,3,4,5,6].forEach(i=>{const per={};
+         for(let tgl=1;tgl<=jml;tgl++){const hari=new Date(d.getFullYear(),d.getMonth(),tgl).getDay();
+           if(hari===0||hari===6||tgl===25)continue;
+           per[tgl]=(i===2&&tgl%7===0)?"S":(i===3&&tgl%9===0)?"I":
+             (i===4&&[3,10,17,24].includes(tgl))?"A":"H";}
+         data["demo-"+k+"-"+i]=per;});
+       out.push({kelas:k,bulan,data,libur:{25:"nasional"}});});});
+   return out})(),
  Pengaturan:{sekolah:"UPT SDN 233 Ussu",kabupaten:"Kabupaten Luwu Timur",
    kepala:"PATMAWATI, S.Hi.,M.Si.",email:"sdn233ussumalili@gmail.com"}};
 function db(){try{const d=JSON.parse(localStorage.getItem("gj_demo"))||structuredClone(DEMO_SEED);
-  d.LKPD=d.LKPD||[];d.HasilLKPD=d.HasilLKPD||[];d.Siswa=d.Siswa||structuredClone(DEMO_SEED.Siswa);d.AbsensiGrid=d.AbsensiGrid||[];return d}
+  d.LKPD=d.LKPD||[];d.HasilLKPD=d.HasilLKPD||[];d.Siswa=d.Siswa||structuredClone(DEMO_SEED.Siswa);d.AbsensiGrid=(d.AbsensiGrid&&d.AbsensiGrid.length)?d.AbsensiGrid:structuredClone(DEMO_SEED.AbsensiGrid);return d}
   catch(e){return structuredClone(DEMO_SEED)}}
 function dbSave(d){localStorage.setItem("gj_demo",JSON.stringify(d))}
 function pub(g){return{id:g.id,nama:g.nama,jabatan:g.jabatan,username:g.username,role:g.role,punyaAkun:!!g.username}}
@@ -208,6 +226,40 @@ async function demoApi(fn,...a){
       const r=d.AbsensiGrid.find(x=>String(x.kelas)===String(a[1])&&x.bulan===a[2]);
       if(r){r.data=a[3];r.libur=a[4]}else d.AbsensiGrid.push({kelas:a[1],bulan:a[2],data:a[3],libur:a[4]});
       save();return{tersimpan:true}}
+
+    case "rekapAbsensi":{me();d.Siswa=d.Siswa||[];d.AbsensiGrid=d.AbsensiGrid||[];
+      const bulanList=(Array.isArray(a[1])?a[1]:[a[1]]).map(String);
+      const cakupan=(!a[2]||a[2]==="semua")?CLASSES:[String(a[2])];
+      const persen=(h,total)=>total?Math.round(h/total*1000)/10:null;
+      const perKelas=cakupan.map(k=>{
+        const siswaKelas=d.Siswa.filter(x=>String(x.kelas)===k)
+          .sort((x,y)=>String(x.nama).localeCompare(String(y.nama),"id"));
+        const tot={S:0,I:0,A:0,H:0},perSiswa={},hariTerisi={};
+        siswaKelas.forEach(s=>perSiswa[s.id]={id:s.id,nipd:String(s.nipd||""),
+          nisn:String(s.nisn||""),nama:s.nama,lp:s.lp||"",kelas:k,S:0,I:0,A:0,H:0});
+        d.AbsensiGrid.filter(g=>String(g.kelas)===k&&bulanList.includes(String(g.bulan)))
+          .forEach(g=>{const libur=normalLibur(g.libur);
+            const th=Number(String(g.bulan).slice(0,4)),bl=Number(String(g.bulan).slice(5,7));
+            Object.keys(g.data||{}).forEach(id=>{if(!perSiswa[id])return;
+              Object.keys(g.data[id]||{}).forEach(tgl=>{const dd=Number(tgl);
+                const v=String(g.data[id][tgl]||"").toUpperCase();
+                if(!["H","S","I","A"].includes(v))return;
+                const hari=new Date(th,bl-1,dd).getDay();
+                if(hari===0||hari===6||libur[dd])return;
+                perSiswa[id][v]++;tot[v]++;hariTerisi[g.bulan+"-"+dd]=1;});});});
+        const daftar=siswaKelas.map(s=>{const r=perSiswa[s.id];
+          r.total=r.H+r.S+r.I+r.A;r.persenHadir=persen(r.H,r.total);return r});
+        const totalKelas=tot.H+tot.S+tot.I+tot.A;
+        return{kelas:k,jumlahSiswa:siswaKelas.length,
+          hariEfektif:Object.keys(hariTerisi).length,
+          S:tot.S,I:tot.I,A:tot.A,H:tot.H,total:totalKelas,
+          persenHadir:persen(tot.H,totalKelas),siswa:daftar};});
+      const grand={S:0,I:0,A:0,H:0,jumlahSiswa:0};
+      perKelas.forEach(k=>{grand.S+=k.S;grand.I+=k.I;grand.A+=k.A;grand.H+=k.H;
+        grand.jumlahSiswa+=k.jumlahSiswa});
+      grand.total=grand.H+grand.S+grand.I+grand.A;
+      grand.persenHadir=persen(grand.H,grand.total);
+      return{bulanList,kelas:cakupan.length===1?cakupan[0]:"semua",perKelas,total:grand}}
     case "listLKPD":{const g=me();d.LKPD=d.LKPD||[];
       return d.LKPD.filter(x=>g.role==="admin"||x.owner===g.username)
         .map(x=>({id:x.id,kode:x.kode,owner:x.owner,judul:x.judul,kelas:x.kelas,mapel:x.mapel,
@@ -674,12 +726,18 @@ async function simpanBaris(kind,obj,page){await api("save",TOKEN,kind,obj);go(pa
 
 /* ---------- Administrasi: Absensi kotak-kotak + Agenda ---------- */
 let absState={kelas:"1",bulan:"",siswa:[],data:{},libur:{}};
+let rekapState={mode:"bulan",bulan:"",kelas:"",semester:"1",ta:"",hasil:null,judul:""};
 const NAMA_BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
   "September","Oktober","November","Desember"];
 async function pgAdmin(){
   const ag=await api("list",TOKEN,"Agenda");
   const today=new Date().toISOString().slice(0,10);
   if(!absState.bulan)absState.bulan=today.slice(0,7);
+  if(!rekapState.bulan)rekapState.bulan=absState.bulan;
+  if(!rekapState.kelas)rekapState.kelas=absState.kelas;
+  if(!rekapState.ta){const [yy,mm]=absState.bulan.split("-").map(Number);
+    rekapState.ta=mm>=7?yy+"/"+(yy+1):(yy-1)+"/"+yy;
+    rekapState.semester=mm>=7?"1":"2";}
   const admin=USER.role==="admin";
   $("page").innerHTML=`<div class="card"><h3>Absensi Siswa</h3>
   <p class="muted">Ketik di kotak tanggal: <b>H</b> hadir, <b>S</b> sakit, <b>I</b> izin,
@@ -710,6 +768,28 @@ async function pgAdmin(){
   <p class="row no-print"><button class="btn2" onclick="simpanSiswa()">Simpan Siswa</button>
   <button class="btn2" onclick="batalSiswa()">Batal / Baru</button></p>`:""}
   </div>
+
+  <div class="card"><h3>Rekap Absensi</h3>
+  <div class="col2 no-print">
+  <div><label>Jenis Rekap</label><select id="rkMode" onchange="rekapState.mode=this.value;pgAdmin()">
+  <option value="bulan" ${rekapState.mode==="bulan"?"selected":""}>Bulanan</option>
+  <option value="semester" ${rekapState.mode==="semester"?"selected":""}>Semester</option></select></div>
+  <div><label>Cakupan Kelas</label><select id="rkKelas" onchange="rekapState.kelas=this.value">
+  <option value="semua" ${rekapState.kelas==="semua"?"selected":""}>Semua Kelas</option>
+  ${CLASSES.map(k=>`<option ${rekapState.kelas===k?"selected":""}>${k}</option>`).join("")}</select></div>
+  ${rekapState.mode==="bulan"
+    ?`<div><label>Bulan Rekap</label><input id="rkBulan" type="month" value="${rekapState.bulan}"
+      onchange="rekapState.bulan=this.value"></div>`
+    :`<div><label>Semester</label><select id="rkSemester" onchange="rekapState.semester=this.value">
+      <option value="1" ${rekapState.semester==="1"?"selected":""}>Semester 1 (Juli-Desember)</option>
+      <option value="2" ${rekapState.semester==="2"?"selected":""}>Semester 2 (Januari-Juni)</option></select></div>
+      <div><label>Tahun Ajaran</label><input id="rkTA" value="${esc(rekapState.ta)}"
+      placeholder="mis. 2026/2027" onchange="rekapState.ta=this.value"></div>`}
+  </div>
+  <p class="row no-print"><button class="btn" onclick="muatRekap()">Tampilkan Rekap</button>
+  <button class="btn2" onclick="cetakRekap()">🖨️ Cetak Rekap</button></p>
+  <div id="rekapWrap"><p class="muted">Klik Tampilkan Rekap untuk melihat rekap absensi.</p></div>
+  </div>
   <div class="card no-print"><h3>Agenda Mengajar Harian</h3>
   <div class="col2"><div><label>Tanggal</label><input id="gTgl" type="date" value="${today}"></div>
   <div><label>Kelas</label><select id="gKelas">${kelasOpts()}</select></div>
@@ -717,7 +797,7 @@ async function pgAdmin(){
   <div><label>Materi yang Diajarkan</label><input id="gMateri"></div></div>
   <p><button class="btn" onclick="simpanBaris('Agenda',{tanggal:$('gTgl').value,kelas:$('gKelas').value,mapel:$('gMapel').value,materi:$('gMateri').value},'admin')">Simpan Agenda</button></p>
   ${tabel(ag,["tanggal","kelas","mapel","materi"],["Tanggal","Kelas","Mapel","Materi"],"Agenda","admin")}</div>`;
-  muatAbsensi();
+  muatAbsensi();muatRekap();
 }
 function normalLibur(libur){
   const out={};
@@ -865,9 +945,115 @@ async function hapusSiswa(id){
   await api("deleteSiswa",TOKEN,id);muatAbsensi();
 }
 
+
+/* ---------- Rekap Absensi ---------- */
+function bulanRekap(){
+  if(rekapState.mode==="bulan")
+    return{list:[rekapState.bulan],
+      judul:"Bulan "+NAMA_BULAN[Number(rekapState.bulan.slice(5,7))-1]+" "+
+        rekapState.bulan.slice(0,4)};
+  const awal=Number(String(rekapState.ta).slice(0,4))||new Date().getFullYear();
+  const list=rekapState.semester==="1"
+    ?[7,8,9,10,11,12].map(m=>awal+"-"+String(m).padStart(2,"0"))
+    :[1,2,3,4,5,6].map(m=>(awal+1)+"-"+String(m).padStart(2,"0"));
+  return{list,judul:"Semester "+rekapState.semester+" Tahun Ajaran "+rekapState.ta};
+}
+const fmtPersen=v=>v===null||v===undefined?"-":String(v).replace(".",",")+"%";
+function tabelRekapKelas(hasil){
+  return `<h4>Rekap per Kelas</h4><div class="absWrap"><table class="rekap"><thead>
+  <tr><th>Kelas</th><th>Jumlah Siswa</th><th>Hari Efektif</th>
+  <th>S</th><th>I</th><th>A</th><th>H</th><th>% Kehadiran</th></tr></thead><tbody>
+  ${hasil.perKelas.map(k=>`<tr><td><b>${esc(k.kelas)}</b></td><td>${k.jumlahSiswa}</td>
+    <td>${k.hariEfektif}</td><td>${k.S}</td><td>${k.I}</td><td>${k.A}</td><td>${k.H}</td>
+    <td><b>${fmtPersen(k.persenHadir)}</b></td></tr>`).join("")}
+  <tr><td><b>JUMLAH</b></td><td><b>${hasil.total.jumlahSiswa}</b></td><td>-</td>
+  <td><b>${hasil.total.S}</b></td><td><b>${hasil.total.I}</b></td>
+  <td><b>${hasil.total.A}</b></td><td><b>${hasil.total.H}</b></td>
+  <td><b>${fmtPersen(hasil.total.persenHadir)}</b></td></tr>
+  </tbody></table></div>`;
+}
+function tabelRekapSiswa(k){
+  return `<h4>Rekap per Siswa · Kelas ${esc(k.kelas)}</h4>
+  <div class="absWrap"><table class="rekap"><thead>
+  <tr><th rowspan="2">NO</th><th rowspan="2">NIPD</th><th rowspan="2">NISN</th>
+  <th rowspan="2">NAMA SISWA</th><th rowspan="2">L/P</th><th colspan="4">KET</th>
+  <th rowspan="2">% Hadir</th></tr>
+  <tr><th>S</th><th>I</th><th>A</th><th>H</th></tr></thead><tbody>
+  ${k.siswa.map((s,i)=>`<tr class="${s.A>=3?"alpaBanyak":""}"><td>${i+1}</td>
+    <td>${esc(s.nipd||"")}</td><td>${esc(s.nisn||"")}</td>
+    <td class="namaSiswa">${esc(s.nama)}</td><td>${esc(s.lp||"")}</td>
+    <td>${s.S}</td><td>${s.I}</td><td>${s.A}</td><td>${s.H}</td>
+    <td>${fmtPersen(s.persenHadir)}</td></tr>`).join("")||
+    '<tr><td colspan="10" class="muted">Belum ada siswa.</td></tr>'}
+  </tbody></table></div>
+  <p class="muted">Baris merah muda: siswa dengan A (tanpa keterangan) 3 kali atau lebih.</p>`;
+}
+async function muatRekap(){
+  const wrap=$("rekapWrap");if(!wrap)return;
+  wrap.innerHTML='<p class="muted">Menghitung rekap...</p>';
+  try{
+    const {list,judul}=bulanRekap();
+    rekapState.judul=judul;
+    const hasil=await api("rekapAbsensi",TOKEN,list,rekapState.kelas);
+    rekapState.hasil=hasil;
+    const cakupan=rekapState.kelas==="semua"?"Semua Kelas":"Kelas "+rekapState.kelas;
+    wrap.innerHTML=`<div class="kopRekap"><h3>REKAP ABSENSI SISWA</h3>
+    <div><b>${esc(judul)} · ${esc(cakupan)}</b></div>
+    <div class="muted">UPT SDN 233 Ussu · Kabupaten Luwu Timur</div></div>
+    ${tabelRekapKelas(hasil)}
+    ${hasil.perKelas.map(tabelRekapSiswa).join("")}`;
+  }catch(e){wrap.innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+'</p>'}
+}
+function cetakRekap(){
+  if(!rekapState.hasil){alert("Tampilkan rekap dulu sebelum mencetak.");return}
+  const hasil=rekapState.hasil;
+  const cakupan=rekapState.kelas==="semua"?"Semua Kelas":"Kelas "+rekapState.kelas;
+  const w=window.open("","_blank");
+  if(!w){alert("Popup cetak terblokir browser. Izinkan popup lalu coba lagi.");return}
+  w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+  <title>Rekap Absensi ${esc(rekapState.judul)}</title><style>
+  @page{size:landscape;margin:12mm}
+  body{font-family:"Segoe UI",Arial,sans-serif;color:#111;font-size:12px}
+  .kop{text-align:center;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:12px}
+  .kop h2,.kop h3{margin:2px 0}.kop .sekolah{font-size:18px;font-weight:800}
+  table{width:100%;border-collapse:collapse;margin:8px 0 16px}
+  th,td{border:1px solid #333;padding:4px 6px;text-align:center}
+  thead th{background:#e5e7eb}td.nama{text-align:left}
+  tr.alpa td{background:#fee2e2}
+  .ttd{margin-top:28px;display:flex;justify-content:flex-end}
+  .ttd div{text-align:center;width:280px}.ttd .nama{margin-top:64px;font-weight:800;text-decoration:underline}
+  </style></head><body>
+  <div class="kop"><div class="sekolah">UPT SDN 233 USSU</div>
+  <div>Kabupaten Luwu Timur</div>
+  <h3>REKAP ABSENSI SISWA</h3>
+  <div><b>${esc(rekapState.judul)} · ${esc(cakupan)}</b></div></div>
+  <h4>Rekap per Kelas</h4>
+  <table><thead><tr><th>Kelas</th><th>Jumlah Siswa</th><th>Hari Efektif</th>
+  <th>S</th><th>I</th><th>A</th><th>H</th><th>% Kehadiran</th></tr></thead><tbody>
+  ${hasil.perKelas.map(k=>`<tr><td>${esc(k.kelas)}</td><td>${k.jumlahSiswa}</td>
+    <td>${k.hariEfektif}</td><td>${k.S}</td><td>${k.I}</td><td>${k.A}</td><td>${k.H}</td>
+    <td>${fmtPersen(k.persenHadir)}</td></tr>`).join("")}
+  </tbody></table>
+  ${hasil.perKelas.map(k=>`<h4>Rekap per Siswa · Kelas ${esc(k.kelas)}</h4>
+  <table><thead><tr><th rowspan="2">NO</th><th rowspan="2">NIPD</th><th rowspan="2">NISN</th>
+  <th rowspan="2">NAMA SISWA</th><th rowspan="2">L/P</th><th colspan="4">KET</th>
+  <th rowspan="2">% Hadir</th></tr><tr><th>S</th><th>I</th><th>A</th><th>H</th></tr></thead>
+  <tbody>${k.siswa.map((s,i)=>`<tr class="${s.A>=3?"alpa":""}"><td>${i+1}</td>
+    <td>${esc(s.nipd||"")}</td><td>${esc(s.nisn||"")}</td><td class="nama">${esc(s.nama)}</td>
+    <td>${esc(s.lp||"")}</td><td>${s.S}</td><td>${s.I}</td><td>${s.A}</td><td>${s.H}</td>
+    <td>${fmtPersen(s.persenHadir)}</td></tr>`).join("")}</tbody></table>`).join("")}
+  <div class="ttd"><div>Ussu, ${new Date().toLocaleDateString("id-ID",
+    {day:"numeric",month:"long",year:"numeric"})}<br>Kepala Sekolah
+    <div class="nama">PATMAWATI, S.Hi.,M.Si.</div></div></div>
+  </body></html>`);
+  w.document.close();w.focus();w.print();
+}
+
 /* ---------- Laporan ---------- */
 async function pgLaporan(){
-  const [d,guru]=await Promise.all([api("dashboard",TOKEN),api("listGuru",TOKEN)]);
+  const bulanIni=new Date().toISOString().slice(0,7);
+  const [d,guru,rekap]=await Promise.all([api("dashboard",TOKEN),api("listGuru",TOKEN),
+    api("rekapAbsensi",TOKEN,[bulanIni],"semua").catch(()=>null)]);
   $("page").innerHTML=`<div class="card"><h3>Laporan Administrasi Guru</h3>
   <p><b>UPT SDN 233 Ussu</b> · Kabupaten Luwu Timur<br>
   Kepala Sekolah: PATMAWATI, S.Hi.,M.Si.<br>Email: sdn233ussumalili@gmail.com</p>
@@ -876,6 +1062,9 @@ async function pgLaporan(){
      ["Data nilai",d.nilai],["Catatan absensi",d.absensi],["Agenda mengajar",d.agenda]]
     .map(([t,n])=>`<tr><td>${t}</td><td>${n}</td></tr>`).join("")}</table>
   <h4>Daftar Guru</h4><ol>${guru.map(g=>`<li>${esc(g.nama)} — ${esc(g.jabatan)}</li>`).join("")}</ol>
+  ${rekap?`<h4>Ringkasan Rekap Absensi Bulan ${NAMA_BULAN[Number(bulanIni.slice(5,7))-1]} ${bulanIni.slice(0,4)}</h4>
+  ${tabelRekapKelas(rekap)}
+  <p class="muted">Rekap lengkap per siswa dan per semester ada di menu Administrasi.</p>`:""}
   <p class="no-print"><button class="btn" onclick="window.print()">Cetak / PDF Laporan</button></p></div>`;
 }
 
