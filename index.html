@@ -288,7 +288,7 @@ async function pgPerangkat(){
   <div><label>Mata Pelajaran</label><input id="dMapel" placeholder="mis. IPAS"></div>
   <div id="alokasiWrap"><label>Alokasi Waktu</label><input id="dAlokasi" placeholder="mis. 2 x 35 menit"></div></div>
   <label>Materi / Topik</label><input id="dMateri" placeholder="mis. Fotosintesis">
-  <p><button class="btn" onclick="buatDoc()">Buat Dokumen</button></p>
+  <p class="row"><button class="btn" onclick="buatDocAI()">✨ Buat dengan AI Gemini</button><button class="btn2" onclick="buatDoc()">Buat dari Templat</button></p>
   <div id="docOut"></div></div>
   <div class="card"><h3>Riwayat Dokumen Saya</h3>
   ${docs.length?`<table><tr><th>Jenis</th><th>Kelas/Mapel</th><th>Materi</th><th></th></tr>
@@ -304,6 +304,23 @@ function toggleAlokasi(){
   $("alokasiWrap").style.display=tanpaAlokasi.includes($("dJenis").value)?"none":"";
 }
 let lastDoc=null;
+
+async function buatDocAI(){
+  const jenis=$("dJenis").value,kelas=$("dKelas").value,mapel=$("dMapel").value||"-",
+        materi=$("dMateri").value||"-",alokasi=$("dAlokasi").value||"-";
+  $("docOut").innerHTML='<p class="muted">Gemini sedang menyusun dokumen, tunggu sebentar...</p>';
+  try{
+    const isi=await apiRaw("generateAI",TOKEN,jenis,kelas,mapel,materi,alokasi);
+    lastDoc={jenis,kelas,mapel,materi,isi};
+    tampilDoc();
+  }catch(e){$("docOut").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+'</p>'}
+}
+function tampilDoc(){
+  $("docOut").innerHTML=`<div class="doc" id="docText">${esc(lastDoc.isi)}</div>
+  <p class="row no-print"><button class="btn" onclick="simpanDoc()">Simpan ke Server</button>
+  <button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Dokumen tersalin.')">Salin</button>
+  <button class="btn2" onclick="window.print()">Cetak / PDF</button></p>`;
+}
 async function buatDoc(){
   const jenis=$("dJenis").value,kelas=$("dKelas").value,mapel=$("dMapel").value||"-",
         materi=$("dMateri").value||"-",alokasi=$("dAlokasi").value||"-";
@@ -396,7 +413,7 @@ async function pgPengaturan(){
   ${admin?`<label>Nama Sekolah</label><input id="pSekolah" value="${esc(p.sekolah||"")}">
   <label>Kabupaten</label><input id="pKab" value="${esc(p.kabupaten||"")}">
   <label>Kepala Sekolah</label><input id="pKepala" value="${esc(p.kepala||"")}">
-  <label>Email Sekolah</label><input id="pEmail" value="${esc(p.email||"")}">
+  <label>API Key Gemini (untuk generator AI)</label><input id="pGemini" type="password" placeholder="Kosongkan bila tidak diganti"><p class="muted" id="geminiStatus"></p><label>Email Sekolah</label><input id="pEmail" value="${esc(p.email||"")}">
   <p><button class="btn" onclick="simpanPengaturan()">Simpan Data Sekolah</button></p>`
   :`<p>${esc(p.sekolah)} · ${esc(p.kabupaten)}<br>Kepala Sekolah: ${esc(p.kepala)}<br>Email: ${esc(p.email)}</p>`}
   </div>
@@ -419,11 +436,13 @@ async function pgPengaturan(){
   <label>Password Lama</label><input id="pwLama" type="password">
   <label>Password Baru</label><input id="pwBaru" type="password">
   <p><button class="btn" onclick="gantiPw()">Ganti Password</button></p></div>`;
-  window._guru=guru;
+  window._guru=guru;const gs=$("geminiStatus");if(gs)gs.textContent=p.gemini_key==="terpasang"?"Status: API key Gemini sudah terpasang.":"Status: API key Gemini belum terpasang.";
 }
 async function simpanPengaturan(){
-  await api("savePengaturan",TOKEN,{sekolah:$("pSekolah").value,kabupaten:$("pKab").value,
-    kepala:$("pKepala").value,email:$("pEmail").value});
+  const obj={sekolah:$("pSekolah").value,kabupaten:$("pKab").value,
+    kepala:$("pKepala").value,email:$("pEmail").value};
+  if($("pGemini").value.trim())obj.gemini_key=$("pGemini").value.trim();
+  await api("savePengaturan",TOKEN,obj);
   alert("Data sekolah tersimpan.");pgPengaturan();
 }
 function editGuru(id){const g=window._guru.find(x=>x.id===id);
