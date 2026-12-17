@@ -95,7 +95,7 @@ th,td{border-bottom-color:#e8edf5}
 #sidebar .brand h2{margin:0;font-size:19px;line-height:1.15;color:#fff}
 #sidebar .brand p{margin:2px 0 0;font-size:11.5px;color:#94a3b8}
 .menuGroup{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#38bdf8;margin:18px 10px 7px}
-.nav{display:flex;align-items:center;gap:11px;color:#cbd5e1;border-radius:12px;padding:11px 13px;font-size:14.5px}
+.nav{display:flex;align-items:center;gap:10px;color:#cbd5e1;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.3}
 .nav svg{width:19px;height:19px;flex:none}
 .nav:hover{background:rgba(255,255,255,.08);color:#fff}
 .nav.active{background:linear-gradient(90deg,#2563eb,#1d6ff2);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.35)}
@@ -164,8 +164,60 @@ body.gelap th,body.gelap td{border-bottom-color:#1e293b;color:#e2e8f0}
 body.gelap .userChip{background:#0b1120;border-color:#1e293b}
 body.gelap .userChip .nm{color:#f1f5f9}
 body.gelap .aksesCard .kat{background:#1e293b;color:#94a3b8}
-@media(max-width:820px){.serverPill{display:none}}
+@media(max-width:820px){.serverPill{display:none}
+.topbar{gap:8px;padding:10px 12px}.topbar h1{font-size:18px}
+.userChip{padding:4px 10px 4px 4px}.userChip .rl{display:none}
+.userChip .nm{max-width:74px}}
 
+
+/* ===== Menu contoh video: halaman baru + navigasi bawah HP ===== */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabBtn{background:#eef2ff;color:#1d4ed8;border:1px solid #c7d7f8;border-radius:999px;padding:10px 18px;font-weight:800}
+.tabBtn.active{background:#2563eb;color:#fff}
+.btnMerah{background:#dc2626;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;box-shadow:0 6px 16px rgba(220,38,38,.25)}
+.btnMerah:hover{background:#b91c1c}
+.docGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.docCard{background:#fff;border:2px solid #e6eaf2;border-radius:16px;padding:16px;text-align:left;width:100%}
+.docCard:hover{border-color:#93c5fd}
+.docCard.pilih{border-color:#2563eb;background:#eff4ff;box-shadow:0 8px 20px rgba(37,99,235,.18)}
+.docCard .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.docCard .ic svg{width:22px;height:22px}
+.docCard h4{margin:0 0 4px;font-size:15px;color:#0f172a}
+.docCard p{margin:0;font-size:12.5px;color:#64748b;line-height:1.45}
+.kartuGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kartuBelakang svg,.kartuDepan svg{max-width:100%;height:auto}
+.kartuPasangan{min-width:0}
+.kartuPasangan{display:flex;flex-direction:column;gap:10px}
+.kartuDepan,.kartuBelakang{border:2px solid #1e3a8a;border-radius:14px;padding:14px;background:linear-gradient(160deg,#eff6ff,#fff 55%);min-height:196px}
+.kartuBelakang{background:linear-gradient(160deg,#fef9c3,#fff 60%);border-color:#854d0e;font-size:12px}
+.kartuKop{text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:7px;margin-bottom:9px}
+.kartuKop .pem{font-size:10.5px;font-weight:700;letter-spacing:.6px}
+.kartuKop .sek{font-size:16px;font-weight:900;color:#1e3a8a}
+.kartuKop .kab{font-size:11px;font-weight:700}
+.kartuJudul{text-align:center;font-weight:900;letter-spacing:2px;margin:4px 0 9px;color:#b91c1c}
+.kartuIsi{display:flex;gap:12px;align-items:flex-start}
+.kotakFoto{width:74px;height:92px;border:2px dashed #94a3b8;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:11px;text-align:center;flex:none;background:#fff}
+.kartuNama{font-weight:900;font-size:14.5px;line-height:1.3}
+.kartuMeta{font-size:12px;color:#334155;margin-top:3px;line-height:1.5}
+.qrBox{margin-left:auto;flex:none;background:#fff;padding:5px;border:1px solid #cbd5e1;border-radius:8px}
+.laporanGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.radioStatus{display:flex;gap:12px;flex-wrap:wrap}
+.radioStatus label{display:flex;align-items:center;gap:5px;margin:0;font-size:13.5px;font-weight:600;color:#0f172a;cursor:pointer}
+.radioStatus input{width:auto;transform:scale(1.25)}
+#bottomNav{display:none}
+@media(max-width:1020px){.docGrid{grid-template-columns:repeat(3,1fr)}.kartuGrid,.laporanGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+.docGrid{grid-template-columns:repeat(2,1fr)}.kartuGrid,.laporanGrid{grid-template-columns:1fr}
+#main{padding-bottom:92px}
+#bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#070d1f;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.3)}
+#bottomNav button{flex:1;background:transparent;border:0;color:#cbd5e1;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px}
+#bottomNav button svg{width:22px;height:22px}
+#bottomNav button.active{background:linear-gradient(90deg,#2563eb,#1d6ff2);color:#fff}}
+body.gelap .docCard{background:#111a2e;border-color:#1e293b}
+body.gelap .docCard h4{color:#f1f5f9}
+body.gelap .docCard.pilih{background:#172554;border-color:#2563eb}
+body.gelap .radioStatus label{color:#e2e8f0}
+@media print{#bottomNav{display:none!important}}
 
 </style></head><body>
 
@@ -199,7 +251,14 @@ body.gelap .aksesCard .kat{background:#1e293b;color:#94a3b8}
 <div class="userChip"><span class="ava" id="userAva">G</span>
 <span><span class="nm" id="whoInfo"></span><br><span class="rl" id="roleChip"></span></span></div></div>
 <section id="page"></section>
-</main></div>
+</main>
+<nav id="bottomNav">
+<button data-bn="dashboard" onclick="navKe('dashboard')"></button>
+<button data-bn="absensi" onclick="navKe('absensi')"></button>
+<button data-bn="nilai" onclick="navKe('nilai')"></button>
+<button data-bn="ai-asisten" onclick="navKe('ai-asisten')"></button>
+<button data-bn="menu" onclick="document.getElementById('sidebar').classList.toggle('open')"></button>
+</nav></div>
 
 <script>
 const CLASSES=["1","2.A","2.B","3","4","5","6"];
@@ -215,31 +274,45 @@ agenda:'<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 19a1 1 
 perangkat:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
 laporan:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h5M10 17h5"/>',
 ai:'<path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+kartu:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 17c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M15 9h4M15 13h4"/>',
+mapel:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+bimbingan:'<path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23 8.5 21.5 12 19.5 16.4 12 21 12 21z"/>',
+download:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+cetak:'<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/>',
+beranda:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
 pengaturan:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'};
 const ikonSvg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IKON[k]||IKON.dashboard)+'</svg>';
 /* Menu memetakan halaman yang sudah ada; anchor = gulir ke bagian halaman. */
 const NAV=[
  {grup:"MENU UTAMA",items:[
   {key:"dashboard",label:"Dashboard",page:"dashboard"},
-  {key:"siswa",label:"Kelola Siswa",page:"admin",anchor:"secAbsensi"},
-  {key:"lkpd",label:"LKPD Interaktif",page:"lkpd"},
-  {key:"guru",label:"Kelola Guru",page:"pengaturan",adminOnly:true}]},
+  {key:"siswa",label:"Kelola Siswa",page:"siswa"},
+  {key:"kartu",label:"Cetak Kartu QR",page:"kartu"},
+  {key:"mapel",label:"Kelola Mapel",page:"mapel"},
+  {key:"lkpd",label:"LKPD Interaktif",page:"lkpd"}]},
  {grup:"AKADEMIK",items:[
-  {key:"jadwal",label:"Jadwal Mengajar",page:"jadwal",anchor:"secJadwal"},
-  {key:"absensi",label:"Input Absensi",page:"admin",anchor:"secAbsensi"},
-  {key:"nilai",label:"Input Penilaian",page:"jadwal",anchor:"secPenilaian"},
-  {key:"agenda",label:"Agenda Mengajar",page:"admin",anchor:"secAgenda"},
-  {key:"perangkat",label:"Perangkat Pembelajaran",page:"perangkat"},
-  {key:"laporan",label:"Laporan",page:"laporan"},
-  {key:"pengaturan",label:"Pengaturan",page:"pengaturan"}]},
+  {key:"jadwal",label:"Jadwal Mengajar",page:"jadwal"},
+  {key:"absensi",label:"Input Absensi",page:"admin"},
+  {key:"nilai",label:"Input Penilaian",page:"nilai"},
+  {key:"agenda",label:"Agenda Mengajar",page:"agenda"},
+  {key:"bimbingan",label:"Bimbingan Guru Wali",page:"bimbingan"},
+  {key:"download",label:"Download Perangkat Ajar",page:"download"},
+  {key:"laporan",label:"Pusat Cetak Laporan",page:"laporan"}]},
  {grup:"KECERDASAN BUATAN (AI)",items:[
-  {key:"ai-generator",label:"Generator Perangkat Ajar",page:"perangkat",ai:true},
+  {key:"ai-generator",label:"Generator Perangkat Ajar AI",page:"perangkat",ai:true},
   {key:"ai-modul",label:"Modul Ajar AI",page:"perangkat",jenis:"Modul Ajar",ai:true},
-  {key:"ai-asisten",label:"Asisten Guru AI",page:"perangkat",ai:true},
+  {key:"ai-asisten",label:"Asisten Guru AI",page:"asisten",ai:true},
   {key:"ai-lkpd",label:"Generator LKPD AI",page:"perangkat",jenis:"LKPD",ai:true},
-  {key:"ai-lainnya",label:"Generator AI Lainnya",page:"perangkat",ai:true}]}];
-const JUDUL={dashboard:"Dashboard",perangkat:"Perangkat Pembelajaran",lkpd:"LKPD Interaktif",
-jadwal:"Jadwal & Penilaian",admin:"Administrasi",laporan:"Laporan",pengaturan:"Pengaturan"};
+  {key:"ai-lainnya",label:"Generator AI Lainnya",page:"perangkat",anchor:"genCards",ai:true}]},
+ {grup:"LAINNYA",items:[
+  {key:"pengaturan",label:"Pengaturan",page:"pengaturan"}]}];
+const JUDUL={dashboard:"Dashboard",siswa:"Kelola Siswa",kartu:"Cetak Kartu QR",
+mapel:"Kelola Mapel",perangkat:"Generator Perangkat Ajar AI",lkpd:"LKPD Interaktif",
+jadwal:"Jadwal Mengajar",admin:"Input Absensi",nilai:"Input Penilaian",
+agenda:"Agenda Mengajar",bimbingan:"Bimbingan Guru Wali",
+download:"Download Perangkat Ajar",laporan:"Pusat Cetak Laporan",
+asisten:"Asisten Guru AI",pengaturan:"Pengaturan"};
 let NAVKEY="dashboard";
 let TOKEN=localStorage.getItem("gj_token")||"", USER=null, DEMO=false, PAGE="dashboard";
 /* Nomor urut render halaman: tiap pindah menu menaikkannya, sehingga hasil
@@ -269,7 +342,7 @@ async function apiRaw(fn,...args){
 
 /* Cache baca: klik menu tampil seketika dari cache, data segar diambil di latar. */
 const CACHE={};
-const READ_FNS=["dashboard","list","listGuru","getPengaturan","listLKPD","listHasilLKPD","listSiswa","getAbsensiGrid","rekapAbsensi"];
+const READ_FNS=["dashboard","list","listGuru","getPengaturan","listLKPD","listHasilLKPD","listSiswa","getAbsensiGrid","rekapAbsensi","listMapel","listNilaiDetail","listBimbingan"];
 async function api(fn,...args){
   const key=fn+":"+args.slice(1).join(":");
   if(READ_FNS.includes(fn)&&CACHE[key]!==undefined){
@@ -282,7 +355,7 @@ async function api(fn,...args){
   return d;
 }
 function prefetch(){
-  ["dashboard","listGuru","getPengaturan","listLKPD"].forEach(fn=>api(fn,TOKEN).catch(()=>{}));
+  ["dashboard","listGuru","getPengaturan","listLKPD","listMapel","listBimbingan"].forEach(fn=>api(fn,TOKEN).catch(()=>{}));
   ["Dokumen","Jadwal","Nilai","Absensi","Agenda"].forEach(k=>api("list",TOKEN,k).catch(()=>{}));
   const bulan=new Date().toISOString().slice(0,7);
   CLASSES.forEach(k=>{api("listSiswa",TOKEN,k).catch(()=>{});
@@ -296,7 +369,24 @@ const DEMO_SEED={Guru:[
  "PATMAWATI, S.Hi.,M.Si.|Kepala Sekolah","RAHMI, M.Pd,S.Pd|Guru","WILDAM MAHASARI ALAM, S.Pd,M.Pd.|Guru",
  "UFI SYAMRATI, S.Pd.SD|Guru"].map((s,i)=>{const[n,j]=s.split("|");
    return{id:"g"+(i+1),nama:n,jabatan:j,username:"",password:"",role:"guru"}})],
- Dokumen:[],Jadwal:[],Nilai:[],Absensi:[],Agenda:[],LKPD:[],HasilLKPD:[],
+ Dokumen:[{id:"doc-contoh-1",owner:"sdn233ussumalili@gmail.com",jenis:"Modul Ajar",kelas:"4",
+   mapel:"IPAS",materi:"Fotosintesis (contoh demo)",isi:"Contoh dokumen demo.\nModul Ajar IPAS kelas 4 materi Fotosintesis.",created:"2026-12-01T00:00:00.000Z"},
+  {id:"doc-contoh-2",owner:"sdn233ussumalili@gmail.com",jenis:"LKPD",kelas:"4",
+   mapel:"IPAS",materi:"Fotosintesis (contoh demo)",isi:"Contoh LKPD demo.",created:"2026-12-02T00:00:00.000Z"}],
+ Jadwal:[{id:"jd-contoh-1",kelas:"4",hari:"Senin",jam:"07.30-08.40",mapel:"IPAS",guru:"Guru Contoh"},
+  {id:"jd-contoh-2",kelas:"4",hari:"Selasa",jam:"07.30-08.40",mapel:"Matematika",guru:"Guru Contoh"}],
+ Nilai:[],Absensi:[],
+ Agenda:[{id:"ag-contoh-1",tanggal:new Date().toISOString().slice(0,10),kelas:"4",mapel:"IPAS",
+   jam:"07.30-08.40",materi:"Fotosintesis (contoh demo)",kegiatan:"Mengamati daun dan berdiskusi.",
+   catatan:"Semua hadir.",owner:"sdn233ussumalili@gmail.com"}],
+ Mapel:[["IPAS"],["Matematika"],["Bahasa Indonesia"],["Pendidikan Pancasila"],["PJOK"],["Seni Budaya"]]
+   .map((m,i)=>({id:"mp-contoh-"+(i+1),nama:m[0],semester:"Ganjil",tahunAjaran:"2026/2027"})),
+ NilaiDetail:[],Bimbingan:[{id:"bw-contoh-1",siswaId:"demo-4-1",nama:"SISWA CONTOH 1 KELAS 4",
+   kelas:"4",tanggal:new Date().toISOString().slice(0,10),jenis:"Akademik",
+   masalah:"Contoh catatan demo: kesulitan membaca soal cerita.",
+   solusi:"Latihan membaca terbimbing 15 menit setiap pagi.",owner:"sdn233ussumalili@gmail.com",
+   created:new Date().toISOString()}],
+ LKPD:[],HasilLKPD:[],
  Siswa:CLASSES.flatMap(k=>[1,2,3,4,5,6].map(i=>({id:"demo-"+k+"-"+i,kelas:k,
    nama:"SISWA CONTOH "+i+" KELAS "+k,lp:i%2?"L":"P",
    nipd:String(i).padStart(3,"0")+"2025",nisn:"3188"+String(100000+i*137)}))),
@@ -313,9 +403,16 @@ const DEMO_SEED={Guru:[
        out.push({kelas:k,bulan,data,libur:{25:"nasional"}});});});
    return out})(),
  Pengaturan:{sekolah:"UPT SDN 233 Ussu",kabupaten:"Kabupaten Luwu Timur",
-   kepala:"PATMAWATI, S.Hi.,M.Si.",email:"sdn233ussumalili@gmail.com"}};
+   kepala:"PATMAWATI, S.Hi.,M.Si.",email:"sdn233ussumalili@gmail.com",
+   pemerintah:"Pemerintah Kabupaten Luwu Timur",alamat:"",telepon:"",
+   kotaTtd:"Ussu",guruPengampu:"",nipGuru:"",nipKepala:""}};
 function db(){try{const d=JSON.parse(localStorage.getItem("gj_demo"))||structuredClone(DEMO_SEED);
-  d.LKPD=d.LKPD||[];d.HasilLKPD=d.HasilLKPD||[];d.Siswa=d.Siswa||structuredClone(DEMO_SEED.Siswa);d.AbsensiGrid=(d.AbsensiGrid&&d.AbsensiGrid.length)?d.AbsensiGrid:structuredClone(DEMO_SEED.AbsensiGrid);return d}
+  d.LKPD=d.LKPD||[];d.HasilLKPD=d.HasilLKPD||[];d.Mapel=d.Mapel||structuredClone(DEMO_SEED.Mapel);d.NilaiDetail=d.NilaiDetail||[];d.Bimbingan=d.Bimbingan||structuredClone(DEMO_SEED.Bimbingan);d.Agenda=d.Agenda||[];d.Jadwal=d.Jadwal||[];d.Dokumen=d.Dokumen||[];d.Siswa=d.Siswa||structuredClone(DEMO_SEED.Siswa);d.AbsensiGrid=(d.AbsensiGrid&&d.AbsensiGrid.length)?d.AbsensiGrid:structuredClone(DEMO_SEED.AbsensiGrid);
+  if(!d.NilaiDetail.length)d.NilaiDetail=["1","4"].flatMap(kk=>[1,2,3,4,5,6].flatMap(i=>["UH 1","UH 2","Tugas"].map((j,k)=>(
+    {id:"nd-contoh-"+kk+"-"+i+"-"+k,kelas:kk,mapel:"IPAS",jenis:j,siswaId:"demo-"+kk+"-"+i,
+     nama:"SISWA CONTOH "+i+" KELAS "+kk,nisn:"3188"+String(100000+i*137),
+     nilai:70+i*3+k*2,owner:"sdn233ussumalili@gmail.com",updated:new Date().toISOString()}))));
+  return d}
   catch(e){return structuredClone(DEMO_SEED)}}
 function dbSave(d){localStorage.setItem("gj_demo",JSON.stringify(d))}
 function pub(g){return{id:g.id,nama:g.nama,jabatan:g.jabatan,username:g.username,role:g.role,punyaAkun:!!g.username}}
@@ -328,8 +425,8 @@ async function demoApi(fn,...a){
       if(!g)throw new Error("Username atau password salah.");
       return{token:"demo:"+g.username,user:pub(g)}}
     case "logout":return true;
-    case "me":{const g=me();return{user:pub(g),pengaturan:d.Pengaturan}}
-    case "getPengaturan":me();return d.Pengaturan;
+    case "me":{const g=me();const o={...d.Pengaturan};o.gemini_key=o.gemini_key?"terpasang":"";return{user:pub(g),pengaturan:o}}
+    case "getPengaturan":{me();const o={...d.Pengaturan};o.gemini_key=o.gemini_key?"terpasang":"";return o}
     case "savePengaturan":me();Object.assign(d.Pengaturan,a[1]);save();return d.Pengaturan;
     case "dashboard":me();return{guru:d.Guru.filter(g=>g.role==="guru").length,dokumen:d.Dokumen.length,
       jadwal:d.Jadwal.length,nilai:d.Nilai.length,absensi:d.Absensi.length,agenda:d.Agenda.length};
@@ -400,6 +497,49 @@ async function demoApi(fn,...a){
       grand.total=grand.H+grand.S+grand.I+grand.A;
       grand.persenHadir=persen(grand.H,grand.total);
       return{bulanList,kelas:cakupan.length===1?cakupan[0]:"semua",perKelas,total:grand}}
+    case "generateAI":{me();return "Dokumen "+a[1]+" (contoh demo lokal)\n"+
+      "Kelas "+a[2]+" · "+a[3]+" · Materi "+a[4]+"\n\n"+
+      "Ini contoh hasil generator pada mode demo lokal. Di situs online, isi dokumen "+
+      "disusun model Gemini sesuai materi dan CP yang dimasukkan guru.\n"+
+      "1. Tujuan: peserta didik memahami materi "+a[4]+".\n"+
+      "2. Kegiatan: mengamati, menanya, mencoba, menalar, mengomunikasikan.\n"+
+      "3. Asesmen: formatif selama proses dan sumatif di akhir materi."}
+    case "importSiswa":{const g=me();if(g.role!=="admin")throw new Error("Hanya admin yang bisa melakukan ini.");
+      d.Siswa=d.Siswa||[];let ditambah=0,dilewati=0;
+      (a[1]||[]).forEach(o=>{const nama=String(o.nama||"").trim(),kelas=String(o.kelas||"").trim();
+        if(!nama||!kelas||d.Siswa.some(x=>String(x.nama).toUpperCase()===nama.toUpperCase()&&String(x.kelas)===kelas)){dilewati++;return}
+        d.Siswa.push({id:"demo"+Date.now()+ditambah,kelas,nama,lp:o.lp||"",nipd:o.nipd||"",nisn:o.nisn||""});ditambah++});
+      save();return{ditambah,dilewati}}
+    case "listMapel":me();d.Mapel=d.Mapel||[];return d.Mapel;
+    case "saveMapel":{const g=me();if(g.role!=="admin")throw new Error("Hanya admin yang bisa melakukan ini.");
+      d.Mapel=d.Mapel||[];const o=a[1];
+      if(!String(o.nama||"").trim())throw new Error("Nama mata pelajaran belum diisi.");
+      if(o.id){Object.assign(d.Mapel.find(x=>x.id===o.id),o);save();return o.id}
+      o.id="mp"+Date.now();d.Mapel.push(o);save();return o.id}
+    case "deleteMapel":{const g=me();if(g.role!=="admin")throw new Error("Hanya admin yang bisa melakukan ini.");
+      d.Mapel=(d.Mapel||[]).filter(x=>x.id!==a[1]);save();return true}
+    case "listNilaiDetail":me();d.NilaiDetail=d.NilaiDetail||[];
+      return d.NilaiDetail.filter(r=>String(r.kelas)===String(a[1])&&String(r.mapel)===String(a[2])&&(!a[3]||String(r.jenis)===String(a[3])));
+    case "saveNilaiDetail":{const g=me();d.NilaiDetail=d.NilaiDetail||[];let tersimpan=0;
+      (a[4]||[]).forEach(o=>{const kunci=String(o.siswaId||o.nama||"");if(!kunci)return;
+        const idx=d.NilaiDetail.findIndex(r=>String(r.kelas)===String(a[1])&&String(r.mapel)===String(a[2])&&
+          String(r.jenis)===String(a[3])&&String(r.siswaId||r.nama)===kunci);
+        if(o.nilai===""||o.nilai===null||o.nilai===undefined){if(idx>=0)d.NilaiDetail.splice(idx,1);return}
+        const nilai=Number(o.nilai);
+        if(isNaN(nilai)||nilai<0||nilai>100)throw new Error("Nilai "+(o.nama||kunci)+" harus 0-100.");
+        const row={id:idx>=0?d.NilaiDetail[idx].id:"nd"+Date.now()+tersimpan,kelas:String(a[1]),
+          mapel:String(a[2]),jenis:String(a[3]),siswaId:o.siswaId||"",nama:o.nama||"",
+          nisn:o.nisn||"",nilai,owner:g.username,updated:new Date().toISOString()};
+        if(idx>=0)d.NilaiDetail[idx]=row;else d.NilaiDetail.push(row);tersimpan++});
+      save();return{tersimpan}}
+    case "listBimbingan":{const g=me();d.Bimbingan=d.Bimbingan||[];
+      return d.Bimbingan.filter(r=>g.role==="admin"||r.owner===g.username).slice().reverse()}
+    case "saveBimbingan":{const g=me();d.Bimbingan=d.Bimbingan||[];const o=a[1];
+      if(!String(o.nama||"").trim())throw new Error("Siswa belum dipilih.");
+      if(o.id){Object.assign(d.Bimbingan.find(x=>x.id===o.id),o);save();return o.id}
+      o.id="bw"+Date.now();o.owner=g.username;o.created=new Date().toISOString();
+      d.Bimbingan.push(o);save();return o.id}
+    case "deleteBimbingan":me();d.Bimbingan=(d.Bimbingan||[]).filter(x=>x.id!==a[1]);save();return true;
     case "generateSoalAI":{me();const materi=String(a[3]||"").trim();
       if(!materi)throw new Error("Materi belum diisi, isi dulu materi LKPD-nya.");
       const jml=Math.max(3,Math.min(20,Number(a[4])||10));
@@ -486,13 +626,21 @@ function renderNav(){
       `<button class="nav ${NAVKEY===m.key?"active":""}" data-key="${m.key}"
        onclick="navKe('${m.key}')">${ikonSvg(m.ai?"ai":m.key)}${m.label}${m.ai?'<span class="aiBadge">AI</span>':""}</button>`).join("");
   }).join("");
+  const bn={dashboard:["beranda","Beranda"],absensi:["absensi","Absensi"],
+    nilai:["nilai","Nilai"],"ai-asisten":["ai","Asisten AI"],menu:["menu","Menu"]};
+  document.querySelectorAll("#bottomNav button").forEach(b=>{
+    const [ic,lb]=bn[b.dataset.bn]||["dashboard",b.dataset.bn];
+    b.innerHTML=ikonSvg(ic)+"<span>"+lb+"</span>";
+    b.classList.toggle("active",NAVKEY===b.dataset.bn);
+  });
 }
 function navKe(key){
   const m=NAV.flatMap(g=>g.items).find(x=>x.key===key);if(!m)return;
   NAVKEY=key;renderNav();
   $("sidebar").classList.remove("open");
+  if(m.jenis&&typeof genState!=="undefined")genState.jenis=m.jenis;
   go(m.page,m.anchor);
-  if(m.jenis)setTimeout(()=>{const s=$("dJenis");if(s){s.value=m.jenis;toggleAlokasi();}},400);
+  if(m.jenis)setTimeout(()=>{if(typeof pilihJenisGen==="function")pilihJenisGen(m.jenis)},500);
 }
 function showApp(){
   $("loginWrap").style.display="none";$("app").style.display="block";
@@ -500,15 +648,19 @@ function showApp(){
   $("userAva").textContent=(USER.nama||"G").trim().charAt(0).toUpperCase();
   $("roleChip").textContent=(USER.role==="admin"?"Admin":"Guru")+" · UPT SDN 233 Ussu";
   renderNav();
+  api("getPengaturan",TOKEN).then(p=>PENGATURAN=p).catch(()=>{});
   go(PAGE);prefetch();
 }
 function go(p,anchor){PAGE=p;
+  if(p!=="admin"&&typeof hentikanScan==="function")hentikanScan();
   $("pageTitle").textContent=JUDUL[p]||p;
   if(!anchor&&NAVKEY!==p){/* klik dari kartu akses cepat: sesuaikan menu aktif */
     const m=NAV.flatMap(g=>g.items).find(x=>x.page===p&&!x.anchor);
     if(m){NAVKEY=m.key;renderNav();}}
-  const fn=({dashboard:pgDashboard,perangkat:pgPerangkat,lkpd:pgLKPD,jadwal:pgJadwal,admin:pgAdmin,
-    laporan:pgLaporan,pengaturan:pgPengaturan})[p];
+  const fn=({dashboard:pgDashboard,siswa:pgSiswa,kartu:pgKartu,mapel:pgMapel,
+    perangkat:pgPerangkat,lkpd:pgLKPD,jadwal:pgJadwalBaru,admin:pgAdmin,nilai:pgNilai,
+    agenda:pgAgenda,bimbingan:pgBimbingan,download:pgDownload,laporan:pgPusatCetak,
+    asisten:pgAsisten,pengaturan:pgPengaturan})[p];
   const r=fn(++RENDER_SEQ);
   if(anchor){const gulir=()=>{const el=document.getElementById(anchor);
     if(el)el.scrollIntoView({behavior:"smooth",block:"start"})};
@@ -528,14 +680,15 @@ const kelasOpts=sel=>CLASSES.map(c=>`<option ${c===sel?"selected":""}>${c}</opti
 async function pgDashboard(seq){
   seq=seq??++RENDER_SEQ;
   const now=new Date(),bulan=now.toISOString().slice(0,7),tgl=now.getDate();
-  const [d,jadwal,siswaPerKelas,gridPerKelas]=await Promise.all([
+  const [d,jadwal,siswaPerKelas,gridPerKelas,daftarMapel]=await Promise.all([
     api("dashboard",TOKEN),
     api("list",TOKEN,"Jadwal").catch(()=>[]),
     Promise.all(CLASSES.map(k=>api("listSiswa",TOKEN,k).catch(()=>[]))),
-    Promise.all(CLASSES.map(k=>api("getAbsensiGrid",TOKEN,k,bulan).catch(()=>({data:{}}))))]);
+    Promise.all(CLASSES.map(k=>api("getAbsensiGrid",TOKEN,k,bulan).catch(()=>({data:{}})))),
+    api("listMapel",TOKEN).catch(()=>[])]);
   if(seq!==RENDER_SEQ)return; /* sudah pindah halaman: abaikan render basi */
   const totalSiswa=siswaPerKelas.reduce((a,x)=>a+x.length,0);
-  const mapel=new Set(jadwal.map(j=>String(j.mapel||"").trim()).filter(Boolean)).size;
+  const mapel=daftarMapel.length||new Set(jadwal.map(j=>String(j.mapel||"").trim()).filter(Boolean)).size;
   let hadir=0,terisi=0;
   gridPerKelas.forEach(g=>Object.values(g.data||{}).forEach(per=>{
     const v=per[tgl]||per[String(tgl)];if(v){terisi++;if(v==="H")hadir++;}}));
@@ -547,16 +700,16 @@ async function pgDashboard(seq){
     ["absensi","ic-amber","Hadir Hari Ini",persenHadir]];
   const akses=[
     ["siswa","ic-blue","MASTER DATA","Kelola Master Siswa","Olah data seluruh siswa, NISN, import Excel, edit & hapus data.","navKe('siswa')"],
-    ["lkpd","ic-cyan","LKPD INTERAKTIF","LKPD Interaktif","Buat LKPD soal interaktif, bagikan link ke siswa, nilai otomatis.","navKe('lkpd')"],
-    ["perangkat","ic-violet","KURIKULUM","Kelola Mata Pelajaran","Atur daftar mapel, semester, dan alokasi jam mengajar harian.","navKe('jadwal')"],
-    ["jadwal","ic-amber","JADWAL","Jadwal Mengajar","Kelola jadwal tatap muka kelas, jam pelajaran, dan ruang kelas.","navKe('jadwal')"],
-    ["absensi","ic-green","PRESENSI","Input Absensi","Absensi kotak-kotak H/S/I/A per kelas dan bulan, total otomatis.","navKe('absensi')"],
-    ["nilai","ic-pink","NILAI & RAPOR","Input Penilaian & Leger","Rekap nilai siswa per kelas dan mata pelajaran.","navKe('nilai')"],
-    ["agenda","ic-blue","JURNAL KBM","Agenda Mengajar Guru","Catatan materi yang diajarkan setiap hari per kelas.","navKe('agenda')"],
-    ["laporan","ic-cyan","REKAP","Rekap Absensi","Rekap kehadiran per siswa, per kelas, dan per semester, siap cetak.","go('admin','secRekap')"],
-    ["laporan","ic-green","CETAK DOKUMEN","Laporan & Cetak","Ringkasan administrasi guru UPT SDN 233 Ussu siap cetak.","navKe('laporan')"],
-    ["pengaturan","ic-pink","PROFIL & SEKOLAH","Pengaturan Sekolah","Data sekolah, daftar guru, dan API key Gemini.","navKe('pengaturan')"],
-    ["ai","ic-violet","AI","Generator Perangkat Ajar","Generator CP, TP, ATP, Prota, Prosem, KKTP, rubrik, dan asesmen dengan AI Gemini.","navKe('ai-generator')"],
+    ["kartu","ic-cyan","KARTU PELAJAR","Cetak Kartu & QR Code","Cetak kartu pelajar resmi dengan QR Code presensi terintegrasi.","navKe('kartu')"],
+    ["mapel","ic-violet","KURIKULUM","Kelola Mata Pelajaran","Atur daftar mapel, semester, dan tahun ajaran.","navKe('mapel')"],
+    ["jadwal","ic-amber","JADWAL","Jadwal Mengajar","Kelola jadwal tatap muka kelas, jam pelajaran, dan mata pelajaran.","navKe('jadwal')"],
+    ["absensi","ic-green","PRESENSI","Scan & Input Absensi","Input manual, scan QR kartu pelajar, dan grid kotak-kotak bulanan.","navKe('absensi')"],
+    ["nilai","ic-pink","NILAI & RAPOR","Input Penilaian & Leger","Nilai UH, Tugas, UTS, UAS per siswa, leger otomatis.","navKe('nilai')"],
+    ["agenda","ic-blue","JURNAL KBM","Agenda Mengajar Guru","Jurnal harian KBM, materi, kegiatan, dan catatan kehadiran.","navKe('agenda')"],
+    ["bimbingan","ic-pink","GURU WALI","Bimbingan Guru Wali","Siswa perwalian, catatan kasus, dan tindak lanjut orang tua.","navKe('bimbingan')"],
+    ["download","ic-cyan","CETAK DOKUMEN","Download Perangkat Ajar","Unduh perangkat ajar tersimpan sebagai Word atau PDF.","navKe('download')"],
+    ["cetak","ic-green","LAPORAN PDF","Pusat Cetak Laporan","Rekap absensi, leger, jurnal, dan laporan berkop siap cetak.","navKe('laporan')"],
+    ["ai","ic-violet","AI","Generator Perangkat Ajar AI","12 dokumen: Analisis CP sampai Jurnal Refleksi dengan Gemini.","navKe('ai-generator')"],
     ["ai","ic-amber","AI","Modul Ajar AI","Susun Modul Ajar Deep Learning otomatis dengan bantuan AI Gemini.","bukaModulAjar()"]];
   const aksesTampil=akses;
   $("page").innerHTML=`
@@ -582,9 +735,7 @@ async function pgDashboard(seq){
 }
 
 /* ---------- Perangkat Pembelajaran ---------- */
-const JENIS=["CP (Capaian Pembelajaran)","TP (Tujuan Pembelajaran)","ATP (Alur Tujuan Pembelajaran)",
-"Prota (Program Tahunan)","Prosem (Program Semester)","KKTP","Modul Ajar","LKPD",
-"Rubrik Penilaian","Asesmen"];
+const JENIS=["Analisis CP","TP","ATP","Prota","Prosem","KKTP","Modul Ajar","LKPD","Kisi-Kisi Soal","Soal & Kunci Jawaban","Rubrik Penilaian","Jurnal Refleksi"];
 function templateDoc(jenis,kelas,mapel,materi,alokasi){
   const head=`${jenis.toUpperCase()}\nUPT SDN 233 USSU — KABUPATEN LUWU TIMUR\n`+
     `Kelas: ${kelas}   Mata Pelajaran: ${mapel}\nMateri: ${materi}`+(alokasi&&alokasi!=="-"?`   Alokasi Waktu: ${alokasi}`:"")+"\n"+
@@ -660,72 +811,178 @@ I. PENILAIAN GURU
 Sikap: ..........   Pengetahuan: ..........   Keterampilan: ..........
 Catatan guru: ....................................................................................................`,
    "Rubrik Penilaian":`Aspek yang dinilai (skala 1-4):\n1. Pemahaman konsep ${materi}\n2. Ketepatan prosedur/langkah kerja\n3. Kreativitas dan kerapian hasil\n4. Kerja sama dan komunikasi\nKriteria: 4=Sangat Baik, 3=Baik, 2=Cukup, 1=Perlu Bimbingan.\nNilai akhir = (skor diperoleh / skor maksimum) x 100.`,
+   "Analisis CP":`Analisis Capaian Pembelajaran ${mapel} kelas ${kelas}:\n1. Elemen dan CP yang dianalisis sesuai fase peserta didik.\n2. Kompetensi: memahami konsep ${materi}, menerapkan dalam kehidupan sehari-hari, dan mengomunikasikan hasil belajar.\n3. Lingkup materi: ${materi}.\n4. Kata kunci: ${materi}.\n5. Profil Pelajar Pancasila yang dikembangkan: Beriman, Mandiri, Bernalar Kritis, Kreatif.`,
+   "TP":`Tujuan Pembelajaran ${mapel} kelas ${kelas} materi ${materi}:\n1. Peserta didik mampu menjelaskan pengertian ${materi}.\n2. Peserta didik mampu mengidentifikasi contoh ${materi} di lingkungan sekitar.\n3. Peserta didik mampu menganalisis manfaat ${materi} bagi kehidupan sehari-hari.\n4. Peserta didik mampu menyajikan hasil pengamatan tentang ${materi} dengan percaya diri.`,
+   "ATP":`Alur Tujuan Pembelajaran ${mapel} kelas ${kelas}:\n1. Memahami konsep dasar ${materi}.\n2. Mengidentifikasi contoh dan ciri ${materi}.\n3. Menganalisis penerapan ${materi}.\n4. Menyajikan karya/produk tentang ${materi}.\nUrutan disesuaikan alokasi waktu semester berjalan.`,
+   "Prota":`Program Tahunan ${mapel} kelas ${kelas}:\nSemester 1 dan 2 dibagi merata; materi ${materi} ditempatkan pada semester berjalan dengan alokasi ${alokasi}.\nPenilaian: formatif, sumatif tengah dan akhir semester.`,
+   "Prosem":`Program Semester ${mapel} kelas ${kelas}:\nMateri ${materi} dialokasikan ${alokasi}, dibagi per bulan dan minggu efektif, diselingi penilaian harian dan pengayaan/remedial.`,
+   "KKTP":`Kriteria Ketercapaian Tujuan Pembelajaran ${materi}:\n1. Belum tuntas: belum mampu menjelaskan konsep dasar ${materi}.\n2. Tuntas sebagian: mampu menjelaskan dengan bantuan.\n3. Tuntas: mampu menjelaskan dan memberi contoh secara mandiri.\n4. Tuntas sangat baik: mampu menganalisis dan menyajikan karya.\nKKTP minimal: nilai 70.`,
+   "Kisi-Kisi Soal":`Kisi-Kisi Soal ${mapel} kelas ${kelas} materi ${materi}:\n1. Menjelaskan pengertian ${materi} (C2, pilihan ganda).\n2. Mengidentifikasi contoh ${materi} (C2, pilihan ganda).\n3. Menganalisis manfaat ${materi} (C4, uraian).\n4. Menyimpulkan hasil pengamatan ${materi} (C4, uraian).`,
+   "Soal & Kunci Jawaban":`Soal ${mapel} kelas ${kelas} materi ${materi}:\n1. Jelaskan pengertian ${materi} menurut pemahamanmu!\n2. Sebutkan 3 contoh ${materi} di lingkungan sekitarmu!\n3. Apa manfaat ${materi} bagi kehidupan sehari-hari?\n4. Buatlah kesimpulan tentang ${materi}!\nKunci Jawaban: disesuaikan dengan konsep ${materi} pada buku paket ${mapel} kelas ${kelas}; jawaban uraian dinilai dengan rubrik.`,
+   "Jurnal Refleksi":`Jurnal Refleksi Guru\nMateri: ${materi} (${mapel} kelas ${kelas})\n1. Yang berjalan baik: ...\n2. Yang perlu diperbaiki: ...\n3. Siswa yang memerlukan pendampingan: ...\n4. Rencana tindak lanjut pertemuan berikutnya: ...`,
    "Asesmen":`Asesmen Formatif: pertanyaan lisan dan lembar pengamatan selama pembelajaran ${materi}.\nAsesmen Sumatif: tes tertulis 10 soal pilihan ganda dan 5 soal uraian tentang ${materi}.\nKKTP: peserta didik dinyatakan tuntas bila mencapai nilai minimal 70 dan menunjukkan pemahaman konsep dasar.`,
   };
   const umum=`1. Capaian/Tujuan: peserta didik kelas ${kelas} memahami materi ${materi} pada mata pelajaran ${mapel} sesuai fase perkembangannya.\n2. Materi Pokok: ${materi}.\n3. Alokasi Waktu: ${alokasi}, dibagi merata dalam pertemuan-pertemuan semester berjalan.\n4. Kegiatan Inti: pembelajaran berpusat pada peserta didik (mengamati, menanya, mencoba, menalar, mengomunikasikan).\n5. Asesmen: formatif selama proses, sumatif di akhir materi, dengan KKTP minimal 70.\n6. Sumber Belajar: buku paket ${mapel} kelas ${kelas}, lingkungan sekitar sekolah, media konkret.`;
   return head+(isi[jenis]||umum)+
     `\n\nMengetahui,\nKepala Sekolah\t\t\tGuru Kelas/Mapel\n\nPATMAWATI, S.Hi.,M.Si.\t\t${USER.nama}`;
 }
+/* ---------- Generator Perangkat Ajar AI (12 dokumen) ---------- */
+const JENIS12=[
+ ["Analisis CP","Analisis capaian pembelajaran per elemen fase."],
+ ["TP","Tujuan pembelajaran dari CP yang dianalisis."],
+ ["ATP","Alur tujuan pembelajaran satu tahun ajaran."],
+ ["Prota","Program tahunan per semester."],
+ ["Prosem","Program semester per bulan dan minggu."],
+ ["KKTP","Kriteria ketercapaian tujuan pembelajaran."],
+ ["Modul Ajar","Modul ajar deep learning lengkap per pertemuan."],
+ ["LKPD","Lembar kerja peserta didik siap cetak."],
+ ["Kisi-Kisi Soal","Kisi-kisi soal asesmen beserta level kognitif."],
+ ["Soal & Kunci Jawaban","Soal asesmen lengkap dengan kunci jawaban."],
+ ["Rubrik Penilaian","Rubrik penilaian sikap, pengetahuan, keterampilan."],
+ ["Jurnal Refleksi","Jurnal refleksi guru setelah pembelajaran."]];
+let genState={jenis:"Modul Ajar"};
+const faseKelas=k=>["1","2.A","2.B"].includes(String(k))?"Fase A":
+  ["3","4"].includes(String(k))?"Fase B":"Fase C";
 async function pgPerangkat(seq){
   seq=seq??++RENDER_SEQ;
-  const docs=await api("list",TOKEN,"Dokumen");
+  await muatMapel();
+  const p=await api("getPengaturan",TOKEN).catch(()=>({}));
   if(seq!==RENDER_SEQ)return;
-  $("page").innerHTML=`<div class="card"><h3>Buat Perangkat Pembelajaran</h3>
-  <div class="col2"><div><label>Jenis Dokumen</label>
-  <select id="dJenis" onchange="toggleAlokasi()">${JENIS.map(j=>`<option>${j}</option>`).join("")}</select></div>
-  <div><label>Kelas</label><select id="dKelas">${kelasOpts()}</select></div>
-  <div><label>Mata Pelajaran</label><input id="dMapel" placeholder="mis. IPAS"></div>
-  <div id="alokasiWrap"><label>Alokasi Waktu</label><input id="dAlokasi" placeholder="mis. 2 x 35 menit"></div></div>
-  <label>Materi / Topik</label><input id="dMateri" placeholder="mis. Fotosintesis">
-  <p class="row"><button class="btn" onclick="buatDocAI()">✨ Buat dengan AI Gemini</button><button class="btn2" onclick="buatDoc()">Buat dari Templat</button></p>
+  PENGATURAN=p;
+  const today=new Date().toISOString().slice(0,10);
+  $ ("page").innerHTML=`<div class="card"><h3>Generator Perangkat Ajar AI ✨</h3>
+  <p class="muted">Identitas terisi dari Pengaturan Profil Guru &amp; Kop Sekolah.
+  Pilih kartu dokumen, lalu klik Generate dengan AI Gemini.</p>
+  <h4>Bagian A · Identitas</h4>
+  <div class="col2">
+  <div><label>Mata Pelajaran</label><input id="genMapel" list="dlMapel" placeholder="mis. IPAS"></div>
+  <div><label>Kelas</label><select id="genKelas" onchange="$('genFase').value=faseKelas(this.value)">${kelasOpts("4")}</select></div>
+  <div><label>Fase</label><input id="genFase" value="Fase B"></div>
+  <div><label>Semester</label><select id="genSemester"><option ${semesterKini()==="Ganjil"?"selected":""}>Ganjil</option>
+  <option ${semesterKini()==="Genap"?"selected":""}>Genap</option></select></div>
+  <div><label>Tahun Ajaran</label><input id="genTA" value="${tahunAjaranKini()}"></div>
+  <div><label>Alokasi Waktu</label><input id="genAlokasi" placeholder="mis. 2 x 35 menit"></div>
+  <div><label>JP per Minggu</label><input id="genJP" placeholder="mis. 4 JP"></div>
+  <div><label>Materi / Topik</label><input id="genMateri" placeholder="mis. Fotosintesis"></div>
+  <div><label>Nama Guru Pengampu</label><input id="genGuru" value="${esc(atur("guruPengampu",USER.nama))}"></div>
+  <div><label>NIP Guru</label><input id="genNipGuru" value="${esc(atur("nipGuru",""))}"></div>
+  <div><label>Kota Tanda Tangan</label><input id="genKota" value="${esc(atur("kotaTtd","Ussu"))}"></div>
+  <div><label>Tanggal Tanda Tangan</label><input id="genTgl" type="date" value="${today}"></div>
+  <div><label>Kepala Sekolah</label><input id="genKepala" value="${esc(atur("kepala","PATMAWATI, S.Hi.,M.Si."))}"></div>
+  <div><label>NIP Kepala Sekolah</label><input id="genNipKepala" value="${esc(atur("nipKepala",""))}"></div>
+  </div>${datalistMapel()}
+  <label>Capaian Pembelajaran (CP) Umum</label>
+  <textarea id="genCpUmum" rows="3" placeholder="Tempel CP umum mata pelajaran dan fase ini dari dokumen resmi Kemendikdasmen..."></textarea>
+  <label>CP per Elemen</label>
+  <textarea id="genCpElemen" rows="3" placeholder="Tempel CP per elemen (satu elemen per baris)..."></textarea>
+  <h4 id="genCards">Pilih Dokumen yang Dibuat</h4>
+  <div class="docGrid">${JENIS12.map(([j,desk],i)=>`
+  <button class="docCard ${genState.jenis===j?"pilih":""}" data-jenis="${esc(j)}" onclick="pilihJenisGen('${esc(j)}')">
+  <span class="ic ${["ic-blue","ic-green","ic-violet","ic-amber","ic-pink","ic-cyan"][i%6]}">${ikonSvg("perangkat")}</span>
+  <h4>${esc(j)}</h4><p>${esc(desk)}</p></button>`).join("")}</div>
+  <p class="row"><button class="btn" id="genBtnAI" style="font-size:16px;padding:14px 26px" onclick="buatDocAI()">✨ Generate dengan AI Gemini</button>
+  <button class="btn2" onclick="buatDoc()">Buat dari Templat</button>
+  <span class="muted" id="genInfo"></span></p>
   <div id="docOut"></div></div>
-  <div class="card"><h3>Riwayat Dokumen Saya</h3>
-  ${docs.length?`<table><tr><th>Jenis</th><th>Kelas/Mapel</th><th>Materi</th><th></th></tr>
-  ${docs.map(d=>`<tr><td>${esc(d.jenis)}</td><td>${esc(d.kelas)} / ${esc(d.mapel)}</td>
-  <td>${esc(d.materi)}</td><td class="row">
-  <button class="btn2" onclick="bukaDoc('${d.id}')">Buka</button>
-  <button class="btn-danger" onclick="hapusData('Dokumen','${d.id}','perangkat')">Hapus</button>
-  </td></tr>`).join("")}</table>`:'<p class="muted">Belum ada dokumen tersimpan.</p>'}</div>`;
-  window._docs=docs;
+  <div class="card"><h3>Dokumen Tersimpan</h3>
+  <p class="muted">Riwayat lengkap, unduh Word, dan cetak ada di menu Download Perangkat Ajar.</p>
+  <p><button class="btn2" onclick="navKe('download')">⬇ Buka Download Perangkat Ajar</button></p></div>`;
+  // kompatibilitas menu AI lama yang memilih jenis lewat select tersembunyi
+  const s=document.createElement("select");s.id="dJenis";s.style.display="none";
+  s.innerHTML=JENIS12.map(([j])=>`<option>${esc(j)}</option>`).join("");
+  s.value=genState.jenis;
+  s.onchange=()=>pilihJenisGen(s.value);
+  $("page").appendChild(s);
 }
-function toggleAlokasi(){
-  const tanpaAlokasi=["LKPD","Rubrik Penilaian","Asesmen"];
-  $("alokasiWrap").style.display=tanpaAlokasi.includes($("dJenis").value)?"none":"";
+function pilihJenisGen(j){
+  genState.jenis=j;
+  document.querySelectorAll(".docCard").forEach(c=>
+    c.classList.toggle("pilih",c.dataset.jenis===j));
+  const s=$("dJenis");if(s)s.value=j;
+  const info=$("genInfo");if(info)info.textContent="Dokumen terpilih: "+j;
 }
-let lastDoc=null;
-
+function identitasGen(){
+  return{jenis:genState.jenis,kelas:$("genKelas").value,fase:$("genFase").value,
+    mapel:$("genMapel").value.trim()||"-",semester:$("genSemester").value,
+    ta:$("genTA").value.trim(),alokasi:$("genAlokasi").value.trim()||"-",
+    jp:$("genJP").value.trim(),materi:$("genMateri").value.trim()||"-",
+    guru:$("genGuru").value.trim(),nipGuru:$("genNipGuru").value.trim(),
+    kota:$("genKota").value.trim(),tgl:$("genTgl").value,
+    kepala:$("genKepala").value.trim(),nipKepala:$("genNipKepala").value.trim(),
+    cpUmum:$("genCpUmum").value.trim(),cpElemen:$("genCpElemen").value.trim()};
+}
+function kopIdentitasGen(idn){
+  const tgl=idn.tgl?new Date(idn.tgl+"T00:00:00").toLocaleDateString("id-ID",
+    {day:"numeric",month:"long",year:"numeric"}):"";
+  return kopLaporan(idn.jenis.toUpperCase(),
+    `${idn.mapel} · Kelas ${idn.kelas} (${idn.fase}) · Semester ${idn.semester} ${idn.ta}`)+
+  `<h4>Bagian A · Identitas</h4>
+  <table><tbody>
+  ${[["Satuan Pendidikan",atur("sekolah","UPT SDN 233 Ussu")+" — "+atur("kabupaten","Kabupaten Luwu Timur")],
+     ["Mata Pelajaran",idn.mapel],["Kelas / Fase",idn.kelas+" / "+idn.fase],
+     ["Semester / Tahun Ajaran",idn.semester+" / "+idn.ta],
+     ["Materi / Topik",idn.materi],["Alokasi Waktu",idn.alokasi],
+     ["JP per Minggu",idn.jp||"-"],["Guru Pengampu",idn.guru+(idn.nipGuru?" (NIP. "+idn.nipGuru+")":"")],
+     ["Kepala Sekolah",idn.kepala+(idn.nipKepala?" (NIP. "+idn.nipKepala+")":"")]]
+    .map(([k,v])=>`<tr><td class="kiri" style="width:220px"><b>${esc(k)}</b></td><td class="kiri">${esc(v)}</td></tr>`).join("")}
+  </tbody></table>
+  <p style="text-align:right">${esc(idn.kota)}, ${esc(tgl)}</p>`;
+}
+function tampilDocGen(idn,isi){
+  lastDoc={jenis:idn.jenis,kelas:idn.kelas,mapel:idn.mapel,materi:idn.materi,isi};
+  $("docOut").innerHTML=`<div class="doc" id="docText">${kopIdentitasGen(idn)}
+  <h4>Bagian B · Isi Dokumen</h4><div style="white-space:pre-wrap">${esc(isi)}</div></div>
+  <p class="row no-print"><button class="btn" onclick="simpanDoc()">💾 Simpan ke Server</button>
+  <button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Dokumen tersalin.')">Salin</button>
+  <button class="btn2" onclick="cetakDocGen()">🖨️ Cetak / PDF</button>
+  <button class="btn2" onclick="unduhWordDoc(lastDoc)">⬇ Unduh Word</button></p>`;
+  window._genIdn=idn;
+  $("docOut").scrollIntoView({behavior:"smooth"});
+}
+function cetakDocGen(){
+  cetakJendela(lastDoc.jenis,kopIdentitasGen(window._genIdn)+
+    `<h4>Bagian B · Isi Dokumen</h4><pre>${esc(lastDoc.isi)}</pre>`+ttdLaporan(),false);
+}
 async function buatDocAI(){
-  const jenis=$("dJenis").value,kelas=$("dKelas").value,mapel=$("dMapel").value||"-",
-        materi=$("dMateri").value||"-",alokasi=$("dAlokasi").value||"-";
-  $("docOut").innerHTML='<p class="muted">Gemini sedang menyusun dokumen, tunggu sebentar...</p>';
+  const idn=identitasGen();
+  if(idn.materi==="-"&&!idn.cpUmum&&!idn.cpElemen){
+    alert("Isi Materi/Topik atau CP dulu sebelum generate.");$("genMateri").focus();return}
+  $("genBtnAI").disabled=true;
+  $("docOut").innerHTML='<p class="muted">⏳ Gemini sedang menyusun '+esc(idn.jenis)+', tunggu sebentar...</p>';
+  const konteks=
+    "Identitas: "+atur("sekolah","UPT SDN 233 Ussu")+", "+atur("kabupaten","Kabupaten Luwu Timur")+
+    "; Kelas "+idn.kelas+" ("+idn.fase+"); Semester "+idn.semester+" Tahun Ajaran "+idn.ta+
+    "; JP per minggu "+(idn.jp||"-")+"; Guru Pengampu "+idn.guru+
+    (idn.nipGuru?" NIP "+idn.nipGuru:"")+"; Kepala Sekolah "+idn.kepala+
+    (idn.nipKepala?" NIP "+idn.nipKepala:"")+"; Kota/tanggal tanda tangan "+idn.kota+", "+idn.tgl+".\n"+
+    (idn.cpUmum?"CP Umum:\n"+idn.cpUmum+"\n":"")+
+    (idn.cpElemen?"CP per Elemen:\n"+idn.cpElemen+"\n":"")+
+    "Susun isi dokumen "+idn.jenis+" secara lengkap dan spesifik. "+
+    "Bagian identitas tidak perlu diulang karena sudah ditampilkan terpisah; langsung isi dokumennya.";
   try{
-    const isi=await apiRaw("generateAI",TOKEN,jenis,kelas,mapel,materi,alokasi);
-    lastDoc={jenis,kelas,mapel,materi,isi};
-    tampilDoc();
-  }catch(e){$("docOut").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+'</p>'}
+    const isi=await apiRaw("generateAI",TOKEN,idn.jenis,idn.kelas,idn.mapel,
+      idn.materi,idn.alokasi,konteks);
+    tampilDocGen(idn,isi);
+  }catch(e){$("docOut").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+"</p>"}
+  const b=$("genBtnAI");if(b)b.disabled=false;
 }
-function tampilDoc(){
-  $("docOut").innerHTML=`<div class="doc" id="docText">${esc(lastDoc.isi)}</div>
-  <p class="row no-print"><button class="btn" onclick="simpanDoc()">Simpan ke Server</button>
-  <button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Dokumen tersalin.')">Salin</button>
-  <button class="btn2" onclick="window.print()">Cetak / PDF</button></p>`;
+function buatDoc(){
+  const idn=identitasGen();
+  tampilDocGen(idn,templateDoc(idn.jenis,idn.kelas,idn.mapel,idn.materi,idn.alokasi));
 }
-async function buatDoc(){
-  const jenis=$("dJenis").value,kelas=$("dKelas").value,mapel=$("dMapel").value||"-",
-        materi=$("dMateri").value||"-",alokasi=$("dAlokasi").value||"-";
-  const isi=templateDoc(jenis,kelas,mapel,materi,alokasi);
-  lastDoc={jenis,kelas,mapel,materi,isi};
-  $("docOut").innerHTML=`<div class="doc" id="docText">${esc(isi)}</div>
-  <p class="row no-print"><button class="btn" onclick="simpanDoc()">Simpan ke Server</button>
-  <button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Dokumen tersalin.')">Salin</button>
-  <button class="btn2" onclick="window.print()">Cetak / PDF</button></p>`;
+async function simpanDoc(){
+  await api("save",TOKEN,"Dokumen",lastDoc);
+  alert("Dokumen tersimpan. Lihat di menu Download Perangkat Ajar.");
 }
-async function simpanDoc(){await api("save",TOKEN,"Dokumen",lastDoc);alert("Dokumen tersimpan.");pgPerangkat()}
-function bukaDoc(id){const d=window._docs.find(x=>x.id===id);lastDoc=d;
+function bukaDoc(id){
+  const d=(window._docs||[]).find(x=>String(x.id)===String(id));if(!d)return;
+  lastDoc=d;
   $("docOut").innerHTML=`<div class="doc">${esc(d.isi)}</div>
   <p class="row no-print"><button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Dokumen tersalin.')">Salin</button>
-  <button class="btn2" onclick="window.print()">Cetak / PDF</button></p>`;
-  window.scrollTo(0,0)}
+  <button class="btn2" onclick="cetakDocTersimpan('${esc(d.id)}')">🖨️ Cetak / PDF</button>
+  <button class="btn2" onclick="unduhWordDoc(lastDoc)">⬇ Unduh Word</button></p>`;
+  window.scrollTo(0,0);
+}
 async function hapusData(kind,id,page){
   if(!confirm("Hapus data ini?"))return;
   await api("remove",TOKEN,kind,id);go(page);
@@ -953,28 +1210,6 @@ function renderHasilSiswa(nama,h){
   window.scrollTo(0,0);
 }
 
-/* ---------- Jadwal & Penilaian ---------- */
-async function pgJadwal(seq){
-  seq=seq??++RENDER_SEQ;
-  const [jadwal,nilai]=await Promise.all([api("list",TOKEN,"Jadwal"),api("list",TOKEN,"Nilai")]);
-  if(seq!==RENDER_SEQ)return;
-  $("page").innerHTML=`<div class="card" id="secJadwal"><h3>Jadwal Pelajaran</h3>
-  <div class="col2"><div><label>Kelas</label><select id="jKelas">${kelasOpts()}</select></div>
-  <div><label>Hari</label><select id="jHari">${["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"].map(h=>`<option>${h}</option>`).join("")}</select></div>
-  <div><label>Jam</label><input id="jJam" placeholder="07.30-08.40"></div>
-  <div><label>Mata Pelajaran</label><input id="jMapel"></div>
-  <div><label>Guru</label><input id="jGuru" value="${esc(USER.nama)}"></div></div>
-  <p><button class="btn" onclick="simpanBaris('Jadwal',{kelas:$('jKelas').value,hari:$('jHari').value,jam:$('jJam').value,mapel:$('jMapel').value,guru:$('jGuru').value},'jadwal')">Tambah Jadwal</button></p>
-  ${tabel(jadwal,["kelas","hari","jam","mapel","guru"],["Kelas","Hari","Jam","Mapel","Guru"],"Jadwal","jadwal")}</div>
-  <div class="card" id="secPenilaian"><h3>Rekap Nilai</h3>
-  <div class="col2"><div><label>Kelas</label><select id="nKelas">${kelasOpts()}</select></div>
-  <div><label>Mata Pelajaran</label><input id="nMapel"></div>
-  <div><label>Nama Siswa</label><input id="nNama"></div>
-  <div><label>Nilai</label><input id="nNilai" type="number" min="0" max="100"></div>
-  <div><label>Keterangan</label><input id="nKet"></div></div>
-  <p><button class="btn" onclick="simpanBaris('Nilai',{kelas:$('nKelas').value,mapel:$('nMapel').value,nama:$('nNama').value,nilai:$('nNilai').value,keterangan:$('nKet').value},'jadwal')">Tambah Nilai</button></p>
-  ${tabel(nilai,["kelas","mapel","nama","nilai","keterangan"],["Kelas","Mapel","Nama Siswa","Nilai","Keterangan"],"Nilai","jadwal")}</div>`;
-}
 function tabel(rows,cols,heads,kind,page){
   if(!rows.length)return '<p class="muted">Belum ada data.</p>';
   return `<table><tr>${heads.map(h=>`<th>${h}</th>`).join("")}<th></th></tr>
@@ -990,8 +1225,6 @@ const NAMA_BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agus
   "September","Oktober","November","Desember"];
 async function pgAdmin(seq){
   seq=seq??++RENDER_SEQ;
-  const ag=await api("list",TOKEN,"Agenda");
-  if(seq!==RENDER_SEQ)return;
   const today=new Date().toISOString().slice(0,10);
   if(!absState.bulan)absState.bulan=today.slice(0,7);
   if(!rekapState.bulan)rekapState.bulan=absState.bulan;
@@ -1000,7 +1233,9 @@ async function pgAdmin(seq){
     rekapState.ta=mm>=7?yy+"/"+(yy+1):(yy-1)+"/"+yy;
     rekapState.semester=mm>=7?"1":"2";}
   const admin=USER.role==="admin";
-  $("page").innerHTML=`<div class="card" id="secAbsensi"><h3>Absensi Siswa</h3>
+  $ ("page").innerHTML=`<div class="card" id="secAbsManual"><h3>Input Absensi Harian</h3>
+  <div id="absManualWrap"><p class="muted">Memuat...</p></div></div>
+  <div class="card" id="secAbsensi"><h3>Absensi Siswa — Grid Bulanan</h3>
   <p class="muted">Ketik di kotak tanggal: <b>H</b> hadir, <b>S</b> sakit, <b>I</b> izin,
   <b>A</b> tanpa keterangan. Huruf kecil boleh. Enter/panah untuk pindah kotak.
   Klik nomor tanggal di kepala tabel untuk menandai libur: sekali klik
@@ -1051,14 +1286,8 @@ async function pgAdmin(seq){
   <button class="btn2" onclick="cetakRekap()">🖨️ Cetak Rekap</button></p>
   <div id="rekapWrap"><p class="muted">Klik Tampilkan Rekap untuk melihat rekap absensi.</p></div>
   </div>
-  <div class="card no-print" id="secAgenda"><h3>Agenda Mengajar Harian</h3>
-  <div class="col2"><div><label>Tanggal</label><input id="gTgl" type="date" value="${today}"></div>
-  <div><label>Kelas</label><select id="gKelas">${kelasOpts()}</select></div>
-  <div><label>Mata Pelajaran</label><input id="gMapel"></div>
-  <div><label>Materi yang Diajarkan</label><input id="gMateri"></div></div>
-  <p><button class="btn" onclick="simpanBaris('Agenda',{tanggal:$('gTgl').value,kelas:$('gKelas').value,mapel:$('gMapel').value,materi:$('gMateri').value},'admin')">Simpan Agenda</button></p>
-  ${tabel(ag,["tanggal","kelas","mapel","materi"],["Tanggal","Kelas","Mapel","Materi"],"Agenda","admin")}</div>`;
-  muatAbsensi();muatRekap();
+`;
+  muatAbsManual();muatAbsensi();muatRekap();
 }
 function normalLibur(libur){
   const out={};
@@ -1272,68 +1501,7 @@ async function muatRekap(){
 }
 function cetakRekap(){
   if(!rekapState.hasil){alert("Tampilkan rekap dulu sebelum mencetak.");return}
-  const hasil=rekapState.hasil;
-  const cakupan=rekapState.kelas==="semua"?"Semua Kelas":"Kelas "+rekapState.kelas;
-  const w=window.open("","_blank");
-  if(!w){alert("Popup cetak terblokir browser. Izinkan popup lalu coba lagi.");return}
-  w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
-  <title>Rekap Absensi ${esc(rekapState.judul)}</title><style>
-  @page{size:landscape;margin:12mm}
-  body{font-family:"Segoe UI",Arial,sans-serif;color:#111;font-size:12px}
-  .kop{text-align:center;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:12px}
-  .kop h2,.kop h3{margin:2px 0}.kop .sekolah{font-size:18px;font-weight:800}
-  table{width:100%;border-collapse:collapse;margin:8px 0 16px}
-  th,td{border:1px solid #333;padding:4px 6px;text-align:center}
-  thead th{background:#e5e7eb}td.nama{text-align:left}
-  tr.alpa td{background:#fee2e2}
-  .ttd{margin-top:28px;display:flex;justify-content:flex-end}
-  .ttd div{text-align:center;width:280px}.ttd .nama{margin-top:64px;font-weight:800;text-decoration:underline}
-  </style></head><body>
-  <div class="kop"><div class="sekolah">UPT SDN 233 USSU</div>
-  <div>Kabupaten Luwu Timur</div>
-  <h3>REKAP ABSENSI SISWA</h3>
-  <div><b>${esc(rekapState.judul)} · ${esc(cakupan)}</b></div></div>
-  <h4>Rekap per Kelas</h4>
-  <table><thead><tr><th>Kelas</th><th>Jumlah Siswa</th><th>Hari Efektif</th>
-  <th>S</th><th>I</th><th>A</th><th>H</th><th>% Kehadiran</th></tr></thead><tbody>
-  ${hasil.perKelas.map(k=>`<tr><td>${esc(k.kelas)}</td><td>${k.jumlahSiswa}</td>
-    <td>${k.hariEfektif}</td><td>${k.S}</td><td>${k.I}</td><td>${k.A}</td><td>${k.H}</td>
-    <td>${fmtPersen(k.persenHadir)}</td></tr>`).join("")}
-  </tbody></table>
-  ${hasil.perKelas.map(k=>`<h4>Rekap per Siswa · Kelas ${esc(k.kelas)}</h4>
-  <table><thead><tr><th rowspan="2">NO</th><th rowspan="2">NIPD</th><th rowspan="2">NISN</th>
-  <th rowspan="2">NAMA SISWA</th><th rowspan="2">L/P</th><th colspan="4">KET</th>
-  <th rowspan="2">% Hadir</th></tr><tr><th>S</th><th>I</th><th>A</th><th>H</th></tr></thead>
-  <tbody>${k.siswa.map((s,i)=>`<tr class="${s.A>=3?"alpa":""}"><td>${i+1}</td>
-    <td>${esc(s.nipd||"")}</td><td>${esc(s.nisn||"")}</td><td class="nama">${esc(s.nama)}</td>
-    <td>${esc(s.lp||"")}</td><td>${s.S}</td><td>${s.I}</td><td>${s.A}</td><td>${s.H}</td>
-    <td>${fmtPersen(s.persenHadir)}</td></tr>`).join("")}</tbody></table>`).join("")}
-  <div class="ttd"><div>Ussu, ${new Date().toLocaleDateString("id-ID",
-    {day:"numeric",month:"long",year:"numeric"})}<br>Kepala Sekolah
-    <div class="nama">PATMAWATI, S.Hi.,M.Si.</div></div></div>
-  </body></html>`);
-  w.document.close();w.focus();w.print();
-}
-
-/* ---------- Laporan ---------- */
-async function pgLaporan(seq){
-  seq=seq??++RENDER_SEQ;
-  const bulanIni=new Date().toISOString().slice(0,7);
-  const [d,guru,rekap]=await Promise.all([api("dashboard",TOKEN),api("listGuru",TOKEN),
-    api("rekapAbsensi",TOKEN,[bulanIni],"semua").catch(()=>null)]);
-  if(seq!==RENDER_SEQ)return;
-  $("page").innerHTML=`<div class="card"><h3>Laporan Administrasi Guru</h3>
-  <p><b>UPT SDN 233 Ussu</b> · Kabupaten Luwu Timur<br>
-  Kepala Sekolah: PATMAWATI, S.Hi.,M.Si.<br>Email: sdn233ussumalili@gmail.com</p>
-  <table><tr><th>Data</th><th>Jumlah</th></tr>
-  ${[["Guru",d.guru],["Dokumen perangkat pembelajaran",d.dokumen],["Jadwal pelajaran",d.jadwal],
-     ["Data nilai",d.nilai],["Catatan absensi",d.absensi],["Agenda mengajar",d.agenda]]
-    .map(([t,n])=>`<tr><td>${t}</td><td>${n}</td></tr>`).join("")}</table>
-  <h4>Daftar Guru</h4><ol>${guru.map(g=>`<li>${esc(g.nama)} — ${esc(g.jabatan)}</li>`).join("")}</ol>
-  ${rekap?`<h4>Ringkasan Rekap Absensi Bulan ${NAMA_BULAN[Number(bulanIni.slice(5,7))-1]} ${bulanIni.slice(0,4)}</h4>
-  ${tabelRekapKelas(rekap)}
-  <p class="muted">Rekap lengkap per siswa dan per semester ada di menu Administrasi.</p>`:""}
-  <p class="no-print"><button class="btn" onclick="window.print()">Cetak / PDF Laporan</button></p></div>`;
+  cetakRekapHasil(rekapState.hasil,rekapState.judul,rekapState.kelas);
 }
 
 /* ---------- Pengaturan ---------- */
@@ -1341,15 +1509,39 @@ async function pgPengaturan(seq){
   seq=seq??++RENDER_SEQ;
   const [p,guru]=await Promise.all([api("getPengaturan",TOKEN),api("listGuru",TOKEN)]);
   if(seq!==RENDER_SEQ)return;
+  PENGATURAN=p;
   const admin=USER.role==="admin";
-  $("page").innerHTML=`
-  <div class="card"><h3>Data Sekolah</h3>
-  ${admin?`<label>Nama Sekolah</label><input id="pSekolah" value="${esc(p.sekolah||"")}">
-  <label>Kabupaten</label><input id="pKab" value="${esc(p.kabupaten||"")}">
-  <label>Kepala Sekolah</label><input id="pKepala" value="${esc(p.kepala||"")}">
-  <label>API Key Gemini (untuk generator AI)</label><input id="pGemini" type="password" placeholder="Kosongkan bila tidak diganti"><p class="muted" id="geminiStatus"></p><label>Email Sekolah</label><input id="pEmail" value="${esc(p.email||"")}">
-  <p><button class="btn" onclick="simpanPengaturan()">Simpan Data Sekolah</button></p>`
-  :`<p>${esc(p.sekolah)} · ${esc(p.kabupaten)}<br>Kepala Sekolah: ${esc(p.kepala)}<br>Email: ${esc(p.email)}</p>`}
+  const f=(id,label,val,type)=>`<div><label>${label}</label><input id="${id}" ${type?`type="${type}"`:""} value="${esc(val||"")}"></div>`;
+  $ ("page").innerHTML=`
+  <div class="card"><h3>Profil Guru &amp; Kop Sekolah</h3>
+  <p class="muted">Data ini dipakai pada kop laporan, kartu pelajar, dan identitas generator perangkat ajar.</p>
+  ${admin?`<h4>Identitas Guru Pengampu</h4><div class="col2">
+  ${f("pGuruPengampu","Nama Guru Pengampu",p.guruPengampu)}
+  ${f("pNipGuru","NIP Guru",p.nipGuru)}</div>
+  <h4>Kepala Sekolah</h4><div class="col2">
+  ${f("pKepala","Nama Kepala Sekolah",p.kepala)}
+  ${f("pNipKepala","NIP Kepala Sekolah",p.nipKepala)}</div>
+  <h4>Identitas Sekolah</h4><div class="col2">
+  ${f("pPemerintah","Pemerintah / Dinas",p.pemerintah||"Pemerintah Kabupaten Luwu Timur")}
+  ${f("pSekolah","Nama Sekolah",p.sekolah)}
+  ${f("pKab","Kabupaten",p.kabupaten)}
+  ${f("pAlamat","Alamat Sekolah",p.alamat)}
+  ${f("pTelepon","Telepon Sekolah",p.telepon)}
+  ${f("pEmail","Email Sekolah",p.email)}
+  ${f("pKotaTtd","Kota Tanda Tangan",p.kotaTtd||"Ussu")}</div>
+  <p class="muted">Logo Kabupaten Luwu Timur dan logo Lutim Juara sudah terpasang pada login, sidebar, dan kartu pelajar.</p>
+  <h4>Generator AI</h4>
+  <label>API Key Gemini (untuk generator AI)</label>
+  <input id="pGemini" type="password" placeholder="Kosongkan bila tidak diganti">
+  <p class="muted" id="geminiStatus"></p>
+  <p><button class="btn" onclick="simpanPengaturan()">💾 Simpan Profil &amp; Kop Sekolah</button></p>`
+  :`<p><b>${esc(p.pemerintah||"Pemerintah Kabupaten Luwu Timur")}</b><br>
+  <b>${esc(p.sekolah)}</b> · ${esc(p.kabupaten)}<br>
+  ${p.alamat?esc(p.alamat)+"<br>":""}${p.telepon?"Telp. "+esc(p.telepon)+"<br>":""}
+  Kepala Sekolah: ${esc(p.kepala)}${p.nipKepala?" (NIP. "+esc(p.nipKepala)+")":""}<br>
+  Guru Pengampu: ${esc(p.guruPengampu||"-")}${p.nipGuru?" (NIP. "+esc(p.nipGuru)+")":""}<br>
+  Email: ${esc(p.email)}</p>
+  <p class="muted">Perubahan profil dan kop sekolah dilakukan admin.</p>`}
   </div>
   <div class="card"><h3>Daftar Guru</h3>
   <table><tr><th>Nama</th><th>Jabatan</th><th>Akun Login</th>${admin?"<th></th>":""}</tr>
@@ -1370,14 +1562,19 @@ async function pgPengaturan(seq){
   <label>Password Lama</label><input id="pwLama" type="password">
   <label>Password Baru</label><input id="pwBaru" type="password">
   <p><button class="btn" onclick="gantiPw()">Ganti Password</button></p></div>`;
-  window._guru=guru;const gs=$("geminiStatus");if(gs)gs.textContent=p.gemini_key==="terpasang"?"Status: API key Gemini sudah terpasang.":"Status: API key Gemini belum terpasang.";
+  window._guru=guru;const gs=$("geminiStatus");
+  if(gs)gs.textContent=p.gemini_key==="terpasang"?"Status: API key Gemini sudah terpasang.":"Status: API key Gemini belum terpasang.";
 }
 async function simpanPengaturan(){
   const obj={sekolah:$("pSekolah").value,kabupaten:$("pKab").value,
-    kepala:$("pKepala").value,email:$("pEmail").value};
+    kepala:$("pKepala").value,email:$("pEmail").value,
+    pemerintah:$("pPemerintah").value,alamat:$("pAlamat").value,
+    telepon:$("pTelepon").value,kotaTtd:$("pKotaTtd").value,
+    guruPengampu:$("pGuruPengampu").value,nipGuru:$("pNipGuru").value,
+    nipKepala:$("pNipKepala").value};
   if($("pGemini").value.trim())obj.gemini_key=$("pGemini").value.trim();
   await api("savePengaturan",TOKEN,obj);
-  alert("Data sekolah tersimpan.");pgPengaturan();
+  PENGATURAN={...PENGATURAN,...obj};alert("Profil guru & kop sekolah tersimpan.");pgPengaturan();
 }
 function editGuru(id){const g=window._guru.find(x=>x.id===id);
   $("guruFormTitle").textContent="Ubah Guru / Buat Akun Login";
@@ -1393,6 +1590,2932 @@ async function hapusGuru(id){if(!confirm("Hapus guru ini?"))return;
 async function gantiPw(){
   try{await api("gantiPassword",TOKEN,$("pwLama").value,$("pwBaru").value);
     alert("Password berhasil diganti.")}catch(e){alert(e.message)}
+}
+
+/* QR encoder lokal: qrcode (MIT, Ryan Day) dibundel agar kartu QR dibuat di browser, data siswa tidak dikirim ke layanan luar. */
+const QRCodeLokal=(()=>{const __m={};const __c={};
+function __req(from){return function(r){let n=r.startsWith('./')?'core/'+r.slice(2):r;
+if(__c[n])return __c[n].exports;const m={exports:{}};__c[n]=m;__m[n](m,m.exports,__req(n));return m.exports}}
+__m['core/qrcode']=function(module,exports,require){
+const Utils = require('./utils')
+const ECLevel = require('./error-correction-level')
+const BitBuffer = require('./bit-buffer')
+const BitMatrix = require('./bit-matrix')
+const AlignmentPattern = require('./alignment-pattern')
+const FinderPattern = require('./finder-pattern')
+const MaskPattern = require('./mask-pattern')
+const ECCode = require('./error-correction-code')
+const ReedSolomonEncoder = require('./reed-solomon-encoder')
+const Version = require('./version')
+const FormatInfo = require('./format-info')
+const Mode = require('./mode')
+const Segments = require('./segments')
+
+
+
+
+function setupFinderPattern (matrix, version) {
+  const size = matrix.size
+  const pos = FinderPattern.getPositions(version)
+
+  for (let i = 0; i < pos.length; i++) {
+    const row = pos[i][0]
+    const col = pos[i][1]
+
+    for (let r = -1; r <= 7; r++) {
+      if (row + r <= -1 || size <= row + r) continue
+
+      for (let c = -1; c <= 7; c++) {
+        if (col + c <= -1 || size <= col + c) continue
+
+        if ((r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+          (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+          (r >= 2 && r <= 4 && c >= 2 && c <= 4)) {
+          matrix.set(row + r, col + c, true, true)
+        } else {
+          matrix.set(row + r, col + c, false, true)
+        }
+      }
+    }
+  }
+}
+
+
+function setupTimingPattern (matrix) {
+  const size = matrix.size
+
+  for (let r = 8; r < size - 8; r++) {
+    const value = r % 2 === 0
+    matrix.set(r, 6, value, true)
+    matrix.set(6, r, value, true)
+  }
+}
+
+
+function setupAlignmentPattern (matrix, version) {
+  const pos = AlignmentPattern.getPositions(version)
+
+  for (let i = 0; i < pos.length; i++) {
+    const row = pos[i][0]
+    const col = pos[i][1]
+
+    for (let r = -2; r <= 2; r++) {
+      for (let c = -2; c <= 2; c++) {
+        if (r === -2 || r === 2 || c === -2 || c === 2 ||
+          (r === 0 && c === 0)) {
+          matrix.set(row + r, col + c, true, true)
+        } else {
+          matrix.set(row + r, col + c, false, true)
+        }
+      }
+    }
+  }
+}
+
+
+function setupVersionInfo (matrix, version) {
+  const size = matrix.size
+  const bits = Version.getEncodedBits(version)
+  let row, col, mod
+
+  for (let i = 0; i < 18; i++) {
+    row = Math.floor(i / 3)
+    col = i % 3 + size - 8 - 3
+    mod = ((bits >> i) & 1) === 1
+
+    matrix.set(row, col, mod, true)
+    matrix.set(col, row, mod, true)
+  }
+}
+
+
+function setupFormatInfo (matrix, errorCorrectionLevel, maskPattern) {
+  const size = matrix.size
+  const bits = FormatInfo.getEncodedBits(errorCorrectionLevel, maskPattern)
+  let i, mod
+
+  for (i = 0; i < 15; i++) {
+    mod = ((bits >> i) & 1) === 1
+
+    // vertical
+    if (i < 6) {
+      matrix.set(i, 8, mod, true)
+    } else if (i < 8) {
+      matrix.set(i + 1, 8, mod, true)
+    } else {
+      matrix.set(size - 15 + i, 8, mod, true)
+    }
+
+    // horizontal
+    if (i < 8) {
+      matrix.set(8, size - i - 1, mod, true)
+    } else if (i < 9) {
+      matrix.set(8, 15 - i - 1 + 1, mod, true)
+    } else {
+      matrix.set(8, 15 - i - 1, mod, true)
+    }
+  }
+
+  // fixed module
+  matrix.set(size - 8, 8, 1, true)
+}
+
+
+function setupData (matrix, data) {
+  const size = matrix.size
+  let inc = -1
+  let row = size - 1
+  let bitIndex = 7
+  let byteIndex = 0
+
+  for (let col = size - 1; col > 0; col -= 2) {
+    if (col === 6) col--
+
+    while (true) {
+      for (let c = 0; c < 2; c++) {
+        if (!matrix.isReserved(row, col - c)) {
+          let dark = false
+
+          if (byteIndex < data.length) {
+            dark = (((data[byteIndex] >>> bitIndex) & 1) === 1)
+          }
+
+          matrix.set(row, col - c, dark)
+          bitIndex--
+
+          if (bitIndex === -1) {
+            byteIndex++
+            bitIndex = 7
+          }
+        }
+      }
+
+      row += inc
+
+      if (row < 0 || size <= row) {
+        row -= inc
+        inc = -inc
+        break
+      }
+    }
+  }
+}
+
+
+function createData (version, errorCorrectionLevel, segments) {
+  // Prepare data buffer
+  const buffer = new BitBuffer()
+
+  segments.forEach(function (data) {
+    // prefix data with mode indicator (4 bits)
+    buffer.put(data.mode.bit, 4)
+
+    // Prefix data with character count indicator.
+    // The character count indicator is a string of bits that represents the
+    // number of characters that are being encoded.
+    // The character count indicator must be placed after the mode indicator
+    // and must be a certain number of bits long, depending on the QR version
+    // and data mode
+    // @see {@link Mode.getCharCountIndicator}.
+    buffer.put(data.getLength(), Mode.getCharCountIndicator(data.mode, version))
+
+    // add binary data sequence to buffer
+    data.write(buffer)
+  })
+
+  // Calculate required number of bits
+  const totalCodewords = Utils.getSymbolTotalCodewords(version)
+  const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel)
+  const dataTotalCodewordsBits = (totalCodewords - ecTotalCodewords) * 8
+
+  // Add a terminator.
+  // If the bit string is shorter than the total number of required bits,
+  // a terminator of up to four 0s must be added to the right side of the string.
+  // If the bit string is more than four bits shorter than the required number of bits,
+  // add four 0s to the end.
+  if (buffer.getLengthInBits() + 4 <= dataTotalCodewordsBits) {
+    buffer.put(0, 4)
+  }
+
+  // If the bit string is fewer than four bits shorter, add only the number of 0s that
+  // are needed to reach the required number of bits.
+
+  // After adding the terminator, if the number of bits in the string is not a multiple of 8,
+  // pad the string on the right with 0s to make the string's length a multiple of 8.
+  while (buffer.getLengthInBits() % 8 !== 0) {
+    buffer.putBit(0)
+  }
+
+  // Add pad bytes if the string is still shorter than the total number of required bits.
+  // Extend the buffer to fill the data capacity of the symbol corresponding to
+  // the Version and Error Correction Level by adding the Pad Codewords 11101100 (0xEC)
+  // and 00010001 (0x11) alternately.
+  const remainingByte = (dataTotalCodewordsBits - buffer.getLengthInBits()) / 8
+  for (let i = 0; i < remainingByte; i++) {
+    buffer.put(i % 2 ? 0x11 : 0xEC, 8)
+  }
+
+  return createCodewords(buffer, version, errorCorrectionLevel)
+}
+
+
+function createCodewords (bitBuffer, version, errorCorrectionLevel) {
+  // Total codewords for this QR code version (Data + Error correction)
+  const totalCodewords = Utils.getSymbolTotalCodewords(version)
+
+  // Total number of error correction codewords
+  const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel)
+
+  // Total number of data codewords
+  const dataTotalCodewords = totalCodewords - ecTotalCodewords
+
+  // Total number of blocks
+  const ecTotalBlocks = ECCode.getBlocksCount(version, errorCorrectionLevel)
+
+  // Calculate how many blocks each group should contain
+  const blocksInGroup2 = totalCodewords % ecTotalBlocks
+  const blocksInGroup1 = ecTotalBlocks - blocksInGroup2
+
+  const totalCodewordsInGroup1 = Math.floor(totalCodewords / ecTotalBlocks)
+
+  const dataCodewordsInGroup1 = Math.floor(dataTotalCodewords / ecTotalBlocks)
+  const dataCodewordsInGroup2 = dataCodewordsInGroup1 + 1
+
+  // Number of EC codewords is the same for both groups
+  const ecCount = totalCodewordsInGroup1 - dataCodewordsInGroup1
+
+  // Initialize a Reed-Solomon encoder with a generator polynomial of degree ecCount
+  const rs = new ReedSolomonEncoder(ecCount)
+
+  let offset = 0
+  const dcData = new Array(ecTotalBlocks)
+  const ecData = new Array(ecTotalBlocks)
+  let maxDataSize = 0
+  const buffer = new Uint8Array(bitBuffer.buffer)
+
+  // Divide the buffer into the required number of blocks
+  for (let b = 0; b < ecTotalBlocks; b++) {
+    const dataSize = b < blocksInGroup1 ? dataCodewordsInGroup1 : dataCodewordsInGroup2
+
+    // extract a block of data from buffer
+    dcData[b] = buffer.slice(offset, offset + dataSize)
+
+    // Calculate EC codewords for this data block
+    ecData[b] = rs.encode(dcData[b])
+
+    offset += dataSize
+    maxDataSize = Math.max(maxDataSize, dataSize)
+  }
+
+  // Create final data
+  // Interleave the data and error correction codewords from each block
+  const data = new Uint8Array(totalCodewords)
+  let index = 0
+  let i, r
+
+  // Add data codewords
+  for (i = 0; i < maxDataSize; i++) {
+    for (r = 0; r < ecTotalBlocks; r++) {
+      if (i < dcData[r].length) {
+        data[index++] = dcData[r][i]
+      }
+    }
+  }
+
+  // Apped EC codewords
+  for (i = 0; i < ecCount; i++) {
+    for (r = 0; r < ecTotalBlocks; r++) {
+      data[index++] = ecData[r][i]
+    }
+  }
+
+  return data
+}
+
+
+function createSymbol (data, version, errorCorrectionLevel, maskPattern) {
+  let segments
+
+  if (Array.isArray(data)) {
+    segments = Segments.fromArray(data)
+  } else if (typeof data === 'string') {
+    let estimatedVersion = version
+
+    if (!estimatedVersion) {
+      const rawSegments = Segments.rawSplit(data)
+
+      // Estimate best version that can contain raw splitted segments
+      estimatedVersion = Version.getBestVersionForData(rawSegments, errorCorrectionLevel)
+    }
+
+    // Build optimized segments
+    // If estimated version is undefined, try with the highest version
+    segments = Segments.fromString(data, estimatedVersion || 40)
+  } else {
+    throw new Error('Invalid data')
+  }
+
+  // Get the min version that can contain data
+  const bestVersion = Version.getBestVersionForData(segments, errorCorrectionLevel)
+
+  // If no version is found, data cannot be stored
+  if (!bestVersion) {
+    throw new Error('The amount of data is too big to be stored in a QR Code')
+  }
+
+  // If not specified, use min version as default
+  if (!version) {
+    version = bestVersion
+
+  // Check if the specified version can contain the data
+  } else if (version < bestVersion) {
+    throw new Error('\n' +
+      'The chosen QR Code version cannot contain this amount of data.\n' +
+      'Minimum version required to store current data is: ' + bestVersion + '.\n'
+    )
+  }
+
+  const dataBits = createData(version, errorCorrectionLevel, segments)
+
+  // Allocate matrix buffer
+  const moduleCount = Utils.getSymbolSize(version)
+  const modules = new BitMatrix(moduleCount)
+
+  // Add function modules
+  setupFinderPattern(modules, version)
+  setupTimingPattern(modules)
+  setupAlignmentPattern(modules, version)
+
+  // Add temporary dummy bits for format info just to set them as reserved.
+  // This is needed to prevent these bits from being masked by {@link MaskPattern.applyMask}
+  // since the masking operation must be performed only on the encoding region.
+  // These blocks will be replaced with correct values later in code.
+  setupFormatInfo(modules, errorCorrectionLevel, 0)
+
+  if (version >= 7) {
+    setupVersionInfo(modules, version)
+  }
+
+  // Add data codewords
+  setupData(modules, dataBits)
+
+  if (isNaN(maskPattern)) {
+    // Find best mask pattern
+    maskPattern = MaskPattern.getBestMask(modules,
+      setupFormatInfo.bind(null, modules, errorCorrectionLevel))
+  }
+
+  // Apply mask pattern
+  MaskPattern.applyMask(maskPattern, modules)
+
+  // Replace format info bits with correct values
+  setupFormatInfo(modules, errorCorrectionLevel, maskPattern)
+
+  return {
+    modules: modules,
+    version: version,
+    errorCorrectionLevel: errorCorrectionLevel,
+    maskPattern: maskPattern,
+    segments: segments
+  }
+}
+
+
+exports.create = function create (data, options) {
+  if (typeof data === 'undefined' || data === '') {
+    throw new Error('No input text')
+  }
+
+  let errorCorrectionLevel = ECLevel.M
+  let version
+  let mask
+
+  if (typeof options !== 'undefined') {
+    // Use higher error correction level as default
+    errorCorrectionLevel = ECLevel.from(options.errorCorrectionLevel, ECLevel.M)
+    version = Version.from(options.version)
+    mask = MaskPattern.from(options.maskPattern)
+
+    if (options.toSJISFunc) {
+      Utils.setToSJISFunction(options.toSJISFunc)
+    }
+  }
+
+  return createSymbol(data, version, errorCorrectionLevel, mask)
+}
+
+};
+__m['core/utils']=function(module,exports,require){
+let toSJISFunction
+const CODEWORDS_COUNT = [
+  0, // Not used
+  26, 44, 70, 100, 134, 172, 196, 242, 292, 346,
+  404, 466, 532, 581, 655, 733, 815, 901, 991, 1085,
+  1156, 1258, 1364, 1474, 1588, 1706, 1828, 1921, 2051, 2185,
+  2323, 2465, 2611, 2761, 2876, 3034, 3196, 3362, 3532, 3706
+]
+
+
+exports.getSymbolSize = function getSymbolSize (version) {
+  if (!version) throw new Error('"version" cannot be null or undefined')
+  if (version < 1 || version > 40) throw new Error('"version" should be in range from 1 to 40')
+  return version * 4 + 17
+}
+
+
+exports.getSymbolTotalCodewords = function getSymbolTotalCodewords (version) {
+  return CODEWORDS_COUNT[version]
+}
+
+
+exports.getBCHDigit = function (data) {
+  let digit = 0
+
+  while (data !== 0) {
+    digit++
+    data >>>= 1
+  }
+
+  return digit
+}
+
+exports.setToSJISFunction = function setToSJISFunction (f) {
+  if (typeof f !== 'function') {
+    throw new Error('"toSJISFunc" is not a valid function.')
+  }
+
+  toSJISFunction = f
+}
+
+exports.isKanjiModeEnabled = function () {
+  return typeof toSJISFunction !== 'undefined'
+}
+
+exports.toSJIS = function toSJIS (kanji) {
+  return toSJISFunction(kanji)
+}
+
+};
+__m['core/error-correction-level']=function(module,exports,require){
+exports.L = { bit: 1 }
+exports.M = { bit: 0 }
+exports.Q = { bit: 3 }
+exports.H = { bit: 2 }
+
+function fromString (string) {
+  if (typeof string !== 'string') {
+    throw new Error('Param is not a string')
+  }
+
+  const lcStr = string.toLowerCase()
+
+  switch (lcStr) {
+    case 'l':
+    case 'low':
+      return exports.L
+
+    case 'm':
+    case 'medium':
+      return exports.M
+
+    case 'q':
+    case 'quartile':
+      return exports.Q
+
+    case 'h':
+    case 'high':
+      return exports.H
+
+    default:
+      throw new Error('Unknown EC Level: ' + string)
+  }
+}
+
+exports.isValid = function isValid (level) {
+  return level && typeof level.bit !== 'undefined' &&
+    level.bit >= 0 && level.bit < 4
+}
+
+exports.from = function from (value, defaultValue) {
+  if (exports.isValid(value)) {
+    return value
+  }
+
+  try {
+    return fromString(value)
+  } catch (e) {
+    return defaultValue
+  }
+}
+
+};
+__m['core/bit-buffer']=function(module,exports,require){
+function BitBuffer () {
+  this.buffer = []
+  this.length = 0
+}
+
+BitBuffer.prototype = {
+
+  get: function (index) {
+    const bufIndex = Math.floor(index / 8)
+    return ((this.buffer[bufIndex] >>> (7 - index % 8)) & 1) === 1
+  },
+
+  put: function (num, length) {
+    for (let i = 0; i < length; i++) {
+      this.putBit(((num >>> (length - i - 1)) & 1) === 1)
+    }
+  },
+
+  getLengthInBits: function () {
+    return this.length
+  },
+
+  putBit: function (bit) {
+    const bufIndex = Math.floor(this.length / 8)
+    if (this.buffer.length <= bufIndex) {
+      this.buffer.push(0)
+    }
+
+    if (bit) {
+      this.buffer[bufIndex] |= (0x80 >>> (this.length % 8))
+    }
+
+    this.length++
+  }
+}
+
+module.exports = BitBuffer
+
+};
+__m['core/bit-matrix']=function(module,exports,require){
+
+function BitMatrix (size) {
+  if (!size || size < 1) {
+    throw new Error('BitMatrix size must be defined and greater than 0')
+  }
+
+  this.size = size
+  this.data = new Uint8Array(size * size)
+  this.reservedBit = new Uint8Array(size * size)
+}
+
+
+BitMatrix.prototype.set = function (row, col, value, reserved) {
+  const index = row * this.size + col
+  this.data[index] = value
+  if (reserved) this.reservedBit[index] = true
+}
+
+
+BitMatrix.prototype.get = function (row, col) {
+  return this.data[row * this.size + col]
+}
+
+
+BitMatrix.prototype.xor = function (row, col, value) {
+  this.data[row * this.size + col] ^= value
+}
+
+
+BitMatrix.prototype.isReserved = function (row, col) {
+  return this.reservedBit[row * this.size + col]
+}
+
+module.exports = BitMatrix
+
+};
+__m['core/alignment-pattern']=function(module,exports,require){
+
+
+const getSymbolSize = require('./utils').getSymbolSize
+
+
+exports.getRowColCoords = function getRowColCoords (version) {
+  if (version === 1) return []
+
+  const posCount = Math.floor(version / 7) + 2
+  const size = getSymbolSize(version)
+  const intervals = size === 145 ? 26 : Math.ceil((size - 13) / (2 * posCount - 2)) * 2
+  const positions = [size - 7] // Last coord is always (size - 7)
+
+  for (let i = 1; i < posCount - 1; i++) {
+    positions[i] = positions[i - 1] - intervals
+  }
+
+  positions.push(6) // First coord is always 6
+
+  return positions.reverse()
+}
+
+
+exports.getPositions = function getPositions (version) {
+  const coords = []
+  const pos = exports.getRowColCoords(version)
+  const posLength = pos.length
+
+  for (let i = 0; i < posLength; i++) {
+    for (let j = 0; j < posLength; j++) {
+      // Skip if position is occupied by finder patterns
+      if ((i === 0 && j === 0) || // top-left
+          (i === 0 && j === posLength - 1) || // bottom-left
+          (i === posLength - 1 && j === 0)) { // top-right
+        continue
+      }
+
+      coords.push([pos[i], pos[j]])
+    }
+  }
+
+  return coords
+}
+
+};
+__m['core/finder-pattern']=function(module,exports,require){
+const getSymbolSize = require('./utils').getSymbolSize
+const FINDER_PATTERN_SIZE = 7
+
+
+exports.getPositions = function getPositions (version) {
+  const size = getSymbolSize(version)
+
+  return [
+    // top-left
+    [0, 0],
+    // top-right
+    [size - FINDER_PATTERN_SIZE, 0],
+    // bottom-left
+    [0, size - FINDER_PATTERN_SIZE]
+  ]
+}
+
+};
+__m['core/mask-pattern']=function(module,exports,require){
+
+exports.Patterns = {
+  PATTERN000: 0,
+  PATTERN001: 1,
+  PATTERN010: 2,
+  PATTERN011: 3,
+  PATTERN100: 4,
+  PATTERN101: 5,
+  PATTERN110: 6,
+  PATTERN111: 7
+}
+
+
+const PenaltyScores = {
+  N1: 3,
+  N2: 3,
+  N3: 40,
+  N4: 10
+}
+
+
+exports.isValid = function isValid (mask) {
+  return mask != null && mask !== '' && !isNaN(mask) && mask >= 0 && mask <= 7
+}
+
+
+exports.from = function from (value) {
+  return exports.isValid(value) ? parseInt(value, 10) : undefined
+}
+
+
+exports.getPenaltyN1 = function getPenaltyN1 (data) {
+  const size = data.size
+  let points = 0
+  let sameCountCol = 0
+  let sameCountRow = 0
+  let lastCol = null
+  let lastRow = null
+
+  for (let row = 0; row < size; row++) {
+    sameCountCol = sameCountRow = 0
+    lastCol = lastRow = null
+
+    for (let col = 0; col < size; col++) {
+      let module = data.get(row, col)
+      if (module === lastCol) {
+        sameCountCol++
+      } else {
+        if (sameCountCol >= 5) points += PenaltyScores.N1 + (sameCountCol - 5)
+        lastCol = module
+        sameCountCol = 1
+      }
+
+      module = data.get(col, row)
+      if (module === lastRow) {
+        sameCountRow++
+      } else {
+        if (sameCountRow >= 5) points += PenaltyScores.N1 + (sameCountRow - 5)
+        lastRow = module
+        sameCountRow = 1
+      }
+    }
+
+    if (sameCountCol >= 5) points += PenaltyScores.N1 + (sameCountCol - 5)
+    if (sameCountRow >= 5) points += PenaltyScores.N1 + (sameCountRow - 5)
+  }
+
+  return points
+}
+
+
+exports.getPenaltyN2 = function getPenaltyN2 (data) {
+  const size = data.size
+  let points = 0
+
+  for (let row = 0; row < size - 1; row++) {
+    for (let col = 0; col < size - 1; col++) {
+      const last = data.get(row, col) +
+        data.get(row, col + 1) +
+        data.get(row + 1, col) +
+        data.get(row + 1, col + 1)
+
+      if (last === 4 || last === 0) points++
+    }
+  }
+
+  return points * PenaltyScores.N2
+}
+
+
+exports.getPenaltyN3 = function getPenaltyN3 (data) {
+  const size = data.size
+  let points = 0
+  let bitsCol = 0
+  let bitsRow = 0
+
+  for (let row = 0; row < size; row++) {
+    bitsCol = bitsRow = 0
+    for (let col = 0; col < size; col++) {
+      bitsCol = ((bitsCol << 1) & 0x7FF) | data.get(row, col)
+      if (col >= 10 && (bitsCol === 0x5D0 || bitsCol === 0x05D)) points++
+
+      bitsRow = ((bitsRow << 1) & 0x7FF) | data.get(col, row)
+      if (col >= 10 && (bitsRow === 0x5D0 || bitsRow === 0x05D)) points++
+    }
+  }
+
+  return points * PenaltyScores.N3
+}
+
+
+exports.getPenaltyN4 = function getPenaltyN4 (data) {
+  let darkCount = 0
+  const modulesCount = data.data.length
+
+  for (let i = 0; i < modulesCount; i++) darkCount += data.data[i]
+
+  const k = Math.abs(Math.ceil((darkCount * 100 / modulesCount) / 5) - 10)
+
+  return k * PenaltyScores.N4
+}
+
+
+function getMaskAt (maskPattern, i, j) {
+  switch (maskPattern) {
+    case exports.Patterns.PATTERN000: return (i + j) % 2 === 0
+    case exports.Patterns.PATTERN001: return i % 2 === 0
+    case exports.Patterns.PATTERN010: return j % 3 === 0
+    case exports.Patterns.PATTERN011: return (i + j) % 3 === 0
+    case exports.Patterns.PATTERN100: return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0
+    case exports.Patterns.PATTERN101: return (i * j) % 2 + (i * j) % 3 === 0
+    case exports.Patterns.PATTERN110: return ((i * j) % 2 + (i * j) % 3) % 2 === 0
+    case exports.Patterns.PATTERN111: return ((i * j) % 3 + (i + j) % 2) % 2 === 0
+
+    default: throw new Error('bad maskPattern:' + maskPattern)
+  }
+}
+
+
+exports.applyMask = function applyMask (pattern, data) {
+  const size = data.size
+
+  for (let col = 0; col < size; col++) {
+    for (let row = 0; row < size; row++) {
+      if (data.isReserved(row, col)) continue
+      data.xor(row, col, getMaskAt(pattern, row, col))
+    }
+  }
+}
+
+
+exports.getBestMask = function getBestMask (data, setupFormatFunc) {
+  const numPatterns = Object.keys(exports.Patterns).length
+  let bestPattern = 0
+  let lowerPenalty = Infinity
+
+  for (let p = 0; p < numPatterns; p++) {
+    setupFormatFunc(p)
+    exports.applyMask(p, data)
+
+    // Calculate penalty
+    const penalty =
+      exports.getPenaltyN1(data) +
+      exports.getPenaltyN2(data) +
+      exports.getPenaltyN3(data) +
+      exports.getPenaltyN4(data)
+
+    // Undo previously applied mask
+    exports.applyMask(p, data)
+
+    if (penalty < lowerPenalty) {
+      lowerPenalty = penalty
+      bestPattern = p
+    }
+  }
+
+  return bestPattern
+}
+
+};
+__m['core/error-correction-code']=function(module,exports,require){
+const ECLevel = require('./error-correction-level')
+
+const EC_BLOCKS_TABLE = [
+// L  M  Q  H
+  1, 1, 1, 1,
+  1, 1, 1, 1,
+  1, 1, 2, 2,
+  1, 2, 2, 4,
+  1, 2, 4, 4,
+  2, 4, 4, 4,
+  2, 4, 6, 5,
+  2, 4, 6, 6,
+  2, 5, 8, 8,
+  4, 5, 8, 8,
+  4, 5, 8, 11,
+  4, 8, 10, 11,
+  4, 9, 12, 16,
+  4, 9, 16, 16,
+  6, 10, 12, 18,
+  6, 10, 17, 16,
+  6, 11, 16, 19,
+  6, 13, 18, 21,
+  7, 14, 21, 25,
+  8, 16, 20, 25,
+  8, 17, 23, 25,
+  9, 17, 23, 34,
+  9, 18, 25, 30,
+  10, 20, 27, 32,
+  12, 21, 29, 35,
+  12, 23, 34, 37,
+  12, 25, 34, 40,
+  13, 26, 35, 42,
+  14, 28, 38, 45,
+  15, 29, 40, 48,
+  16, 31, 43, 51,
+  17, 33, 45, 54,
+  18, 35, 48, 57,
+  19, 37, 51, 60,
+  19, 38, 53, 63,
+  20, 40, 56, 66,
+  21, 43, 59, 70,
+  22, 45, 62, 74,
+  24, 47, 65, 77,
+  25, 49, 68, 81
+]
+
+const EC_CODEWORDS_TABLE = [
+// L  M  Q  H
+  7, 10, 13, 17,
+  10, 16, 22, 28,
+  15, 26, 36, 44,
+  20, 36, 52, 64,
+  26, 48, 72, 88,
+  36, 64, 96, 112,
+  40, 72, 108, 130,
+  48, 88, 132, 156,
+  60, 110, 160, 192,
+  72, 130, 192, 224,
+  80, 150, 224, 264,
+  96, 176, 260, 308,
+  104, 198, 288, 352,
+  120, 216, 320, 384,
+  132, 240, 360, 432,
+  144, 280, 408, 480,
+  168, 308, 448, 532,
+  180, 338, 504, 588,
+  196, 364, 546, 650,
+  224, 416, 600, 700,
+  224, 442, 644, 750,
+  252, 476, 690, 816,
+  270, 504, 750, 900,
+  300, 560, 810, 960,
+  312, 588, 870, 1050,
+  336, 644, 952, 1110,
+  360, 700, 1020, 1200,
+  390, 728, 1050, 1260,
+  420, 784, 1140, 1350,
+  450, 812, 1200, 1440,
+  480, 868, 1290, 1530,
+  510, 924, 1350, 1620,
+  540, 980, 1440, 1710,
+  570, 1036, 1530, 1800,
+  570, 1064, 1590, 1890,
+  600, 1120, 1680, 1980,
+  630, 1204, 1770, 2100,
+  660, 1260, 1860, 2220,
+  720, 1316, 1950, 2310,
+  750, 1372, 2040, 2430
+]
+
+
+exports.getBlocksCount = function getBlocksCount (version, errorCorrectionLevel) {
+  switch (errorCorrectionLevel) {
+    case ECLevel.L:
+      return EC_BLOCKS_TABLE[(version - 1) * 4 + 0]
+    case ECLevel.M:
+      return EC_BLOCKS_TABLE[(version - 1) * 4 + 1]
+    case ECLevel.Q:
+      return EC_BLOCKS_TABLE[(version - 1) * 4 + 2]
+    case ECLevel.H:
+      return EC_BLOCKS_TABLE[(version - 1) * 4 + 3]
+    default:
+      return undefined
+  }
+}
+
+
+exports.getTotalCodewordsCount = function getTotalCodewordsCount (version, errorCorrectionLevel) {
+  switch (errorCorrectionLevel) {
+    case ECLevel.L:
+      return EC_CODEWORDS_TABLE[(version - 1) * 4 + 0]
+    case ECLevel.M:
+      return EC_CODEWORDS_TABLE[(version - 1) * 4 + 1]
+    case ECLevel.Q:
+      return EC_CODEWORDS_TABLE[(version - 1) * 4 + 2]
+    case ECLevel.H:
+      return EC_CODEWORDS_TABLE[(version - 1) * 4 + 3]
+    default:
+      return undefined
+  }
+}
+
+};
+__m['core/reed-solomon-encoder']=function(module,exports,require){
+const Polynomial = require('./polynomial')
+
+function ReedSolomonEncoder (degree) {
+  this.genPoly = undefined
+  this.degree = degree
+
+  if (this.degree) this.initialize(this.degree)
+}
+
+
+ReedSolomonEncoder.prototype.initialize = function initialize (degree) {
+  // create an irreducible generator polynomial
+  this.degree = degree
+  this.genPoly = Polynomial.generateECPolynomial(this.degree)
+}
+
+
+ReedSolomonEncoder.prototype.encode = function encode (data) {
+  if (!this.genPoly) {
+    throw new Error('Encoder not initialized')
+  }
+
+  // Calculate EC for this data block
+  // extends data size to data+genPoly size
+  const paddedData = new Uint8Array(data.length + this.degree)
+  paddedData.set(data)
+
+  // The error correction codewords are the remainder after dividing the data codewords
+  // by a generator polynomial
+  const remainder = Polynomial.mod(paddedData, this.genPoly)
+
+  // return EC data blocks (last n byte, where n is the degree of genPoly)
+  // If coefficients number in remainder are less than genPoly degree,
+  // pad with 0s to the left to reach the needed number of coefficients
+  const start = this.degree - remainder.length
+  if (start > 0) {
+    const buff = new Uint8Array(this.degree)
+    buff.set(remainder, start)
+
+    return buff
+  }
+
+  return remainder
+}
+
+module.exports = ReedSolomonEncoder
+
+};
+__m['core/polynomial']=function(module,exports,require){
+const GF = require('./galois-field')
+
+
+exports.mul = function mul (p1, p2) {
+  const coeff = new Uint8Array(p1.length + p2.length - 1)
+
+  for (let i = 0; i < p1.length; i++) {
+    for (let j = 0; j < p2.length; j++) {
+      coeff[i + j] ^= GF.mul(p1[i], p2[j])
+    }
+  }
+
+  return coeff
+}
+
+
+exports.mod = function mod (divident, divisor) {
+  let result = new Uint8Array(divident)
+
+  while ((result.length - divisor.length) >= 0) {
+    const coeff = result[0]
+
+    for (let i = 0; i < divisor.length; i++) {
+      result[i] ^= GF.mul(divisor[i], coeff)
+    }
+
+    // remove all zeros from buffer head
+    let offset = 0
+    while (offset < result.length && result[offset] === 0) offset++
+    result = result.slice(offset)
+  }
+
+  return result
+}
+
+
+exports.generateECPolynomial = function generateECPolynomial (degree) {
+  let poly = new Uint8Array([1])
+  for (let i = 0; i < degree; i++) {
+    poly = exports.mul(poly, new Uint8Array([1, GF.exp(i)]))
+  }
+
+  return poly
+}
+
+};
+__m['core/galois-field']=function(module,exports,require){
+const EXP_TABLE = new Uint8Array(512)
+const LOG_TABLE = new Uint8Array(256)
+
+;(function initTables () {
+  let x = 1
+  for (let i = 0; i < 255; i++) {
+    EXP_TABLE[i] = x
+    LOG_TABLE[x] = i
+
+    x <<= 1 // multiply by 2
+
+    // The QR code specification says to use byte-wise modulo 100011101 arithmetic.
+    // This means that when a number is 256 or larger, it should be XORed with 0x11D.
+    if (x & 0x100) { // similar to x >= 256, but a lot faster (because 0x100 == 256)
+      x ^= 0x11D
+    }
+  }
+
+  // Optimization: double the size of the anti-log table so that we don't need to mod 255 to
+  // stay inside the bounds (because we will mainly use this table for the multiplication of
+  // two GF numbers, no more).
+  // @see {@link mul}
+  for (let i = 255; i < 512; i++) {
+    EXP_TABLE[i] = EXP_TABLE[i - 255]
+  }
+}())
+
+
+exports.log = function log (n) {
+  if (n < 1) throw new Error('log(' + n + ')')
+  return LOG_TABLE[n]
+}
+
+
+exports.exp = function exp (n) {
+  return EXP_TABLE[n]
+}
+
+
+exports.mul = function mul (x, y) {
+  if (x === 0 || y === 0) return 0
+
+  // should be EXP_TABLE[(LOG_TABLE[x] + LOG_TABLE[y]) % 255] if EXP_TABLE wasn't oversized
+  // @see {@link initTables}
+  return EXP_TABLE[LOG_TABLE[x] + LOG_TABLE[y]]
+}
+
+};
+__m['core/version']=function(module,exports,require){
+const Utils = require('./utils')
+const ECCode = require('./error-correction-code')
+const ECLevel = require('./error-correction-level')
+const Mode = require('./mode')
+const VersionCheck = require('./version-check')
+
+// Generator polynomial used to encode version information
+const G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0)
+const G18_BCH = Utils.getBCHDigit(G18)
+
+function getBestVersionForDataLength (mode, length, errorCorrectionLevel) {
+  for (let currentVersion = 1; currentVersion <= 40; currentVersion++) {
+    if (length <= exports.getCapacity(currentVersion, errorCorrectionLevel, mode)) {
+      return currentVersion
+    }
+  }
+
+  return undefined
+}
+
+function getReservedBitsCount (mode, version) {
+  // Character count indicator + mode indicator bits
+  return Mode.getCharCountIndicator(mode, version) + 4
+}
+
+function getTotalBitsFromDataArray (segments, version) {
+  let totalBits = 0
+
+  segments.forEach(function (data) {
+    const reservedBits = getReservedBitsCount(data.mode, version)
+    totalBits += reservedBits + data.getBitsLength()
+  })
+
+  return totalBits
+}
+
+function getBestVersionForMixedData (segments, errorCorrectionLevel) {
+  for (let currentVersion = 1; currentVersion <= 40; currentVersion++) {
+    const length = getTotalBitsFromDataArray(segments, currentVersion)
+    if (length <= exports.getCapacity(currentVersion, errorCorrectionLevel, Mode.MIXED)) {
+      return currentVersion
+    }
+  }
+
+  return undefined
+}
+
+
+exports.from = function from (value, defaultValue) {
+  if (VersionCheck.isValid(value)) {
+    return parseInt(value, 10)
+  }
+
+  return defaultValue
+}
+
+
+exports.getCapacity = function getCapacity (version, errorCorrectionLevel, mode) {
+  if (!VersionCheck.isValid(version)) {
+    throw new Error('Invalid QR Code version')
+  }
+
+  // Use Byte mode as default
+  if (typeof mode === 'undefined') mode = Mode.BYTE
+
+  // Total codewords for this QR code version (Data + Error correction)
+  const totalCodewords = Utils.getSymbolTotalCodewords(version)
+
+  // Total number of error correction codewords
+  const ecTotalCodewords = ECCode.getTotalCodewordsCount(version, errorCorrectionLevel)
+
+  // Total number of data codewords
+  const dataTotalCodewordsBits = (totalCodewords - ecTotalCodewords) * 8
+
+  if (mode === Mode.MIXED) return dataTotalCodewordsBits
+
+  const usableBits = dataTotalCodewordsBits - getReservedBitsCount(mode, version)
+
+  // Return max number of storable codewords
+  switch (mode) {
+    case Mode.NUMERIC:
+      return Math.floor((usableBits / 10) * 3)
+
+    case Mode.ALPHANUMERIC:
+      return Math.floor((usableBits / 11) * 2)
+
+    case Mode.KANJI:
+      return Math.floor(usableBits / 13)
+
+    case Mode.BYTE:
+    default:
+      return Math.floor(usableBits / 8)
+  }
+}
+
+
+exports.getBestVersionForData = function getBestVersionForData (data, errorCorrectionLevel) {
+  let seg
+
+  const ecl = ECLevel.from(errorCorrectionLevel, ECLevel.M)
+
+  if (Array.isArray(data)) {
+    if (data.length > 1) {
+      return getBestVersionForMixedData(data, ecl)
+    }
+
+    if (data.length === 0) {
+      return 1
+    }
+
+    seg = data[0]
+  } else {
+    seg = data
+  }
+
+  return getBestVersionForDataLength(seg.mode, seg.getLength(), ecl)
+}
+
+
+exports.getEncodedBits = function getEncodedBits (version) {
+  if (!VersionCheck.isValid(version) || version < 7) {
+    throw new Error('Invalid QR Code version')
+  }
+
+  let d = version << 12
+
+  while (Utils.getBCHDigit(d) - G18_BCH >= 0) {
+    d ^= (G18 << (Utils.getBCHDigit(d) - G18_BCH))
+  }
+
+  return (version << 12) | d
+}
+
+};
+__m['core/mode']=function(module,exports,require){
+const VersionCheck = require('./version-check')
+const Regex = require('./regex')
+
+
+exports.NUMERIC = {
+  id: 'Numeric',
+  bit: 1 << 0,
+  ccBits: [10, 12, 14]
+}
+
+
+exports.ALPHANUMERIC = {
+  id: 'Alphanumeric',
+  bit: 1 << 1,
+  ccBits: [9, 11, 13]
+}
+
+
+exports.BYTE = {
+  id: 'Byte',
+  bit: 1 << 2,
+  ccBits: [8, 16, 16]
+}
+
+
+exports.KANJI = {
+  id: 'Kanji',
+  bit: 1 << 3,
+  ccBits: [8, 10, 12]
+}
+
+
+exports.MIXED = {
+  bit: -1
+}
+
+
+exports.getCharCountIndicator = function getCharCountIndicator (mode, version) {
+  if (!mode.ccBits) throw new Error('Invalid mode: ' + mode)
+
+  if (!VersionCheck.isValid(version)) {
+    throw new Error('Invalid version: ' + version)
+  }
+
+  if (version >= 1 && version < 10) return mode.ccBits[0]
+  else if (version < 27) return mode.ccBits[1]
+  return mode.ccBits[2]
+}
+
+
+exports.getBestModeForData = function getBestModeForData (dataStr) {
+  if (Regex.testNumeric(dataStr)) return exports.NUMERIC
+  else if (Regex.testAlphanumeric(dataStr)) return exports.ALPHANUMERIC
+  else if (Regex.testKanji(dataStr)) return exports.KANJI
+  else return exports.BYTE
+}
+
+
+exports.toString = function toString (mode) {
+  if (mode && mode.id) return mode.id
+  throw new Error('Invalid mode')
+}
+
+
+exports.isValid = function isValid (mode) {
+  return mode && mode.bit && mode.ccBits
+}
+
+
+function fromString (string) {
+  if (typeof string !== 'string') {
+    throw new Error('Param is not a string')
+  }
+
+  const lcStr = string.toLowerCase()
+
+  switch (lcStr) {
+    case 'numeric':
+      return exports.NUMERIC
+    case 'alphanumeric':
+      return exports.ALPHANUMERIC
+    case 'kanji':
+      return exports.KANJI
+    case 'byte':
+      return exports.BYTE
+    default:
+      throw new Error('Unknown mode: ' + string)
+  }
+}
+
+
+exports.from = function from (value, defaultValue) {
+  if (exports.isValid(value)) {
+    return value
+  }
+
+  try {
+    return fromString(value)
+  } catch (e) {
+    return defaultValue
+  }
+}
+
+};
+__m['core/version-check']=function(module,exports,require){
+
+exports.isValid = function isValid (version) {
+  return !isNaN(version) && version >= 1 && version <= 40
+}
+
+};
+__m['core/regex']=function(module,exports,require){
+const numeric = '[0-9]+'
+const alphanumeric = '[A-Z $%*+\\-./:]+'
+let kanji = '(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|' +
+  '[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|' +
+  '[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|' +
+  '[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+'
+kanji = kanji.replace(/u/g, '\\u')
+
+const byte = '(?:(?![A-Z0-9 $%*+\\-./:]|' + kanji + ')(?:.|[\r\n]))+'
+
+exports.KANJI = new RegExp(kanji, 'g')
+exports.BYTE_KANJI = new RegExp('[^A-Z0-9 $%*+\\-./:]+', 'g')
+exports.BYTE = new RegExp(byte, 'g')
+exports.NUMERIC = new RegExp(numeric, 'g')
+exports.ALPHANUMERIC = new RegExp(alphanumeric, 'g')
+
+const TEST_KANJI = new RegExp('^' + kanji + '$')
+const TEST_NUMERIC = new RegExp('^' + numeric + '$')
+const TEST_ALPHANUMERIC = new RegExp('^[A-Z0-9 $%*+\\-./:]+$')
+
+exports.testKanji = function testKanji (str) {
+  return TEST_KANJI.test(str)
+}
+
+exports.testNumeric = function testNumeric (str) {
+  return TEST_NUMERIC.test(str)
+}
+
+exports.testAlphanumeric = function testAlphanumeric (str) {
+  return TEST_ALPHANUMERIC.test(str)
+}
+
+};
+__m['core/format-info']=function(module,exports,require){
+const Utils = require('./utils')
+
+const G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0)
+const G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1)
+const G15_BCH = Utils.getBCHDigit(G15)
+
+
+exports.getEncodedBits = function getEncodedBits (errorCorrectionLevel, mask) {
+  const data = ((errorCorrectionLevel.bit << 3) | mask)
+  let d = data << 10
+
+  while (Utils.getBCHDigit(d) - G15_BCH >= 0) {
+    d ^= (G15 << (Utils.getBCHDigit(d) - G15_BCH))
+  }
+
+  // xor final data with mask pattern in order to ensure that
+  // no combination of Error Correction Level and data mask pattern
+  // will result in an all-zero data string
+  return ((data << 10) | d) ^ G15_MASK
+}
+
+};
+__m['core/segments']=function(module,exports,require){
+const Mode = require('./mode')
+const NumericData = require('./numeric-data')
+const AlphanumericData = require('./alphanumeric-data')
+const ByteData = require('./byte-data')
+const KanjiData = require('./kanji-data')
+const Regex = require('./regex')
+const Utils = require('./utils')
+const dijkstra = require('dijkstrajs')
+
+
+function getStringByteLength (str) {
+  return unescape(encodeURIComponent(str)).length
+}
+
+
+function getSegments (regex, mode, str) {
+  const segments = []
+  let result
+
+  while ((result = regex.exec(str)) !== null) {
+    segments.push({
+      data: result[0],
+      index: result.index,
+      mode: mode,
+      length: result[0].length
+    })
+  }
+
+  return segments
+}
+
+
+function getSegmentsFromString (dataStr) {
+  const numSegs = getSegments(Regex.NUMERIC, Mode.NUMERIC, dataStr)
+  const alphaNumSegs = getSegments(Regex.ALPHANUMERIC, Mode.ALPHANUMERIC, dataStr)
+  let byteSegs
+  let kanjiSegs
+
+  if (Utils.isKanjiModeEnabled()) {
+    byteSegs = getSegments(Regex.BYTE, Mode.BYTE, dataStr)
+    kanjiSegs = getSegments(Regex.KANJI, Mode.KANJI, dataStr)
+  } else {
+    byteSegs = getSegments(Regex.BYTE_KANJI, Mode.BYTE, dataStr)
+    kanjiSegs = []
+  }
+
+  const segs = numSegs.concat(alphaNumSegs, byteSegs, kanjiSegs)
+
+  return segs
+    .sort(function (s1, s2) {
+      return s1.index - s2.index
+    })
+    .map(function (obj) {
+      return {
+        data: obj.data,
+        mode: obj.mode,
+        length: obj.length
+      }
+    })
+}
+
+
+function getSegmentBitsLength (length, mode) {
+  switch (mode) {
+    case Mode.NUMERIC:
+      return NumericData.getBitsLength(length)
+    case Mode.ALPHANUMERIC:
+      return AlphanumericData.getBitsLength(length)
+    case Mode.KANJI:
+      return KanjiData.getBitsLength(length)
+    case Mode.BYTE:
+      return ByteData.getBitsLength(length)
+  }
+}
+
+
+function mergeSegments (segs) {
+  return segs.reduce(function (acc, curr) {
+    const prevSeg = acc.length - 1 >= 0 ? acc[acc.length - 1] : null
+    if (prevSeg && prevSeg.mode === curr.mode) {
+      acc[acc.length - 1].data += curr.data
+      return acc
+    }
+
+    acc.push(curr)
+    return acc
+  }, [])
+}
+
+
+function buildNodes (segs) {
+  const nodes = []
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i]
+
+    switch (seg.mode) {
+      case Mode.NUMERIC:
+        nodes.push([seg,
+          { data: seg.data, mode: Mode.ALPHANUMERIC, length: seg.length },
+          { data: seg.data, mode: Mode.BYTE, length: seg.length }
+        ])
+        break
+      case Mode.ALPHANUMERIC:
+        nodes.push([seg,
+          { data: seg.data, mode: Mode.BYTE, length: seg.length }
+        ])
+        break
+      case Mode.KANJI:
+        nodes.push([seg,
+          { data: seg.data, mode: Mode.BYTE, length: getStringByteLength(seg.data) }
+        ])
+        break
+      case Mode.BYTE:
+        nodes.push([
+          { data: seg.data, mode: Mode.BYTE, length: getStringByteLength(seg.data) }
+        ])
+    }
+  }
+
+  return nodes
+}
+
+
+function buildGraph (nodes, version) {
+  const table = {}
+  const graph = { start: {} }
+  let prevNodeIds = ['start']
+
+  for (let i = 0; i < nodes.length; i++) {
+    const nodeGroup = nodes[i]
+    const currentNodeIds = []
+
+    for (let j = 0; j < nodeGroup.length; j++) {
+      const node = nodeGroup[j]
+      const key = '' + i + j
+
+      currentNodeIds.push(key)
+      table[key] = { node: node, lastCount: 0 }
+      graph[key] = {}
+
+      for (let n = 0; n < prevNodeIds.length; n++) {
+        const prevNodeId = prevNodeIds[n]
+
+        if (table[prevNodeId] && table[prevNodeId].node.mode === node.mode) {
+          graph[prevNodeId][key] =
+            getSegmentBitsLength(table[prevNodeId].lastCount + node.length, node.mode) -
+            getSegmentBitsLength(table[prevNodeId].lastCount, node.mode)
+
+          table[prevNodeId].lastCount += node.length
+        } else {
+          if (table[prevNodeId]) table[prevNodeId].lastCount = node.length
+
+          graph[prevNodeId][key] = getSegmentBitsLength(node.length, node.mode) +
+            4 + Mode.getCharCountIndicator(node.mode, version) // switch cost
+        }
+      }
+    }
+
+    prevNodeIds = currentNodeIds
+  }
+
+  for (let n = 0; n < prevNodeIds.length; n++) {
+    graph[prevNodeIds[n]].end = 0
+  }
+
+  return { map: graph, table: table }
+}
+
+
+function buildSingleSegment (data, modesHint) {
+  let mode
+  const bestMode = Mode.getBestModeForData(data)
+
+  mode = Mode.from(modesHint, bestMode)
+
+  // Make sure data can be encoded
+  if (mode !== Mode.BYTE && mode.bit < bestMode.bit) {
+    throw new Error('"' + data + '"' +
+      ' cannot be encoded with mode ' + Mode.toString(mode) +
+      '.\n Suggested mode is: ' + Mode.toString(bestMode))
+  }
+
+  // Use Mode.BYTE if Kanji support is disabled
+  if (mode === Mode.KANJI && !Utils.isKanjiModeEnabled()) {
+    mode = Mode.BYTE
+  }
+
+  switch (mode) {
+    case Mode.NUMERIC:
+      return new NumericData(data)
+
+    case Mode.ALPHANUMERIC:
+      return new AlphanumericData(data)
+
+    case Mode.KANJI:
+      return new KanjiData(data)
+
+    case Mode.BYTE:
+      return new ByteData(data)
+  }
+}
+
+
+exports.fromArray = function fromArray (array) {
+  return array.reduce(function (acc, seg) {
+    if (typeof seg === 'string') {
+      acc.push(buildSingleSegment(seg, null))
+    } else if (seg.data) {
+      acc.push(buildSingleSegment(seg.data, seg.mode))
+    }
+
+    return acc
+  }, [])
+}
+
+
+exports.fromString = function fromString (data, version) {
+  const segs = getSegmentsFromString(data, Utils.isKanjiModeEnabled())
+
+  const nodes = buildNodes(segs)
+  const graph = buildGraph(nodes, version)
+  const path = dijkstra.find_path(graph.map, 'start', 'end')
+
+  const optimizedSegs = []
+  for (let i = 1; i < path.length - 1; i++) {
+    optimizedSegs.push(graph.table[path[i]].node)
+  }
+
+  return exports.fromArray(mergeSegments(optimizedSegs))
+}
+
+
+exports.rawSplit = function rawSplit (data) {
+  return exports.fromArray(
+    getSegmentsFromString(data, Utils.isKanjiModeEnabled())
+  )
+}
+
+};
+__m['core/numeric-data']=function(module,exports,require){
+const Mode = require('./mode')
+
+function NumericData (data) {
+  this.mode = Mode.NUMERIC
+  this.data = data.toString()
+}
+
+NumericData.getBitsLength = function getBitsLength (length) {
+  return 10 * Math.floor(length / 3) + ((length % 3) ? ((length % 3) * 3 + 1) : 0)
+}
+
+NumericData.prototype.getLength = function getLength () {
+  return this.data.length
+}
+
+NumericData.prototype.getBitsLength = function getBitsLength () {
+  return NumericData.getBitsLength(this.data.length)
+}
+
+NumericData.prototype.write = function write (bitBuffer) {
+  let i, group, value
+
+  // The input data string is divided into groups of three digits,
+  // and each group is converted to its 10-bit binary equivalent.
+  for (i = 0; i + 3 <= this.data.length; i += 3) {
+    group = this.data.substr(i, 3)
+    value = parseInt(group, 10)
+
+    bitBuffer.put(value, 10)
+  }
+
+  // If the number of input digits is not an exact multiple of three,
+  // the final one or two digits are converted to 4 or 7 bits respectively.
+  const remainingNum = this.data.length - i
+  if (remainingNum > 0) {
+    group = this.data.substr(i)
+    value = parseInt(group, 10)
+
+    bitBuffer.put(value, remainingNum * 3 + 1)
+  }
+}
+
+module.exports = NumericData
+
+};
+__m['core/alphanumeric-data']=function(module,exports,require){
+const Mode = require('./mode')
+
+
+const ALPHA_NUM_CHARS = [
+  '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+  'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+  ' ', '$', '%', '*', '+', '-', '.', '/', ':'
+]
+
+function AlphanumericData (data) {
+  this.mode = Mode.ALPHANUMERIC
+  this.data = data
+}
+
+AlphanumericData.getBitsLength = function getBitsLength (length) {
+  return 11 * Math.floor(length / 2) + 6 * (length % 2)
+}
+
+AlphanumericData.prototype.getLength = function getLength () {
+  return this.data.length
+}
+
+AlphanumericData.prototype.getBitsLength = function getBitsLength () {
+  return AlphanumericData.getBitsLength(this.data.length)
+}
+
+AlphanumericData.prototype.write = function write (bitBuffer) {
+  let i
+
+  // Input data characters are divided into groups of two characters
+  // and encoded as 11-bit binary codes.
+  for (i = 0; i + 2 <= this.data.length; i += 2) {
+    // The character value of the first character is multiplied by 45
+    let value = ALPHA_NUM_CHARS.indexOf(this.data[i]) * 45
+
+    // The character value of the second digit is added to the product
+    value += ALPHA_NUM_CHARS.indexOf(this.data[i + 1])
+
+    // The sum is then stored as 11-bit binary number
+    bitBuffer.put(value, 11)
+  }
+
+  // If the number of input data characters is not a multiple of two,
+  // the character value of the final character is encoded as a 6-bit binary number.
+  if (this.data.length % 2) {
+    bitBuffer.put(ALPHA_NUM_CHARS.indexOf(this.data[i]), 6)
+  }
+}
+
+module.exports = AlphanumericData
+
+};
+__m['core/byte-data']=function(module,exports,require){
+const Mode = require('./mode')
+
+function ByteData (data) {
+  this.mode = Mode.BYTE
+  if (typeof (data) === 'string') {
+    this.data = new TextEncoder().encode(data)
+  } else {
+    this.data = new Uint8Array(data)
+  }
+}
+
+ByteData.getBitsLength = function getBitsLength (length) {
+  return length * 8
+}
+
+ByteData.prototype.getLength = function getLength () {
+  return this.data.length
+}
+
+ByteData.prototype.getBitsLength = function getBitsLength () {
+  return ByteData.getBitsLength(this.data.length)
+}
+
+ByteData.prototype.write = function (bitBuffer) {
+  for (let i = 0, l = this.data.length; i < l; i++) {
+    bitBuffer.put(this.data[i], 8)
+  }
+}
+
+module.exports = ByteData
+
+};
+__m['core/kanji-data']=function(module,exports,require){
+const Mode = require('./mode')
+const Utils = require('./utils')
+
+function KanjiData (data) {
+  this.mode = Mode.KANJI
+  this.data = data
+}
+
+KanjiData.getBitsLength = function getBitsLength (length) {
+  return length * 13
+}
+
+KanjiData.prototype.getLength = function getLength () {
+  return this.data.length
+}
+
+KanjiData.prototype.getBitsLength = function getBitsLength () {
+  return KanjiData.getBitsLength(this.data.length)
+}
+
+KanjiData.prototype.write = function (bitBuffer) {
+  let i
+
+  // In the Shift JIS system, Kanji characters are represented by a two byte combination.
+  // These byte values are shifted from the JIS X 0208 values.
+  // JIS X 0208 gives details of the shift coded representation.
+  for (i = 0; i < this.data.length; i++) {
+    let value = Utils.toSJIS(this.data[i])
+
+    // For characters with Shift JIS values from 0x8140 to 0x9FFC:
+    if (value >= 0x8140 && value <= 0x9FFC) {
+      // Subtract 0x8140 from Shift JIS value
+      value -= 0x8140
+
+    // For characters with Shift JIS values from 0xE040 to 0xEBBF
+    } else if (value >= 0xE040 && value <= 0xEBBF) {
+      // Subtract 0xC140 from Shift JIS value
+      value -= 0xC140
+    } else {
+      throw new Error(
+        'Invalid SJIS character: ' + this.data[i] + '\n' +
+        'Make sure your charset is UTF-8')
+    }
+
+    // Multiply most significant byte of result by 0xC0
+    // and add least significant byte to product
+    value = (((value >>> 8) & 0xff) * 0xC0) + (value & 0xff)
+
+    // Convert result to a 13-bit binary string
+    bitBuffer.put(value, 13)
+  }
+}
+
+module.exports = KanjiData
+
+};
+__m['dijkstrajs']=function(module,exports,require){
+'use strict';
+
+
+var dijkstra = {
+  single_source_shortest_paths: function(graph, s, d) {
+    // Predecessor map for each node that has been encountered.
+    // node ID => predecessor node ID
+    var predecessors = {};
+
+    // Costs of shortest paths from s to all nodes encountered.
+    // node ID => cost
+    var costs = {};
+    costs[s] = 0;
+
+    // Costs of shortest paths from s to all nodes encountered; differs from
+    // `costs` in that it provides easy access to the node that currently has
+    // the known shortest path from s.
+    // XXX: Do we actually need both `costs` and `open`?
+    var open = dijkstra.PriorityQueue.make();
+    open.push(s, 0);
+
+    var closest,
+        u, v,
+        cost_of_s_to_u,
+        adjacent_nodes,
+        cost_of_e,
+        cost_of_s_to_u_plus_cost_of_e,
+        cost_of_s_to_v,
+        first_visit;
+    while (!open.empty()) {
+      // In the nodes remaining in graph that have a known cost from s,
+      // find the node, u, that currently has the shortest path from s.
+      closest = open.pop();
+      u = closest.value;
+      cost_of_s_to_u = closest.cost;
+
+      // Get nodes adjacent to u...
+      adjacent_nodes = graph[u] || {};
+
+      // ...and explore the edges that connect u to those nodes, updating
+      // the cost of the shortest paths to any or all of those nodes as
+      // necessary. v is the node across the current edge from u.
+      for (v in adjacent_nodes) {
+        if (adjacent_nodes.hasOwnProperty(v)) {
+          // Get the cost of the edge running from u to v.
+          cost_of_e = adjacent_nodes[v];
+
+          // Cost of s to u plus the cost of u to v across e--this is *a*
+          // cost from s to v that may or may not be less than the current
+          // known cost to v.
+          cost_of_s_to_u_plus_cost_of_e = cost_of_s_to_u + cost_of_e;
+
+          // If we haven't visited v yet OR if the current known cost from s to
+          // v is greater than the new cost we just found (cost of s to u plus
+          // cost of u to v across e), update v's cost in the cost list and
+          // update v's predecessor in the predecessor list (it's now u).
+          cost_of_s_to_v = costs[v];
+          first_visit = (typeof costs[v] === 'undefined');
+          if (first_visit || cost_of_s_to_v > cost_of_s_to_u_plus_cost_of_e) {
+            costs[v] = cost_of_s_to_u_plus_cost_of_e;
+            open.push(v, cost_of_s_to_u_plus_cost_of_e);
+            predecessors[v] = u;
+          }
+        }
+      }
+    }
+
+    if (typeof d !== 'undefined' && typeof costs[d] === 'undefined') {
+      var msg = ['Could not find a path from ', s, ' to ', d, '.'].join('');
+      throw new Error(msg);
+    }
+
+    return predecessors;
+  },
+
+  extract_shortest_path_from_predecessor_list: function(predecessors, d) {
+    var nodes = [];
+    var u = d;
+    var predecessor;
+    while (u) {
+      nodes.push(u);
+      predecessor = predecessors[u];
+      u = predecessors[u];
+    }
+    nodes.reverse();
+    return nodes;
+  },
+
+  find_path: function(graph, s, d) {
+    var predecessors = dijkstra.single_source_shortest_paths(graph, s, d);
+    return dijkstra.extract_shortest_path_from_predecessor_list(
+      predecessors, d);
+  },
+
+  
+  PriorityQueue: {
+    make: function (opts) {
+      var T = dijkstra.PriorityQueue,
+          t = {},
+          key;
+      opts = opts || {};
+      for (key in T) {
+        if (T.hasOwnProperty(key)) {
+          t[key] = T[key];
+        }
+      }
+      t.queue = [];
+      t.sorter = opts.sorter || T.default_sorter;
+      return t;
+    },
+
+    default_sorter: function (a, b) {
+      return a.cost - b.cost;
+    },
+
+    
+    push: function (value, cost) {
+      var item = {value: value, cost: cost};
+      this.queue.push(item);
+      this.queue.sort(this.sorter);
+    },
+
+    
+    pop: function () {
+      return this.queue.shift();
+    },
+
+    empty: function () {
+      return this.queue.length === 0;
+    }
+  }
+};
+
+
+// node.js module exports
+if (typeof module !== 'undefined') {
+  module.exports = dijkstra;
+}
+
+};
+return __req('')('core/qrcode'.replace('core/','./'))})();
+
+/* ---------- Bantuan umum menu contoh ---------- */
+let PENGATURAN={};
+const atur=(k,d)=>{const v=PENGATURAN&&PENGATURAN[k];return v?String(v):d};
+let MAPEL_CACHE=null;
+async function muatMapel(force){
+  if(MAPEL_CACHE&&!force)return MAPEL_CACHE;
+  try{MAPEL_CACHE=await api("listMapel",TOKEN)}catch(e){MAPEL_CACHE=[]}
+  return MAPEL_CACHE;
+}
+function datalistMapel(){
+  const nama=[...new Set((MAPEL_CACHE||[]).map(m=>m.nama).filter(Boolean))];
+  return `<datalist id="dlMapel">${nama.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`;
+}
+const tahunAjaranKini=()=>{const d=new Date(),y=d.getFullYear();
+  return d.getMonth()>=6?y+"/"+(y+1):(y-1)+"/"+y};
+const semesterKini=()=>new Date().getMonth()>=6?"Ganjil":"Genap";
+function kopLaporan(judul,sub){
+  return `<div style="text-align:center;border-bottom:3px double #111;padding-bottom:8px;margin-bottom:12px">
+  <div style="font-size:13px;font-weight:700;letter-spacing:1px">${esc(atur("pemerintah","Pemerintah Kabupaten Luwu Timur")).toUpperCase()}</div>
+  <div style="font-size:20px;font-weight:900">${esc(atur("sekolah","UPT SDN 233 Ussu")).toUpperCase()}</div>
+  <div>${esc(atur("kabupaten","Kabupaten Luwu Timur"))}${atur("alamat","")?" · "+esc(atur("alamat","")):""}${atur("telepon","")?" · Telp. "+esc(atur("telepon","")):""}</div>
+  <h3 style="margin:8px 0 2px">${esc(judul)}</h3>${sub?`<div><b>${esc(sub)}</b></div>`:""}</div>`;
+}
+function ttdLaporan(){
+  const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  return `<div style="margin-top:30px;display:flex;justify-content:space-between;gap:20px">
+  <div style="text-align:center;width:280px">Mengetahui,<br>Kepala Sekolah
+    <div style="margin-top:64px;font-weight:800;text-decoration:underline">${esc(atur("kepala","PATMAWATI, S.Hi.,M.Si."))}</div>
+    ${atur("nipKepala","")?`<div>NIP. ${esc(atur("nipKepala",""))}</div>`:""}</div>
+  <div style="text-align:center;width:280px">${esc(atur("kotaTtd","Ussu"))}, ${tgl}<br>Guru Pengampu
+    <div style="margin-top:64px;font-weight:800;text-decoration:underline">${esc(atur("guruPengampu",USER?USER.nama:""))}</div>
+    ${atur("nipGuru","")?`<div>NIP. ${esc(atur("nipGuru",""))}</div>`:""}</div></div>`;
+}
+function cetakJendela(judul,isi,landscape){
+  const w=window.open("","_blank");
+  if(!w){alert("Popup cetak terblokir browser. Izinkan popup lalu coba lagi.");return}
+  w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${esc(judul)}</title><style>
+  @page{size:${landscape?"landscape":"portrait"};margin:12mm}
+  body{font-family:"Segoe UI",Arial,sans-serif;color:#111;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 16px}
+  th,td{border:1px solid #333;padding:4px 6px;text-align:center;vertical-align:top}
+  thead th{background:#e5e7eb}td.kiri,th.kiri{text-align:left}
+  tr.alpa td{background:#fee2e2}pre{white-space:pre-wrap;font-family:inherit;line-height:1.6}
+  </style></head><body>${isi}</body></html>`);
+  w.document.close();w.focus();w.print();
+}
+function unduhBerkas(nama,isi,tipe){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([isi],{type:tipe}));
+  a.download=nama;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function unduhWordDoc(d){
+  const isi=kopLaporan(String(d.jenis||"Dokumen").toUpperCase(),
+    `Kelas ${d.kelas||"-"} · ${d.mapel||"-"} · ${d.materi||"-"}`)+
+    `<pre>${esc(d.isi||"")}</pre>`+ttdLaporan();
+  unduhBerkas(String(d.jenis||"dokumen").replace(/[^\w-]+/g,"-")+".doc",
+    `<html xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="utf-8"></head><body style="font-family:'Segoe UI',Arial">${isi}</body></html>`,
+    "application/msword");
+}
+async function semuaSiswa(){
+  const per=await Promise.all(CLASSES.map(k=>api("listSiswa",TOKEN,k).catch(()=>[])));
+  return per.flat();
+}
+
+/* ---------- Kelola Siswa ---------- */
+let siswaState={kelas:"semua",cari:"",semua:[]};
+async function pgSiswa(seq){
+  seq=seq??++RENDER_SEQ;
+  const semua=await semuaSiswa();
+  if(seq!==RENDER_SEQ)return;
+  siswaState.semua=semua;
+  const admin=USER.role==="admin";
+  $ ("page").innerHTML=`<div class="card"><h3>Kelola Master Data Siswa</h3>
+  <p class="muted">Data seluruh siswa UPT SDN 233 Ussu (${semua.length} siswa).
+  ${admin?"Admin dapat menambah, mengimport, mengubah, dan menghapus data.":"Guru dapat melihat dan mencari data; perubahan dilakukan admin."}</p>
+  ${admin?`<p class="row no-print"><button class="btn2" onclick="unduhTemplateSiswa()">⬇ Download Template</button>
+  <label class="btn2" style="margin:0;display:inline-block">⬆ Import Excel/CSV
+  <input type="file" id="fileImportSiswa" accept=".csv,.xlsx,.xls,.txt" style="display:none" onchange="importFileSiswa(this)"></label></p>
+  <label>Atau tempel data (satu siswa per baris: NISN, Nama, Kelas, L/P)</label>
+  <textarea id="tempelSiswa" rows="3" placeholder="3188100001, NAMA SISWA, 1, L"></textarea>
+  <p class="no-print"><button class="btn2" onclick="importTempelSiswa()">Import Data Tempelan</button>
+  <span class="muted" id="importInfo"></span></p>
+  <h4 id="siswaFormTitle2">Tambah Siswa Manual</h4>
+  <input type="hidden" id="ksId">
+  <div class="col2"><div><label>NISN</label><input id="ksNisn" placeholder="NISN"></div>
+  <div><label>Nama Lengkap</label><input id="ksNama" placeholder="Nama lengkap siswa"></div>
+  <div><label>Kelas</label><select id="ksKelas">${kelasOpts()}</select></div>
+  <div><label>L/P</label><select id="ksLP"><option value="">-</option><option>L</option><option>P</option></select></div>
+  <div><label>NIPD</label><input id="ksNipd" placeholder="NIPD (bila ada)"></div></div>
+  <p class="row no-print"><button class="btn" onclick="simpanSiswaManual()">💾 Simpan</button>
+  <button class="btn2" onclick="pgSiswa()">Batal / Baru</button></p>`:""}
+  <div class="col2 no-print"><div><label>Cari NISN / Nama</label>
+  <input id="ksCari" value="${esc(siswaState.cari)}" placeholder="Ketik NISN atau nama..." oninput="siswaState.cari=this.value;renderTabelSiswa()"></div>
+  <div><label>Filter Kelas</label><select id="ksFilter" onchange="siswaState.kelas=this.value;renderTabelSiswa()">
+  <option value="semua" ${siswaState.kelas==="semua"?"selected":""}>Semua Kelas</option>
+  ${CLASSES.map(k=>`<option ${siswaState.kelas===k?"selected":""}>${k}</option>`).join("")}</select></div></div>
+  <div id="tabelSiswaWrap"></div></div>`;
+  renderTabelSiswa();
+}
+function renderTabelSiswa(){
+  const admin=USER.role==="admin",cari=siswaState.cari.trim().toLowerCase();
+  const daftar=siswaState.semua
+    .filter(s=>siswaState.kelas==="semua"||String(s.kelas)===siswaState.kelas)
+    .filter(s=>!cari||String(s.nama).toLowerCase().includes(cari)||String(s.nisn||"").includes(cari))
+    .sort((a,b)=>CLASSES.indexOf(String(a.kelas))-CLASSES.indexOf(String(b.kelas))||
+      String(a.nama).localeCompare(String(b.nama),"id"));
+  $("tabelSiswaWrap").innerHTML=`<p class="muted">Menampilkan ${daftar.length} siswa.</p>
+  <div style="overflow-x:auto"><table><tr><th>No</th><th>NISN</th><th>Nama</th><th>Kelas</th><th>L/P</th>${admin?"<th>Aksi</th>":""}</tr>
+  ${daftar.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.nisn||"")}</td><td><b>${esc(s.nama)}</b>${s.nipd?`<br><span class="muted">NIPD ${esc(s.nipd)}</span>`:""}</td>
+  <td>${esc(s.kelas)}</td><td>${esc(s.lp||"")}</td>
+  ${admin?`<td class="row"><button class="btn2" onclick="editSiswaManual('${esc(s.id)}')">Edit</button>
+  <button class="btn-danger" onclick="hapusSiswaManual('${esc(s.id)}')">Hapus</button></td>`:""}</tr>`).join("")||
+  '<tr><td colspan="6" class="muted">Tidak ada siswa yang cocok.</td></tr>'}</table></div>`;
+}
+function editSiswaManual(id){
+  const s=siswaState.semua.find(x=>String(x.id)===String(id));if(!s)return;
+  $("siswaFormTitle2").textContent="Ubah Siswa";
+  $("ksId").value=s.id;$("ksNisn").value=s.nisn||"";$("ksNama").value=s.nama;
+  $("ksKelas").value=String(s.kelas);$("ksLP").value=s.lp||"";$("ksNipd").value=s.nipd||"";
+  $("ksNama").scrollIntoView({behavior:"smooth"});
+}
+async function simpanSiswaManual(){
+  try{
+    await api("saveSiswa",TOKEN,{id:$("ksId").value||undefined,kelas:$("ksKelas").value,
+      nama:$("ksNama").value.trim(),lp:$("ksLP").value,
+      nipd:$("ksNipd").value.trim(),nisn:$("ksNisn").value.trim()});
+    alert("Data siswa tersimpan.");pgSiswa();
+  }catch(e){alert(e.message)}
+}
+async function hapusSiswaManual(id){
+  if(!confirm("Hapus siswa ini dari data master?"))return;
+  await api("deleteSiswa",TOKEN,id);pgSiswa();
+}
+function unduhTemplateSiswa(){
+  unduhBerkas("template-siswa-guru-juara.csv",
+    "NISN,Nama,Kelas,L/P,NIPD\n3188100001,NAMA SISWA CONTOH,1,L,\n3188100002,NAMA SISWA CONTOH 2,2.A,P,\n",
+    "text/csv");
+}
+function barisKeSiswa(cols){
+  // cols: array sel; urutan template NISN,Nama,Kelas,L/P[,NIPD]
+  const bersih=cols.map(c=>String(c??"").trim());
+  if(bersih.length<3)return null;
+  let nisn="",nama="",kelas="",lp="",nipd="";
+  if(CLASSES.includes(bersih[2])){nisn=bersih[0];nama=bersih[1];kelas=bersih[2];lp=bersih[3]||"";nipd=bersih[4]||""}
+  else if(CLASSES.includes(bersih[1])){nama=bersih[0];kelas=bersih[1];lp=bersih[2]||"";nisn=bersih[3]||""}
+  else return null;
+  lp=lp.toUpperCase().startsWith("P")?"P":lp.toUpperCase().startsWith("L")?"L":"";
+  if(!nama||!kelas)return null;
+  return{nisn,nama:nama.toUpperCase(),kelas,lp,nipd};
+}
+function parseBarisSiswa(teks){
+  const hasil=[];
+  String(teks||"").split(/\r?\n/).forEach(baris=>{
+    if(!baris.trim())return;
+    const pemisah=baris.includes("\t")?"\t":baris.includes(";")?";":",";
+    const cols=baris.split(pemisah).map(c=>c.trim().replace(/^"|"$/g,""));
+    if(/nisn/i.test(cols[0])&&/nama/i.test(cols[1]||""))return; // header
+    const s=barisKeSiswa(cols);if(s)hasil.push(s);
+  });
+  return hasil;
+}
+async function kirimImportSiswa(daftar){
+  if(!daftar.length){alert("Tidak ada baris siswa yang terbaca. Periksa formatnya: NISN, Nama, Kelas, L/P.");return}
+  if(!confirm("Import "+daftar.length+" siswa? Yang sudah ada (nama+kelas sama) akan dilewati."))return;
+  try{
+    const r=await api("importSiswa",TOKEN,daftar);
+    alert("Import selesai: "+r.ditambah+" siswa ditambahkan, "+r.dilewati+" dilewati (sudah ada/tidak valid).");
+    pgSiswa();
+  }catch(e){alert(e.message)}
+}
+function importTempelSiswa(){kirimImportSiswa(parseBarisSiswa($("tempelSiswa").value))}
+async function importFileSiswa(input){
+  const f=input.files&&input.files[0];if(!f)return;
+  try{
+    let daftar=[];
+    if(/\.xlsx$/i.test(f.name))daftar=await bacaXlsxSiswa(f);
+    else if(/\.xls$/i.test(f.name)){alert("Format .xls lama belum didukung. Simpan ulang sebagai .xlsx atau .csv lalu import lagi.");return}
+    else daftar=parseBarisSiswa(await f.text());
+    await kirimImportSiswa(daftar);
+  }catch(e){alert("Gagal membaca file: "+e.message)}
+  input.value="";
+}
+/* Pembaca .xlsx sederhana tanpa library: unzip (deflate-raw) + XML sheet pertama. */
+async function bacaXlsxSiswa(file){
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const dv=new DataView(buf.buffer);
+  const entri={};
+  for(let i=0;i<buf.length-30;i++){
+    if(dv.getUint32(i,true)!==0x04034b50)continue;
+    const metode=dv.getUint16(i+8,true),ukuran=dv.getUint32(i+18,true);
+    const nLen=dv.getUint16(i+26,true),eLen=dv.getUint16(i+28,true);
+    const nama=new TextDecoder().decode(buf.slice(i+30,i+30+nLen));
+    const awal=i+30+nLen+eLen;
+    if(ukuran>0&&awal+ukuran<=buf.length)entri[nama]={metode,data:buf.slice(awal,awal+ukuran)};
+    i=awal+Math.max(ukuran,1)-1;
+  }
+  const ambil=async nama=>{
+    const e=entri[nama];if(!e)return"";
+    if(e.metode===0)return new TextDecoder().decode(e.data);
+    const ds=new DecompressionStream("deflate-raw");
+    const out=await new Response(new Blob([e.data]).stream().pipeThrough(ds)).arrayBuffer();
+    return new TextDecoder().decode(out);
+  };
+  const parseXml=t=>new DOMParser().parseFromString(t,"text/xml");
+  const bersama=[];
+  const ssXml=await ambil("xl/sharedStrings.xml");
+  if(ssXml)parseXml(ssXml).querySelectorAll("si").forEach(si=>{
+    bersama.push([...si.querySelectorAll("t")].map(t=>t.textContent).join(""));});
+  const namaSheet=Object.keys(entri).find(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n));
+  if(!namaSheet)throw new Error("Sheet tidak ditemukan di file xlsx.");
+  const doc=parseXml(await ambil(namaSheet));
+  const daftar=[];
+  doc.querySelectorAll("row").forEach(row=>{
+    const cols=[];
+    row.querySelectorAll("c").forEach(c=>{
+      const ref=c.getAttribute("r")||"";
+      const kolom=ref.replace(/[0-9]/g,"");
+      let idx=0;for(const ch of kolom)idx=idx*26+(ch.charCodeAt(0)-64);
+      const v=c.querySelector("v"),is=c.querySelector("is t");
+      let nilai=is?is.textContent:(v?v.textContent:"");
+      if(c.getAttribute("t")==="s")nilai=bersama[Number(nilai)]||"";
+      cols[idx-1]=nilai;
+    });
+    if(/nisn/i.test(cols[0]||"")&&/nama/i.test(cols[1]||""))return;
+    const s=barisKeSiswa(cols.map(c=>c??""));if(s)daftar.push(s);
+  });
+  return daftar;
+}
+
+
+/* ---------- Cetak Kartu QR ---------- */
+function qrSvg(teks,ukuran){
+  try{
+    const q=QRCodeLokal.create(String(teks||"-"),{errorCorrectionLevel:"M"});
+    const n=q.modules.size,data=q.modules.data;
+    let rect="";
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)
+      if(data[y*n+x])rect+=`<rect x="${x+2}" y="${y+2}" width="1" height="1"/>`;
+    return `<svg width="${ukuran}" height="${ukuran}" viewBox="0 0 ${n+4} ${n+4}" fill="#111" role="img" aria-label="QR Code"><rect width="${n+4}" height="${n+4}" fill="#fff"/>${rect}</svg>`;
+  }catch(e){return `<div style="width:${ukuran}px;height:${ukuran}px;display:flex;align-items:center;justify-content:center" class="muted">QR gagal dibuat</div>`}
+}
+const CODE39={"0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw","3":"wnwwnnnnn","4":"nnnwwnnnw",
+"5":"wnnwwnnnn","6":"nnwwwnnnn","7":"nnnwnnwnw","8":"wnnwnnwnn","9":"nnwwnnwnn",
+"A":"wnnnnwnnw","B":"nnwnnwnnw","C":"wnwnnwnnn","D":"nnnnwwnnw","E":"wnnnwwnnn","F":"nnwnwwnnn",
+"G":"nnnnnwwnw","H":"wnnnnwwnn","I":"nnwnnwwnn","J":"nnnnwwwnn","K":"wnnnnnnww","L":"nnwnnnnww",
+"M":"wnwnnnnwn","N":"nnnnwnnww","O":"wnnnwnnwn","P":"nnwnwnnwn","Q":"nnnnnnwww","R":"wnnnnnwwn",
+"S":"nnwnnnwwn","T":"nnnnwnwwn","U":"wwnnnnnnw","V":"nwwnnnnnw","W":"wwwnnnnnn","X":"nwnnwnnnw",
+"Y":"wwnnwnnnn","Z":"nwwnwnnnn","-":"nwnnnnwnw",".":"wwnnnnwnn"," ":"nwwnnnwnn","*":"nwnnwnwnn"};
+function barcodeSvg(teks,tinggi){
+  const bersih=String(teks||"").toUpperCase().split("").filter(c=>CODE39[c]).join("")||"0";
+  const urutan="*"+bersih+"*";let x=0,rect="";
+  for(const ch of urutan){
+    const pola=CODE39[ch];
+    for(let i=0;i<9;i++){
+      const w=pola[i]==="w"?3:1;
+      if(i%2===0)rect+=`<rect x="${x}" y="0" width="${w}" height="${tinggi}"/>`;
+      x+=w;
+    }
+    x+=1;
+  }
+  return `<svg width="${x*2}" height="${tinggi}" viewBox="0 0 ${x} ${tinggi}" fill="#111" role="img" aria-label="Barcode ${esc(bersih)}"><rect width="${x}" height="${tinggi}" fill="#fff"/>${rect}</svg>`;
+}
+let kartuState={kelas:"1",siswa:[]};
+function kartuSiswaHTML(s){
+  const isiQR=(s.nisn||s.nipd||s.id)+"|"+s.nama+"|Kelas "+s.kelas;
+  return `<div class="kartuPasangan">
+  <div class="kartuDepan">
+    <div class="kartuKop"><div class="pem">${esc(atur("pemerintah","Pemerintah Kabupaten Luwu Timur")).toUpperCase()}</div>
+    <div class="sek">${esc(atur("sekolah","UPT SDN 233 Ussu")).toUpperCase()}</div>
+    <div class="kab">${esc(atur("kabupaten","Kabupaten Luwu Timur"))}</div></div>
+    <div class="kartuJudul">KARTU PELAJAR</div>
+    <div class="kartuIsi"><div class="kotakFoto">FOTO<br>3 x 4</div>
+    <div><div class="kartuNama">${esc(s.nama)}</div>
+    <div class="kartuMeta">NISN: ${esc(s.nisn||"-")}<br>Kelas: ${esc(s.kelas)}${s.lp?" · "+esc(s.lp):""}${s.nipd?"<br>NIPD: "+esc(s.nipd):""}</div></div>
+    <div class="qrBox">${qrSvg(isiQR,86)}</div></div>
+  </div>
+  <div class="kartuBelakang">
+    <b>Syarat &amp; Ketentuan</b>
+    <ol style="margin:6px 0;padding-left:18px;line-height:1.55">
+    <li>Kartu ini adalah identitas resmi siswa ${esc(atur("sekolah","UPT SDN 233 Ussu"))}.</li>
+    <li>QR Code dipakai untuk presensi; jangan dipinjamkan ke siswa lain.</li>
+    <li>Apabila kartu hilang, segera lapor ke wali kelas / tata usaha.</li>
+    <li>Penemu kartu ini mohon mengembalikan ke sekolah.</li></ol>
+    <div style="text-align:center;margin-top:8px">${barcodeSvg(s.nisn||s.nipd||s.id,42)}
+    <div style="font-weight:800;letter-spacing:2px">${esc(s.nisn||s.nipd||"")}</div></div>
+  </div></div>`;
+}
+async function pgKartu(seq){
+  seq=seq??++RENDER_SEQ;
+  const siswa=await api("listSiswa",TOKEN,kartuState.kelas);
+  if(seq!==RENDER_SEQ)return;
+  kartuState.siswa=siswa;
+  $ ("page").innerHTML=`<div class="card"><h3>Cetak Kartu Pelajar &amp; QR Code</h3>
+  <p class="muted">Pratinjau kartu depan dan belakang per siswa. QR berisi NISN dan nama,
+  dibuat langsung di browser ini — data siswa tidak dikirim ke layanan luar.
+  Cetak PDF menghasilkan 3 kartu per baris di kertas A4.</p>
+  <div class="col2 no-print"><div><label>Pilih Kelas</label>
+  <select onchange="kartuState.kelas=this.value;pgKartu()">${kelasOpts(kartuState.kelas)}</select></div></div>
+  <p class="no-print"><button class="btn" onclick="cetakKartu()">🖨️ Cetak PDF Kartu Kelas ${esc(kartuState.kelas)}</button></p>
+  ${siswa.length?`<div class="kartuGrid">${siswa.map(kartuSiswaHTML).join("")}</div>`
+    :'<p class="muted">Belum ada siswa di kelas ini.</p>'}</div>`;
+}
+function cetakKartu(){
+  if(!kartuState.siswa.length){alert("Belum ada siswa untuk dicetak.");return}
+  const isi=`<style>
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pasangan{display:flex;flex-direction:column;gap:8px;page-break-inside:avoid}
+  .depan,.belakang{border:2px solid #1e3a8a;border-radius:12px;padding:10px;min-height:168px}
+  .belakang{border-color:#854d0e;font-size:10.5px}
+  .kop{text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:5px;margin-bottom:7px}
+  .kop .pem{font-size:9px;font-weight:700}.kop .sek{font-size:14px;font-weight:900;color:#1e3a8a}
+  .kop .kab{font-size:10px;font-weight:700}
+  .judul{text-align:center;font-weight:900;letter-spacing:2px;color:#b91c1c;margin:3px 0 7px}
+  .isi{display:flex;gap:9px}.foto{width:58px;height:74px;border:2px dashed #94a3b8;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:9px;text-align:center;flex:none}
+  .nama{font-weight:900;font-size:12px}.meta{font-size:10.5px;margin-top:2px;line-height:1.5}
+  .qr{margin-left:auto;flex:none}</style>
+  <div class="grid">${kartuState.siswa.map(s=>`<div class="pasangan">
+  <div class="depan"><div class="kop"><div class="pem">${esc(atur("pemerintah","Pemerintah Kabupaten Luwu Timur")).toUpperCase()}</div>
+  <div class="sek">${esc(atur("sekolah","UPT SDN 233 Ussu")).toUpperCase()}</div>
+  <div class="kab">${esc(atur("kabupaten","Kabupaten Luwu Timur"))}</div></div>
+  <div class="judul">KARTU PELAJAR</div>
+  <div class="isi"><div class="foto">FOTO<br>3 x 4</div>
+  <div><div class="nama">${esc(s.nama)}</div><div class="meta">NISN: ${esc(s.nisn||"-")}<br>Kelas: ${esc(s.kelas)}${s.lp?" · "+esc(s.lp):""}</div></div>
+  <div class="qr">${qrSvg((s.nisn||s.nipd||s.id)+"|"+s.nama+"|Kelas "+s.kelas,72)}</div></div></div>
+  <div class="belakang"><b>Syarat &amp; Ketentuan</b>
+  <ol style="margin:5px 0;padding-left:16px;line-height:1.5">
+  <li>Kartu identitas resmi siswa ${esc(atur("sekolah","UPT SDN 233 Ussu"))}.</li>
+  <li>QR Code untuk presensi; jangan dipinjamkan.</li>
+  <li>Kartu hilang: lapor wali kelas / tata usaha.</li></ol>
+  <div style="text-align:center">${barcodeSvg(s.nisn||s.nipd||s.id,36)}
+  <div style="font-weight:800;letter-spacing:2px">${esc(s.nisn||s.nipd||"")}</div></div></div>
+  </div>`).join("")}</div>`;
+  cetakJendela("Kartu Pelajar Kelas "+kartuState.kelas,isi,false);
+}
+
+/* ---------- Kelola Mapel ---------- */
+async function pgMapel(seq){
+  seq=seq??++RENDER_SEQ;
+  const daftar=await muatMapel(true);
+  if(seq!==RENDER_SEQ)return;
+  const admin=USER.role==="admin";
+  $ ("page").innerHTML=`<div class="card"><h3>Kelola Mata Pelajaran</h3>
+  <p class="muted">Daftar mapel ini menjadi pilihan di Jadwal Mengajar, Input Penilaian, dan Input Absensi.
+  ${admin?"":"Guru dapat melihat daftar; perubahan dilakukan admin."}</p>
+  ${admin?`<input type="hidden" id="mpId">
+  <div class="col2"><div><label>Nama Mapel</label><input id="mpNama" placeholder="mis. IPAS"></div>
+  <div><label>Semester</label><select id="mpSemester"><option ${semesterKini()==="Ganjil"?"selected":""}>Ganjil</option>
+  <option ${semesterKini()==="Genap"?"selected":""}>Genap</option></select></div>
+  <div><label>Tahun Ajaran</label><input id="mpTA" value="${tahunAjaranKini()}"></div></div>
+  <p class="row"><button class="btn" onclick="simpanMapel()">➕ Tambah</button>
+  <button class="btn2" onclick="pgMapel()">Batal / Baru</button></p>`:""}
+  ${daftar.length?`<div style="overflow-x:auto"><table>
+  <tr><th>No</th><th>Mapel</th><th>Semester</th><th>Tahun Ajaran</th>${admin?"<th>Aksi</th>":""}</tr>
+  ${daftar.map((m,i)=>`<tr><td>${i+1}</td><td><b>${esc(m.nama)}</b></td><td>${esc(m.semester)}</td>
+  <td>${esc(m.tahunAjaran)}</td>
+  ${admin?`<td class="row"><button class="btn2" onclick="editMapel('${esc(m.id)}')">Edit</button>
+  <button class="btn-danger" onclick="hapusMapel('${esc(m.id)}')">Hapus</button></td>`:""}</tr>`).join("")}
+  </table></div>`:'<p class="muted">Belum ada mata pelajaran. '+(admin?"Tambahkan lewat form di atas.":"Minta admin menambahkan.")+"</p>"}
+  </div>`;
+  window._mapel=daftar;
+}
+function editMapel(id){
+  const m=(window._mapel||[]).find(x=>String(x.id)===String(id));if(!m)return;
+  $("mpId").value=m.id;$("mpNama").value=m.nama;$("mpSemester").value=m.semester;
+  $("mpTA").value=m.tahunAjaran;$("mpNama").focus();
+}
+async function simpanMapel(){
+  try{
+    await api("saveMapel",TOKEN,{id:$("mpId").value||undefined,nama:$("mpNama").value.trim(),
+      semester:$("mpSemester").value,tahunAjaran:$("mpTA").value.trim()});
+    MAPEL_CACHE=null;alert("Mata pelajaran tersimpan.");pgMapel();
+  }catch(e){alert(e.message)}
+}
+async function hapusMapel(id){
+  if(!confirm("Hapus mata pelajaran ini?"))return;
+  await api("deleteMapel",TOKEN,id);MAPEL_CACHE=null;pgMapel();
+}
+
+/* ---------- Jadwal Mengajar ---------- */
+async function pgJadwalBaru(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  const jadwal=await api("list",TOKEN,"Jadwal");
+  if(seq!==RENDER_SEQ)return;
+  const urutHari=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  jadwal.sort((a,b)=>urutHari.indexOf(a.hari)-urutHari.indexOf(b.hari)||
+    String(a.jam).localeCompare(String(b.jam)));
+  $ ("page").innerHTML=`<div class="card"><h3>Jadwal Mengajar</h3>
+  <div class="col2"><div><label>Hari</label><select id="jHari">${urutHari.map(h=>`<option>${h}</option>`).join("")}</select></div>
+  <div><label>Jam</label><input id="jJam" placeholder="mis. 07.30-08.40"></div>
+  <div><label>Kelas</label><select id="jKelas">${kelasOpts()}</select></div>
+  <div><label>Mata Pelajaran</label><input id="jMapel" list="dlMapel" placeholder="Pilih / ketik mapel"></div></div>
+  ${datalistMapel()}
+  <p><button class="btn" onclick="simpanJadwal()">💾 Simpan</button></p>
+  ${jadwal.length?`<div style="overflow-x:auto"><table>
+  <tr><th>Hari</th><th>Jam</th><th>Kelas</th><th>Mapel</th><th>Aksi</th></tr>
+  ${jadwal.map(j=>`<tr><td>${esc(j.hari)}</td><td>${esc(j.jam)}</td><td>${esc(j.kelas)}</td>
+  <td><b>${esc(j.mapel)}</b>${j.guru?`<br><span class="muted">${esc(j.guru)}</span>`:""}</td>
+  <td><button class="btn-danger" onclick="hapusData('Jadwal','${esc(j.id)}','jadwal')">Hapus</button></td></tr>`).join("")}
+  </table></div>`:'<p class="muted">Belum ada jadwal mengajar.</p>'}
+  </div>`;
+}
+async function simpanJadwal(){
+  if(!$("jMapel").value.trim()){alert("Mata pelajaran belum diisi.");return}
+  await api("save",TOKEN,"Jadwal",{kelas:$("jKelas").value,hari:$("jHari").value,
+    jam:$("jJam").value.trim(),mapel:$("jMapel").value.trim(),guru:USER.nama});
+  pgJadwalBaru();
+}
+
+/* ---------- Input Penilaian ---------- */
+const JENIS_NILAI=["UH 1","UH 2","Tugas","UTS","UAS"];
+let nilaiState={kelas:"1",mapel:"",jenis:"UH 1",siswa:[]};
+async function pgNilai(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  if(!nilaiState.mapel&&MAPEL_CACHE.length)nilaiState.mapel=MAPEL_CACHE[0].nama;
+  const siswa=await api("listSiswa",TOKEN,nilaiState.kelas);
+  let tersimpan=[];
+  if(nilaiState.mapel)
+    tersimpan=await api("listNilaiDetail",TOKEN,nilaiState.kelas,nilaiState.mapel,nilaiState.jenis).catch(()=>[]);
+  if(seq!==RENDER_SEQ)return;
+  nilaiState.siswa=siswa;
+  const peta={};tersimpan.forEach(r=>peta[String(r.siswaId||r.nama)]=r.nilai);
+  $ ("page").innerHTML=`<div class="card"><h3>Input Penilaian</h3>
+  <p class="muted">Isi nilai 0-100 untuk semua siswa kelas, lalu Simpan Nilai.
+  Nilai tersimpan per kelas, mata pelajaran, dan jenis penilaian; bisa dibuka lagi dan diubah.</p>
+  <div class="col2"><div><label>Kelas</label>
+  <select onchange="nilaiState.kelas=this.value;pgNilai()">${kelasOpts(nilaiState.kelas)}</select></div>
+  <div><label>Mata Pelajaran</label><input id="nlMapel" list="dlMapel" value="${esc(nilaiState.mapel)}"
+  placeholder="Pilih / ketik mapel" onchange="nilaiState.mapel=this.value.trim();pgNilai()"></div>
+  <div><label>Jenis Penilaian</label>
+  <select onchange="nilaiState.jenis=this.value;pgNilai()">
+  ${JENIS_NILAI.map(j=>`<option ${nilaiState.jenis===j?"selected":""}>${j}</option>`).join("")}</select></div></div>
+  ${datalistMapel()}
+  ${siswa.length?`<div style="overflow-x:auto"><table>
+  <tr><th>No</th><th>Nama Siswa</th><th>NISN</th><th>Nilai (0-100)</th></tr>
+  ${siswa.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.nama)}</b></td><td>${esc(s.nisn||"")}</td>
+  <td><input type="number" min="0" max="100" style="width:110px" data-nilai="${esc(s.id)}"
+  value="${peta[String(s.id)]??peta[s.nama]??""}" placeholder="-"></td></tr>`).join("")}
+  </table></div>
+  <p class="row"><button class="btn" onclick="simpanNilai()">💾 Simpan Nilai</button>
+  <span class="muted">${tersimpan.length?"Sudah ada "+tersimpan.length+" nilai tersimpan untuk pilihan ini.":"Belum ada nilai tersimpan untuk pilihan ini."}</span></p>`
+  :'<p class="muted">Belum ada siswa di kelas ini.</p>'}
+  </div>`;
+}
+async function simpanNilai(){
+  const mapel=$("nlMapel").value.trim();
+  if(!mapel){alert("Mata pelajaran belum diisi.");$("nlMapel").focus();return}
+  nilaiState.mapel=mapel;
+  const daftar=nilaiState.siswa.map(s=>{
+    const el=document.querySelector(`input[data-nilai="${CSS.escape(String(s.id))}"]`);
+    return{siswaId:s.id,nama:s.nama,nisn:s.nisn||"",nilai:el?el.value:""};
+  });
+  try{
+    const r=await api("saveNilaiDetail",TOKEN,nilaiState.kelas,mapel,nilaiState.jenis,daftar);
+    alert("Nilai tersimpan: "+r.tersimpan+" siswa (kelas "+nilaiState.kelas+", "+mapel+", "+nilaiState.jenis+").");
+    pgNilai();
+  }catch(e){alert(e.message)}
+}
+
+
+/* ---------- Agenda Mengajar ---------- */
+async function pgAgenda(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  const daftar=await api("list",TOKEN,"Agenda");
+  if(seq!==RENDER_SEQ)return;
+  const today=new Date().toISOString().slice(0,10);
+  $ ("page").innerHTML=`<div class="card"><h3>Agenda Mengajar Guru</h3>
+  <p class="muted">Jurnal harian KBM: materi yang diajarkan, kegiatan, dan catatan kehadiran.</p>
+  <div class="col2"><div><label>Tanggal</label><input id="agTgl" type="date" value="${today}"></div>
+  <div><label>Kelas</label><select id="agKelas">${kelasOpts()}</select></div>
+  <div><label>Mata Pelajaran</label><input id="agMapel" list="dlMapel" placeholder="Pilih / ketik mapel"></div>
+  <div><label>Jam</label><input id="agJam" placeholder="mis. 07.30-08.40"></div>
+  <div><label>Materi</label><input id="agMateri" placeholder="Materi yang diajarkan"></div>
+  <div><label>Catatan Kehadiran</label><input id="agCatatan" placeholder="mis. 20 hadir, 1 sakit"></div></div>
+  ${datalistMapel()}
+  <label>Kegiatan Pembelajaran</label>
+  <textarea id="agKegiatan" rows="3" placeholder="Kegiatan selama pembelajaran..."></textarea>
+  <p><button class="btn" onclick="simpanAgenda()">💾 Simpan Agenda</button></p>
+  ${daftar.length?`<div style="overflow-x:auto"><table>
+  <tr><th>Tanggal</th><th>Kelas</th><th>Mapel</th><th>Jam</th><th>Materi</th><th>Kegiatan</th><th>Catatan Kehadiran</th><th>Aksi</th></tr>
+  ${daftar.map(a=>`<tr><td>${esc(String(a.tanggal||"").slice(0,10))}</td><td>${esc(a.kelas)}</td>
+  <td>${esc(a.mapel)}</td><td>${esc(a.jam||"")}</td><td><b>${esc(a.materi)}</b></td>
+  <td>${esc(a.kegiatan||"")}</td><td>${esc(a.catatan||"")}</td>
+  <td><button class="btn-danger" onclick="hapusData('Agenda','${esc(a.id)}','agenda')">Hapus</button></td></tr>`).join("")}
+  </table></div>`:'<p class="muted">Belum ada agenda mengajar.</p>'}
+  </div>`;
+}
+async function simpanAgenda(){
+  if(!$("agMateri").value.trim()){alert("Materi belum diisi.");return}
+  await api("save",TOKEN,"Agenda",{tanggal:$("agTgl").value,kelas:$("agKelas").value,
+    mapel:$("agMapel").value.trim(),jam:$("agJam").value.trim(),
+    materi:$("agMateri").value.trim(),kegiatan:$("agKegiatan").value.trim(),
+    catatan:$("agCatatan").value.trim()});
+  alert("Agenda tersimpan.");pgAgenda();
+}
+
+/* ---------- Bimbingan Guru Wali ---------- */
+const JENIS_BIMBINGAN=["Akademik","Perilaku","Keluarga","Kesehatan","Lainnya"];
+let bimbinganState={semuaSiswa:[],daftar:[]};
+async function pgBimbingan(seq){
+  seq=seq??++RENDER_SEQ;
+  const [semua,daftar]=await Promise.all([semuaSiswa(),api("listBimbingan",TOKEN).catch(()=>[])]);
+  if(seq!==RENDER_SEQ)return;
+  bimbinganState={semuaSiswa:semua,daftar};
+  const today=new Date().toISOString().slice(0,10);
+  const opsiSiswa=semua.slice().sort((a,b)=>String(a.nama).localeCompare(String(b.nama),"id"))
+    .map(s=>`<option value="${esc(s.id)}">${esc(s.nama)} · Kelas ${esc(s.kelas)}</option>`).join("");
+  const perwalian=daftar.filter(b=>b.jenis==="Perwalian");
+  const catatan=daftar.filter(b=>b.jenis!=="Perwalian");
+  $ ("page").innerHTML=`<div class="card"><h3>Bimbingan Guru Wali</h3>
+  <p class="muted">Pencatatan siswa perwalian, konseling, dan tindak lanjut bersama orang tua.</p>
+  <h4>Tambah Perwalian</h4>
+  <div class="col2"><div><label>Pilih Siswa Perwalian</label>
+  <select id="bwSiswaPerwalian">${opsiSiswa}</select></div></div>
+  <p><button class="btn2" onclick="tambahPerwalian()">➕ Tambah Perwalian</button>
+  <span class="muted">${perwalian.length} siswa perwalian tercatat.</span></p>
+  ${perwalian.length?`<p>${perwalian.map(b=>`<span class="chip" style="margin:2px">${esc(b.nama)} · Kelas ${esc(b.kelas)}
+  <button class="btn-danger" style="padding:1px 7px;margin-left:5px" onclick="hapusBimbingan('${esc(b.id)}')">x</button></span>`).join("")}</p>`:""}
+  <h4>Catatan Kasus / Bimbingan</h4>
+  <div class="col2"><div><label>Pilih Siswa</label>
+  <select id="bwSiswa" onchange="kelasBimbinganOtomatis()">${opsiSiswa}</select></div>
+  <div><label>Kelas (otomatis)</label><input id="bwKelas" readonly></div>
+  <div><label>Tanggal</label><input id="bwTgl" type="date" value="${today}"></div>
+  <div><label>Jenis Masalah</label><select id="bwJenis">
+  ${JENIS_BIMBINGAN.map(j=>`<option>${j}</option>`).join("")}</select></div></div>
+  <label>Masalah</label><textarea id="bwMasalah" rows="3" placeholder="Masalah yang dihadapi siswa..."></textarea>
+  <label>Solusi / Tindak Lanjut</label>
+  <textarea id="bwSolusi" rows="3" placeholder="Solusi dan tindak lanjut bersama siswa/orang tua..."></textarea>
+  <p><button class="btn" onclick="simpanBimbingan()">💾 Simpan Catatan</button></p>
+  ${catatan.length?`<div style="overflow-x:auto"><table>
+  <tr><th>Tanggal</th><th>Siswa</th><th>Kelas</th><th>Jenis</th><th>Masalah</th><th>Solusi / Tindak Lanjut</th><th>Aksi</th></tr>
+  ${catatan.map(b=>`<tr><td>${esc(String(b.tanggal||"").slice(0,10))}</td><td><b>${esc(b.nama)}</b></td>
+  <td>${esc(b.kelas)}</td><td>${esc(b.jenis)}</td><td>${esc(b.masalah)}</td><td>${esc(b.solusi)}</td>
+  <td><button class="btn-danger" onclick="hapusBimbingan('${esc(b.id)}')">Hapus</button></td></tr>`).join("")}
+  </table></div>`:'<p class="muted">Belum ada catatan bimbingan.</p>'}
+  </div>`;
+  kelasBimbinganOtomatis();
+}
+function siswaBimbinganTerpilih(idEl){
+  return bimbinganState.semuaSiswa.find(s=>String(s.id)===String($(idEl).value));
+}
+function kelasBimbinganOtomatis(){
+  const s=siswaBimbinganTerpilih("bwSiswa");
+  if(s&&$("bwKelas"))$("bwKelas").value=s.kelas;
+}
+async function tambahPerwalian(){
+  const s=siswaBimbinganTerpilih("bwSiswaPerwalian");if(!s)return;
+  if(bimbinganState.daftar.some(b=>b.jenis==="Perwalian"&&String(b.siswaId)===String(s.id))){
+    alert(s.nama+" sudah tercatat sebagai siswa perwalian.");return}
+  await api("saveBimbingan",TOKEN,{siswaId:s.id,nama:s.nama,kelas:s.kelas,
+    tanggal:new Date().toISOString().slice(0,10),jenis:"Perwalian",
+    masalah:"Siswa perwalian",solusi:""});
+  alert("Perwalian ditambahkan.");pgBimbingan();
+}
+async function simpanBimbingan(){
+  const s=siswaBimbinganTerpilih("bwSiswa");if(!s)return;
+  if(!$("bwMasalah").value.trim()){alert("Masalah belum diisi.");return}
+  await api("saveBimbingan",TOKEN,{siswaId:s.id,nama:s.nama,kelas:s.kelas,
+    tanggal:$("bwTgl").value,jenis:$("bwJenis").value,
+    masalah:$("bwMasalah").value.trim(),solusi:$("bwSolusi").value.trim()});
+  alert("Catatan bimbingan tersimpan.");pgBimbingan();
+}
+async function hapusBimbingan(id){
+  if(!confirm("Hapus catatan ini?"))return;
+  await api("deleteBimbingan",TOKEN,id);pgBimbingan();
+}
+
+/* ---------- Download Perangkat Ajar ---------- */
+let downloadState={jenis:"semua",docs:[]};
+async function pgDownload(seq){
+  seq=seq??++RENDER_SEQ;
+  const docs=await api("list",TOKEN,"Dokumen");
+  if(seq!==RENDER_SEQ)return;
+  downloadState.docs=docs;window._docs=docs;
+  const jenisAda=[...new Set(docs.map(d=>d.jenis).filter(Boolean))];
+  const tampil=downloadState.jenis==="semua"?docs:docs.filter(d=>d.jenis===downloadState.jenis);
+  $ ("page").innerHTML=`<div class="card"><h3>Download Perangkat Ajar</h3>
+  <p class="muted">Dokumen perangkat pembelajaran yang tersimpan. Unduh sebagai Word (.doc) atau cetak/PDF berkop sekolah.</p>
+  <div class="col2 no-print"><div><label>Filter Jenis Dokumen</label>
+  <select onchange="downloadState.jenis=this.value;pgDownload()">
+  <option value="semua" ${downloadState.jenis==="semua"?"selected":""}>Semua Jenis</option>
+  ${jenisAda.map(j=>`<option ${downloadState.jenis===j?"selected":""}>${esc(j)}</option>`).join("")}
+  </select></div></div>
+  <div id="docOut"></div>
+  ${tampil.length?`<div style="overflow-x:auto"><table>
+  <tr><th>Jenis</th><th>Kelas/Mapel</th><th>Materi</th><th>Tersimpan</th><th>Aksi</th></tr>
+  ${tampil.map(d=>`<tr><td><b>${esc(d.jenis)}</b></td><td>${esc(d.kelas)} / ${esc(d.mapel)}</td>
+  <td>${esc(d.materi)}</td><td>${esc(String(d.created||"").slice(0,10))}</td>
+  <td class="row"><button class="btn2" onclick="unduhWordDoc(window._docs.find(x=>String(x.id)==='${esc(d.id)}'))">⬇ Word</button>
+  <button class="btn2" onclick="cetakDocTersimpan('${esc(d.id)}')">🖨️ Cetak/PDF</button>
+  <button class="btn-danger" onclick="hapusData('Dokumen','${esc(d.id)}','download')">Hapus</button></td></tr>`).join("")}
+  </table></div>`:'<p class="muted">Belum ada dokumen tersimpan. Buat dulu di Generator Perangkat Ajar AI.</p>'}
+  </div>`;
+}
+function cetakDocTersimpan(id){
+  const d=(window._docs||[]).find(x=>String(x.id)===String(id));if(!d)return;
+  cetakJendela(d.jenis,kopLaporan(String(d.jenis||"Dokumen").toUpperCase(),
+    `Kelas ${d.kelas||"-"} · ${d.mapel||"-"} · ${d.materi||"-"}`)+
+    `<pre>${esc(d.isi||"")}</pre>`+ttdLaporan(),false);
+}
+
+/* ---------- Asisten Guru AI ---------- */
+async function pgAsisten(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  if(seq!==RENDER_SEQ)return;
+  $ ("page").innerHTML=`<div class="card"><h3>Asisten Guru AI ✨</h3>
+  <p class="muted">Tanya apa saja seputar pembelajaran Kurikulum Merdeka: ide kegiatan, penjelasan materi,
+  contoh soal, strategi mengatasi siswa, dan lain-lain. Dijawab model Gemini.</p>
+  <div class="col2"><div><label>Kelas (bila relevan)</label><select id="asKelas">${kelasOpts()}</select></div>
+  <div><label>Mata Pelajaran (bila relevan)</label><input id="asMapel" list="dlMapel" placeholder="mis. IPAS"></div></div>
+  ${datalistMapel()}
+  <label>Pertanyaan / Permintaan</label>
+  <textarea id="asTanya" rows="4" placeholder="mis. Buatkan ide kegiatan pembuka 10 menit untuk materi fotosintesis kelas 4 yang seru"></textarea>
+  <p><button class="btn" id="asBtn" onclick="tanyaAsisten()">✨ Tanya Gemini</button></p>
+  <div id="asOut"></div></div>`;
+}
+async function tanyaAsisten(){
+  const tanya=$("asTanya").value.trim();
+  if(!tanya){alert("Pertanyaan belum diisi.");$("asTanya").focus();return}
+  $("asBtn").disabled=true;
+  $("asOut").innerHTML='<p class="muted">⏳ Gemini sedang menyusun jawaban, tunggu sebentar...</p>';
+  try{
+    const isi=await apiRaw("generateAI",TOKEN,"Jawaban Asisten Guru AI",$("asKelas").value,
+      $("asMapel").value.trim()||"-",tanya,"-",
+      "Jawab langsung pertanyaan/permintaan guru ini dengan praktis dan siap pakai, bukan format dokumen resmi: "+tanya);
+    lastDoc={jenis:"Asisten Guru AI",kelas:$("asKelas").value,
+      mapel:$("asMapel").value.trim()||"-",materi:tanya.slice(0,80),isi};
+    $("asOut").innerHTML=`<div class="doc">${esc(isi)}</div>
+    <p class="row no-print"><button class="btn" onclick="simpanDocAsisten()">Simpan ke Server</button>
+    <button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Jawaban tersalin.')">Salin</button>
+    <button class="btn2" onclick="window.print()">Cetak / PDF</button></p>`;
+  }catch(e){$("asOut").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+"</p>"}
+  $("asBtn").disabled=false;
+}
+async function simpanDocAsisten(){
+  await api("save",TOKEN,"Dokumen",lastDoc);alert("Jawaban tersimpan di Download Perangkat Ajar.");
+}
+
+
+/* ---------- Input Absensi: manual + scan QR (grid bulanan tetap di bawah) ---------- */
+let absManual={tab:"manual",tanggal:"",kelas:"1",mapel:"",siswa:[],status:{}};
+let scanStream=null,scanTimer=null;
+function hentikanScan(){
+  if(scanTimer){clearInterval(scanTimer);scanTimer=null}
+  if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
+}
+async function muatAbsManual(){
+  const wrap=$("absManualWrap");if(!wrap)return;
+  if(!absManual.tanggal)absManual.tanggal=new Date().toISOString().slice(0,10);
+  wrap.innerHTML='<p class="muted">Memuat daftar siswa...</p>';
+  try{
+    await muatMapel();
+    const bulan=absManual.tanggal.slice(0,7),tgl=Number(absManual.tanggal.slice(8,10));
+    const [siswa,grid]=await Promise.all([
+      api("listSiswa",TOKEN,absManual.kelas),
+      api("getAbsensiGrid",TOKEN,absManual.kelas,bulan)]);
+    if(!$("absManualWrap"))return;
+    absManual.siswa=siswa;
+    absManual.status={};
+    siswa.forEach(s=>{
+      const v=grid.data&&grid.data[s.id]?(grid.data[s.id][tgl]||grid.data[s.id][String(tgl)]):"";
+      if(v)absManual.status[s.id]=String(v).toUpperCase();
+    });
+    renderAbsManual();
+  }catch(e){if($("absManualWrap"))$("absManualWrap").innerHTML=
+    '<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+"</p>"}
+}
+function renderAbsManual(){
+  const wrap=$("absManualWrap");if(!wrap)return;
+  const tab=absManual.tab;
+  wrap.innerHTML=`
+  <div class="tabs no-print">
+  <button class="tabBtn ${tab==="manual"?"active":""}" onclick="gantiTabAbs('manual')">✍️ Input Manual</button>
+  <button class="tabBtn ${tab==="scan"?"active":""}" onclick="gantiTabAbs('scan')">📷 Scan QR Kamera</button></div>
+  <div class="col2 no-print"><div><label>Tanggal</label>
+  <input type="date" value="${absManual.tanggal}" onchange="absManual.tanggal=this.value;muatAbsManual()"></div>
+  <div><label>Kelas</label><select onchange="absManual.kelas=this.value;muatAbsManual()">${kelasOpts(absManual.kelas)}</select></div>
+  <div><label>Mata Pelajaran</label><input list="dlMapel" value="${esc(absManual.mapel)}"
+  placeholder="Pilih / ketik mapel" onchange="absManual.mapel=this.value"></div></div>
+  ${datalistMapel()}
+  ${tab==="manual"?`
+  <p class="row no-print"><button class="btn2" onclick="hadirSemua()">✅ Hadir Semua</button>
+  <button class="btn" onclick="simpanAbsManual()">💾 Simpan</button>
+  <span class="muted" id="absManualInfo"></span></p>
+  ${absManual.siswa.length?`<div style="overflow-x:auto"><table>
+  <tr><th>No</th><th>Nama Siswa</th><th>Status Kehadiran</th></tr>
+  ${absManual.siswa.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.nama)}</b>${s.nisn?`<br><span class="muted">NISN ${esc(s.nisn)}</span>`:""}</td>
+  <td><div class="radioStatus">${[["H","Hadir"],["I","Izin"],["S","Sakit"],["A","Alpa"]].map(([v,l])=>
+    `<label><input type="radio" name="st-${esc(s.id)}" value="${v}"
+    ${absManual.status[s.id]===v?"checked":""} onchange="absManual.status['${esc(s.id)}']='${v}'"> ${l}</label>`).join("")}
+  </div></td></tr>`).join("")}</table></div>`
+  :'<p class="muted">Belum ada siswa di kelas ini.</p>'}`
+  :`
+  <p class="muted">Arahkan kamera ke QR Code kartu pelajar siswa. Siswa yang terbaca otomatis ditandai <b>Hadir</b>
+  untuk tanggal dan kelas di atas, lalu klik Simpan.</p>
+  <p class="row no-print"><button class="btn" onclick="mulaiScan()">📷 Nyalakan Kamera</button>
+  <button class="btn2" onclick="hentikanScan();renderAbsManual()">Matikan Kamera</button>
+  <button class="btn" onclick="simpanAbsManual()">💾 Simpan</button>
+  <span class="muted" id="scanInfo"></span></p>
+  <video id="scanVideo" playsinline muted style="width:100%;max-width:480px;border-radius:14px;background:#0f172a;display:none"></video>
+  <div class="col2 no-print"><div><label>Atau ketik NISN manual</label>
+  <input id="scanNisn" placeholder="NISN siswa" onkeydown="if(event.key==='Enter')tandaiHadirNisn(this.value)"></div></div>
+  <p class="no-print"><button class="btn2" onclick="tandaiHadirNisn($('scanNisn').value)">Tandai Hadir</button></p>
+  <div id="scanDaftar">${daftarHadirScan()}</div>`}`;
+}
+function daftarHadirScan(){
+  const hadir=absManual.siswa.filter(s=>absManual.status[s.id]==="H");
+  return `<p class="muted">Sudah ditandai hadir (${hadir.length}): ${hadir.map(s=>esc(s.nama)).join(", ")||"belum ada"}</p>`;
+}
+function gantiTabAbs(tab){
+  if(tab!=="scan")hentikanScan();
+  absManual.tab=tab;renderAbsManual();
+}
+function hadirSemua(){
+  absManual.siswa.forEach(s=>absManual.status[s.id]="H");
+  renderAbsManual();
+  $("absManualInfo").textContent="Semua ditandai Hadir, klik Simpan untuk menyimpan.";
+}
+async function simpanAbsManual(){
+  const bulan=absManual.tanggal.slice(0,7),tgl=String(Number(absManual.tanggal.slice(8,10)));
+  try{
+    const grid=await api("getAbsensiGrid",TOKEN,absManual.kelas,bulan);
+    const data=grid.data||{};
+    absManual.siswa.forEach(s=>{
+      if(!data[s.id])data[s.id]={};
+      const v=absManual.status[s.id];
+      if(v)data[s.id][tgl]=v;else delete data[s.id][tgl];
+    });
+    await api("saveAbsensiGrid",TOKEN,absManual.kelas,bulan,data,normalLibur(grid.libur));
+    alert("Absensi kelas "+absManual.kelas+" tanggal "+absManual.tanggal+
+      (absManual.mapel?" ("+absManual.mapel+")":"")+" tersimpan ke grid bulanan.");
+    if(absState.kelas===absManual.kelas&&absState.bulan===bulan)muatAbsensi();
+    muatAbsManual();
+  }catch(e){alert(e.message)}
+}
+function tandaiHadirNisn(teks){
+  const bersih=String(teks||"").trim();
+  if(!bersih)return;
+  const nisn=bersih.split("|")[0].trim();
+  const s=absManual.siswa.find(x=>String(x.nisn||"")===nisn||String(x.nipd||"")===nisn||
+    String(x.id)===nisn||bersih.toUpperCase().includes(String(x.nama).toUpperCase()));
+  const info=$("scanInfo");
+  if(!s){if(info)info.textContent="❌ Siswa dengan NISN "+nisn+" tidak ditemukan di kelas "+absManual.kelas+".";return}
+  const sudah=absManual.status[s.id]==="H";
+  absManual.status[s.id]="H";
+  if(info)info.textContent=(sudah?"ℹ️ ":"✅ ")+s.nama+(sudah?" sudah ditandai hadir.":" ditandai Hadir.");
+  const daftar=$("scanDaftar");if(daftar)daftar.innerHTML=daftarHadirScan();
+  const inp=$("scanNisn");if(inp){inp.value="";inp.focus()}
+}
+async function mulaiScan(){
+  const info=$("scanInfo"),video=$("scanVideo");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    info.textContent="Kamera tidak tersedia di browser ini. Gunakan input NISN manual di bawah.";return}
+  if(!("BarcodeDetector" in window)){
+    info.textContent="Browser ini belum mendukung pemindaian QR otomatis (BarcodeDetector). Kamera tetap bisa dicoba di Chrome Android; di sini gunakan input NISN manual di bawah.";return}
+  try{
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    video.srcObject=scanStream;video.style.display="block";
+    await video.play();
+    info.textContent="Kamera menyala, arahkan ke QR kartu pelajar...";
+    const detektor=new BarcodeDetector({formats:["qr_code"]});
+    let terakhir="";
+    scanTimer=setInterval(async()=>{
+      try{
+        const hasil=await detektor.detect(video);
+        if(hasil.length&&hasil[0].rawValue&&hasil[0].rawValue!==terakhir){
+          terakhir=hasil[0].rawValue;
+          tandaiHadirNisn(terakhir);
+          setTimeout(()=>terakhir="",2500);
+        }
+      }catch(e){}
+    },450);
+  }catch(e){
+    info.textContent="Kamera tidak bisa dinyalakan ("+e.message+"). Izinkan akses kamera, atau gunakan input NISN manual.";
+  }
+}
+
+/* ---------- Pusat Cetak Laporan PDF ---------- */
+let pusatState={kelas:"1",mapel:"",bulan:"",tanggal:"",jenis:"UH 1"};
+async function pgPusatCetak(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  if(seq!==RENDER_SEQ)return;
+  const now=new Date();
+  if(!pusatState.bulan)pusatState.bulan=now.toISOString().slice(0,7);
+  if(!pusatState.tanggal)pusatState.tanggal=now.toISOString().slice(0,10);
+  if(!pusatState.mapel&&MAPEL_CACHE.length)pusatState.mapel=MAPEL_CACHE[0].nama;
+  const kartu=[
+    ["📊","Rekap Absensi","Rekap kehadiran per siswa dan per kelas pada bulan terpilih, format NO/NIPD/NISN/NAMA/L-P/KET S-I-A-H.","cetakLaporanRekap()"],
+    ["📒","Leger Nilai","Matriks nilai UH 1, UH 2, Tugas, UTS, UAS beserta rata-rata per siswa.","cetakLaporanLeger()"],
+    ["📓","Jurnal Agenda","Agenda mengajar guru pada bulan dan kelas terpilih.","cetakLaporanAgenda()"],
+    ["🤝","Catatan Bimbingan","Catatan bimbingan guru wali: masalah dan tindak lanjut per siswa.","cetakLaporanBimbingan()"],
+    ["🗓️","Riwayat Absensi Harian","Daftar kehadiran siswa pada tanggal terpilih.","cetakLaporanHarian()"],
+    ["📝","Riwayat Nilai","Daftar nilai siswa per jenis penilaian terpilih.","cetakLaporanNilai()"]];
+  $ ("page").innerHTML=`<div class="card"><h3>Pusat Cetak Laporan PDF</h3>
+  <p class="muted">Semua laporan berkop ${esc(atur("sekolah","UPT SDN 233 Ussu"))} dan bertanda tangan kepala sekolah.
+  Atur filter, lalu klik tombol cetak merah pada laporan yang diinginkan.</p>
+  <div class="col2 no-print">
+  <div><label>Kelas</label><select onchange="pusatState.kelas=this.value">${kelasOpts(pusatState.kelas)}</select></div>
+  <div><label>Mata Pelajaran</label><input list="dlMapel" value="${esc(pusatState.mapel)}"
+  placeholder="Pilih / ketik mapel" onchange="pusatState.mapel=this.value.trim()"></div>
+  <div><label>Bulan / Periode</label><input type="month" value="${pusatState.bulan}"
+  onchange="pusatState.bulan=this.value"></div>
+  <div><label>Tanggal (absensi harian)</label><input type="date" value="${pusatState.tanggal}"
+  onchange="pusatState.tanggal=this.value"></div>
+  <div><label>Jenis Penilaian</label><select onchange="pusatState.jenis=this.value">
+  ${JENIS_NILAI.map(j=>`<option ${pusatState.jenis===j?"selected":""}>${j}</option>`).join("")}</select></div></div>
+  ${datalistMapel()}
+  <div class="laporanGrid" style="margin-top:16px">${kartu.map(([ic,judul,desk,aksi])=>`
+  <div class="aksesCard"><span class="atas"><span class="ic ic-blue" style="font-size:22px">${ic}</span>
+  <span class="kat">LAPORAN PDF</span></span><h4>${judul}</h4><p>${desk}</p>
+  <p><button class="btnMerah" onclick="${aksi}">🖨️ Cetak ${judul}</button></p></div>`).join("")}
+  </div><p class="muted" id="pusatInfo"></p></div>`;
+}
+const namaBulanTahun=b=>NAMA_BULAN[Number(b.slice(5,7))-1]+" "+b.slice(0,4);
+async function cetakLaporanRekap(){
+  try{
+    const hasil=await api("rekapAbsensi",TOKEN,[pusatState.bulan],pusatState.kelas);
+    cetakRekapHasil(hasil,"Bulan "+namaBulanTahun(pusatState.bulan),pusatState.kelas);
+  }catch(e){alert(e.message)}
+}
+function cetakRekapHasil(hasil,judul,kelas){
+  const cakupan=kelas==="semua"?"Semua Kelas":"Kelas "+kelas;
+  cetakJendela("Rekap Absensi "+judul,
+    kopLaporan("REKAP ABSENSI SISWA",judul+" · "+cakupan)+
+    `<h4>Rekap per Kelas</h4><table><thead><tr><th>Kelas</th><th>Jumlah Siswa</th>
+    <th>Hari Efektif</th><th>S</th><th>I</th><th>A</th><th>H</th><th>% Kehadiran</th></tr></thead><tbody>
+    ${hasil.perKelas.map(k=>`<tr><td>${esc(k.kelas)}</td><td>${k.jumlahSiswa}</td>
+    <td>${k.hariEfektif}</td><td>${k.S}</td><td>${k.I}</td><td>${k.A}</td><td>${k.H}</td>
+    <td>${fmtPersen(k.persenHadir)}</td></tr>`).join("")}</tbody></table>`+
+    hasil.perKelas.map(k=>`<h4>Rekap per Siswa · Kelas ${esc(k.kelas)}</h4>
+    <table><thead><tr><th rowspan="2">NO</th><th rowspan="2">NIPD</th><th rowspan="2">NISN</th>
+    <th rowspan="2">NAMA SISWA</th><th rowspan="2">L/P</th><th colspan="4">KET</th>
+    <th rowspan="2">% Hadir</th></tr><tr><th>S</th><th>I</th><th>A</th><th>H</th></tr></thead>
+    <tbody>${k.siswa.map((s,i)=>`<tr class="${s.A>=3?"alpa":""}"><td>${i+1}</td>
+    <td>${esc(s.nipd||"")}</td><td>${esc(s.nisn||"")}</td><td class="kiri">${esc(s.nama)}</td>
+    <td>${esc(s.lp||"")}</td><td>${s.S}</td><td>${s.I}</td><td>${s.A}</td><td>${s.H}</td>
+    <td>${fmtPersen(s.persenHadir)}</td></tr>`).join("")}</tbody></table>`).join("")+
+    ttdLaporan(),true);
+}
+async function cetakLaporanLeger(){
+  if(!pusatState.mapel){alert("Mata pelajaran belum diisi.");return}
+  try{
+    const [siswa,semua]=await Promise.all([
+      api("listSiswa",TOKEN,pusatState.kelas),
+      api("listNilaiDetail",TOKEN,pusatState.kelas,pusatState.mapel,"")]);
+    const peta={};
+    semua.forEach(r=>{const k=String(r.siswaId||r.nama);
+      if(!peta[k])peta[k]={};peta[k][r.jenis]=r.nilai});
+    cetakJendela("Leger Nilai",
+      kopLaporan("LEGER NILAI SISWA",`Kelas ${pusatState.kelas} · ${pusatState.mapel} · Semester ${semesterKini()} ${tahunAjaranKini()}`)+
+      `<table><thead><tr><th>No</th><th class="kiri">Nama Siswa</th><th>NISN</th>
+      ${JENIS_NILAI.map(j=>`<th>${j}</th>`).join("")}<th>Rata-Rata</th></tr></thead><tbody>
+      ${siswa.map((s,i)=>{const per=peta[String(s.id)]||peta[s.nama]||{};
+        const vals=JENIS_NILAI.map(j=>per[j]).filter(v=>v!==""&&v!==undefined&&v!==null).map(Number);
+        const rata=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1).replace(".",","):"-";
+        return`<tr><td>${i+1}</td><td class="kiri">${esc(s.nama)}</td><td>${esc(s.nisn||"")}</td>
+        ${JENIS_NILAI.map(j=>`<td>${per[j]??"-"}</td>`).join("")}<td><b>${rata}</b></td></tr>`}).join("")}
+      </tbody></table>`+ttdLaporan(),true);
+  }catch(e){alert(e.message)}
+}
+async function cetakLaporanAgenda(){
+  try{
+    const daftar=(await api("list",TOKEN,"Agenda"))
+      .filter(a=>String(a.tanggal||"").slice(0,7)===pusatState.bulan&&
+        String(a.kelas)===String(pusatState.kelas))
+      .sort((a,b)=>String(a.tanggal).localeCompare(String(b.tanggal)));
+    cetakJendela("Jurnal Agenda Mengajar",
+      kopLaporan("JURNAL AGENDA MENGAJAR GURU",
+        `Bulan ${namaBulanTahun(pusatState.bulan)} · Kelas ${pusatState.kelas}`)+
+      `<table><thead><tr><th>No</th><th>Tanggal</th><th>Mapel</th><th>Jam</th>
+      <th class="kiri">Materi</th><th class="kiri">Kegiatan</th><th class="kiri">Catatan Kehadiran</th></tr></thead><tbody>
+      ${daftar.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(String(a.tanggal||"").slice(0,10))}</td>
+      <td>${esc(a.mapel)}</td><td>${esc(a.jam||"")}</td><td class="kiri">${esc(a.materi)}</td>
+      <td class="kiri">${esc(a.kegiatan||"")}</td><td class="kiri">${esc(a.catatan||"")}</td></tr>`).join("")||
+      '<tr><td colspan="7">Belum ada agenda pada bulan dan kelas ini.</td></tr>'}
+      </tbody></table>`+ttdLaporan(),true);
+  }catch(e){alert(e.message)}
+}
+async function cetakLaporanBimbingan(){
+  try{
+    const daftar=(await api("listBimbingan",TOKEN)).filter(b=>b.jenis!=="Perwalian");
+    cetakJendela("Catatan Bimbingan Guru Wali",
+      kopLaporan("CATATAN BIMBINGAN GURU WALI","Semester "+semesterKini()+" "+tahunAjaranKini())+
+      `<table><thead><tr><th>No</th><th>Tanggal</th><th class="kiri">Siswa</th><th>Kelas</th>
+      <th>Jenis</th><th class="kiri">Masalah</th><th class="kiri">Solusi / Tindak Lanjut</th></tr></thead><tbody>
+      ${daftar.map((b,i)=>`<tr><td>${i+1}</td><td>${esc(String(b.tanggal||"").slice(0,10))}</td>
+      <td class="kiri">${esc(b.nama)}</td><td>${esc(b.kelas)}</td><td>${esc(b.jenis)}</td>
+      <td class="kiri">${esc(b.masalah)}</td><td class="kiri">${esc(b.solusi)}</td></tr>`).join("")||
+      '<tr><td colspan="7">Belum ada catatan bimbingan.</td></tr>'}
+      </tbody></table>`+ttdLaporan(),true);
+  }catch(e){alert(e.message)}
+}
+async function cetakLaporanHarian(){
+  try{
+    const bulan=pusatState.tanggal.slice(0,7),tgl=Number(pusatState.tanggal.slice(8,10));
+    const [siswa,grid]=await Promise.all([
+      api("listSiswa",TOKEN,pusatState.kelas),
+      api("getAbsensiGrid",TOKEN,pusatState.kelas,bulan)]);
+    const label={H:"Hadir",S:"Sakit",I:"Izin",A:"Tanpa Keterangan"};
+    const hitung={H:0,S:0,I:0,A:0,"-":0};
+    const baris=siswa.map((s,i)=>{
+      const v=(grid.data&&grid.data[s.id]?(grid.data[s.id][tgl]||grid.data[s.id][String(tgl)]):"")||"-";
+      hitung[v]=(hitung[v]||0)+1;
+      return`<tr><td>${i+1}</td><td class="kiri">${esc(s.nama)}</td><td>${esc(s.nisn||"")}</td>
+      <td>${esc(s.lp||"")}</td><td>${label[v]||"Belum diisi"}</td></tr>`}).join("");
+    cetakJendela("Riwayat Absensi Harian",
+      kopLaporan("RIWAYAT ABSENSI HARIAN",
+        `Kelas ${pusatState.kelas} · ${new Date(pusatState.tanggal+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}`)+
+      `<p>Hadir: <b>${hitung.H}</b> · Sakit: <b>${hitung.S}</b> · Izin: <b>${hitung.I}</b> ·
+      Tanpa Keterangan: <b>${hitung.A}</b> · Belum diisi: <b>${hitung["-"]}</b></p>
+      <table><thead><tr><th>No</th><th class="kiri">Nama Siswa</th><th>NISN</th><th>L/P</th><th>Status</th></tr></thead>
+      <tbody>${baris}</tbody></table>`+ttdLaporan(),false);
+  }catch(e){alert(e.message)}
+}
+async function cetakLaporanNilai(){
+  if(!pusatState.mapel){alert("Mata pelajaran belum diisi.");return}
+  try{
+    const [siswa,daftar]=await Promise.all([
+      api("listSiswa",TOKEN,pusatState.kelas),
+      api("listNilaiDetail",TOKEN,pusatState.kelas,pusatState.mapel,pusatState.jenis)]);
+    const peta={};daftar.forEach(r=>peta[String(r.siswaId||r.nama)]=r.nilai);
+    const vals=daftar.map(r=>Number(r.nilai)).filter(v=>!isNaN(v));
+    const rata=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1).replace(".",","):"-";
+    cetakJendela("Riwayat Nilai",
+      kopLaporan("RIWAYAT NILAI SISWA",
+        `Kelas ${pusatState.kelas} · ${pusatState.mapel} · ${pusatState.jenis}`)+
+      `<p>Jumlah nilai terisi: <b>${vals.length}</b> · Rata-rata kelas: <b>${rata}</b></p>
+      <table><thead><tr><th>No</th><th class="kiri">Nama Siswa</th><th>NISN</th><th>Nilai</th></tr></thead><tbody>
+      ${siswa.map((s,i)=>`<tr><td>${i+1}</td><td class="kiri">${esc(s.nama)}</td>
+      <td>${esc(s.nisn||"")}</td><td>${peta[String(s.id)]??peta[s.nama]??"-"}</td></tr>`).join("")}
+      </tbody></table>`+ttdLaporan(),false);
+  }catch(e){alert(e.message)}
 }
 
 /* ---------- Mulai ---------- */
