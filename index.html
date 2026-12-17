@@ -55,8 +55,9 @@ table.absen .cNo{position:sticky;left:0;z-index:2;width:38px;min-width:38px;back
 table.absen .cNama{position:sticky;left:38px;z-index:2;width:210px;min-width:210px;text-align:left;background:#fff;font-weight:600;padding-left:8px}
 table.absen .cLP{position:sticky;left:248px;z-index:2;width:42px;min-width:42px;background:#f0fdf4}
 table.absen thead .cNo,table.absen thead .cNama,table.absen thead .cLP{z-index:4;background:#dcfce7}
-table.absen td.akhirPekan,table.absen th.akhirPekan{background:repeating-linear-gradient(45deg,#f5d76e 0 6px,#e8c33c 6px 12px)}
-table.absen td.libur,table.absen th.libur{background:repeating-linear-gradient(45deg,#38bdf8 0 6px,#0284c7 6px 12px);color:#fff}
+table.absen td.akhirPekan,table.absen th.akhirPekan{background:#f97316;color:#fff}
+table.absen td.liburNasional,table.absen th.liburNasional{background:#dc2626;color:#fff}
+table.absen td.liburSemester,table.absen th.liburSemester{background:#0284c7;color:#fff}
 input.selAbs{width:30px;height:30px;padding:0;text-align:center;font-weight:800;font-size:15px;text-transform:uppercase;border:1px solid #d7e5db;border-radius:6px}
 input.selAbs:focus{outline:2px solid #16a34a;outline-offset:-1px}
 input.st-H{background:#dcfce7;color:#166534}input.st-S{background:#fef9c3;color:#854d0e}
@@ -672,7 +673,7 @@ function tabel(rows,cols,heads,kind,page){
 async function simpanBaris(kind,obj,page){await api("save",TOKEN,kind,obj);go(page)}
 
 /* ---------- Administrasi: Absensi kotak-kotak + Agenda ---------- */
-let absState={kelas:"1",bulan:"",siswa:[],data:{},libur:new Set()};
+let absState={kelas:"1",bulan:"",siswa:[],data:{},libur:{}};
 const NAMA_BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
   "September","Oktober","November","Desember"];
 async function pgAdmin(){
@@ -683,11 +684,15 @@ async function pgAdmin(){
   $("page").innerHTML=`<div class="card"><h3>Absensi Siswa</h3>
   <p class="muted">Ketik di kotak tanggal: <b>H</b> hadir, <b>S</b> sakit, <b>I</b> izin,
   <b>A</b> tanpa keterangan. Huruf kecil boleh. Enter/panah untuk pindah kotak.
-  Klik nomor tanggal di kepala tabel untuk menandai/menghapus hari libur (biru).
-  Sabtu-Minggu terarsir emas dan tidak bisa diisi.</p>
+  Klik nomor tanggal di kepala tabel untuk menandai libur: sekali klik
+  <b>merah</b> (libur nasional), klik lagi <b>biru</b> (libur semester), klik lagi kembali biasa.
+  Sabtu-Minggu terisi penutup <b>oranye</b> dan tidak bisa diisi.</p>
   <p class="legenda"><span class="st-H" style="background:#dcfce7">H Hadir</span>
   <span style="background:#fef9c3">S Sakit</span><span style="background:#dbeafe">I Izin</span>
-  <span style="background:#fee2e2">A Tanpa Keterangan</span></p>
+  <span style="background:#fee2e2">A Tanpa Keterangan</span><br>
+  <span style="background:#f97316;color:#fff">Oranye = Sabtu/Minggu</span>
+  <span style="background:#dc2626;color:#fff">Merah = Libur Nasional</span>
+  <span style="background:#0284c7;color:#fff">Biru = Libur Semester</span></p>
   <div class="col2 no-print"><div><label>Kelas</label>
   <select id="absKelas" onchange="absState.kelas=this.value;muatAbsensi()">${kelasOpts(absState.kelas)}</select></div>
   <div><label>Bulan</label><input id="absBulan" type="month" value="${absState.bulan}"
@@ -714,6 +719,14 @@ async function pgAdmin(){
   ${tabel(ag,["tanggal","kelas","mapel","materi"],["Tanggal","Kelas","Mapel","Materi"],"Agenda","admin")}</div>`;
   muatAbsensi();
 }
+function normalLibur(libur){
+  const out={};
+  if(Array.isArray(libur))libur.forEach(d=>{d=Number(d);if(d>=1&&d<=31)out[d]="semester"});
+  else if(libur&&typeof libur==="object")Object.keys(libur).forEach(d=>{
+    const n=Number(d),v=libur[d];
+    if(n>=1&&n<=31&&["nasional","semester"].includes(v))out[n]=v;});
+  return out;
+}
 async function muatAbsensi(){
   $("absWrap").innerHTML='<p class="muted">Memuat daftar siswa...</p>';
   try{
@@ -721,7 +734,7 @@ async function muatAbsensi(){
       api("listSiswa",TOKEN,absState.kelas),
       api("getAbsensiGrid",TOKEN,absState.kelas,absState.bulan)]);
     absState.siswa=siswa;absState.data=grid.data||{};
-    absState.libur=new Set((grid.libur||[]).map(Number));
+    absState.libur=normalLibur(grid.libur);
     renderAbsensi();
     $("absInfo").textContent=grid.updated?"Terakhir disimpan: "+
       String(grid.updated).slice(0,16).replace("T"," "):"Belum ada isian tersimpan untuk bulan ini.";
@@ -734,12 +747,14 @@ function renderAbsensi(){
   const akhirPekan=d=>[0,6].includes(hariKe(d));
   const admin=USER.role==="admin";
   const kepala=Array.from({length:jmlHari},(_,i)=>i+1).map(d=>
-    `<th class="tgl ${absState.libur.has(d)?"libur":akhirPekan(d)?"akhirPekan":""}"
-     title="Klik untuk menandai/menghapus libur" onclick="toggleLibur(${d})">${d}</th>`).join("");
+    `<th class="tgl ${absState.libur[d]==="nasional"?"liburNasional":
+      absState.libur[d]==="semester"?"liburSemester":akhirPekan(d)?"akhirPekan":""}"
+     title="Klik: biasa → libur nasional (merah) → libur semester (biru) → biasa"
+     onclick="toggleLibur(${d})">${d}</th>`).join("");
   const baris=absState.siswa.map((s,r)=>{
     const per=absState.data[s.id]||{};
     const sel=Array.from({length:jmlHari},(_,i)=>i+1).map(d=>{
-      if(absState.libur.has(d))return '<td class="libur"></td>';
+      if(absState.libur[d])return '<td class="'+(absState.libur[d]==="nasional"?"liburNasional":"liburSemester")+'"></td>';
       if(akhirPekan(d))return '<td class="akhirPekan"></td>';
       const v=(per[d]||"").toUpperCase();
       return `<td><input class="selAbs ${v?"st-"+v:""}" maxlength="1" value="${v}"
@@ -811,7 +826,9 @@ function navSelAbs(e,el){
 }
 function toggleLibur(d){
   absState.data=kumpulAbsensi();
-  if(absState.libur.has(d))absState.libur.delete(d);else absState.libur.add(d);
+  if(!absState.libur[d])absState.libur[d]="nasional";
+  else if(absState.libur[d]==="nasional")absState.libur[d]="semester";
+  else delete absState.libur[d];
   renderAbsensi();
   $("absInfo").textContent="Penanda libur diubah, klik Simpan Absensi untuk menyimpan.";
 }
@@ -819,7 +836,7 @@ async function simpanAbsensi(){
   absState.data=kumpulAbsensi();
   try{
     await api("saveAbsensiGrid",TOKEN,absState.kelas,absState.bulan,
-      absState.data,[...absState.libur].sort((a,b)=>a-b));
+      absState.data,absState.libur);
     alert("Absensi kelas "+absState.kelas+" tersimpan.");
     muatAbsensi();
   }catch(e){alert(e.message)}
