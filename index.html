@@ -397,6 +397,17 @@ async function demoApi(fn,...a){
       grand.total=grand.H+grand.S+grand.I+grand.A;
       grand.persenHadir=persen(grand.H,grand.total);
       return{bulanList,kelas:cakupan.length===1?cakupan[0]:"semua",perKelas,total:grand}}
+    case "generateSoalAI":{me();const materi=String(a[3]||"").trim();
+      if(!materi)throw new Error("Materi belum diisi, isi dulu materi LKPD-nya.");
+      const jml=Math.max(3,Math.min(20,Number(a[4])||10));
+      const contoh=[
+        {tipe:"pg",pertanyaan:"Contoh soal pilihan ganda tentang "+materi+": manakah pernyataan yang benar?",
+          pilihan:["Pernyataan benar tentang "+materi,"Pernyataan salah pertama","Pernyataan salah kedua","Pernyataan salah ketiga"],kunci:"A",poin:10},
+        {tipe:"isian",pertanyaan:"Tuliskan satu kata kunci penting dari materi "+materi+"!",kunci:materi,poin:10},
+        {tipe:"bs",pertanyaan:"Materi "+materi+" dipelajari di kelas "+(a[1]||"-")+".",kunci:"Benar",poin:10}];
+      const soal=[];for(let i=0;i<jml;i++){const s=structuredClone(contoh[i%3]);
+        if(i>=3)s.pertanyaan=s.pertanyaan+" (soal contoh "+(i+1)+")";soal.push(s)}
+      return{ok:true,soal}}
     case "listLKPD":{const g=me();d.LKPD=d.LKPD||[];
       return d.LKPD.filter(x=>g.role==="admin"||x.owner===g.username)
         .map(x=>({id:x.id,kode:x.kode,owner:x.owner,judul:x.judul,kelas:x.kelas,mapel:x.mapel,
@@ -778,6 +789,10 @@ function buatLKPD(){
   <label>Petunjuk untuk Siswa</label>
   <textarea id="lkPetunjuk" rows="2" placeholder="mis. Kerjakan semua soal dengan teliti, lalu klik Selesai &amp; Lihat Nilai.">Kerjakan semua soal dengan teliti, lalu klik Selesai &amp; Lihat Nilai.</textarea>
   <h4>Soal-Soal</h4><div id="lkSoalWrap"></div>
+  <p class="row"><button class="btn" id="lkBtnAI" onclick="buatSoalAI()">✨ Buat Soal dengan AI Gemini</button>
+  <label style="margin:0">Jumlah soal</label>
+  <select id="lkJumlahAI" style="width:auto"><option>5</option><option selected>10</option><option>15</option></select>
+  <span id="lkStatusAI" class="muted"></span></p>
   <p class="row"><button class="btn2" onclick="tambahSoalLKPD('pg')">➕ Pilihan Ganda</button>
   <button class="btn2" onclick="tambahSoalLKPD('isian')">➕ Isian Singkat</button>
   <button class="btn2" onclick="tambahSoalLKPD('bs')">➕ Benar / Salah</button></p>
@@ -815,6 +830,27 @@ function bacaSoalLKPD(){
 }
 function tambahSoalLKPD(tipe){bacaSoalLKPD();lkpdSoal.push(soalBaru(tipe));renderSoalLKPD();
   window.scrollTo(0,document.body.scrollHeight)}
+async function buatSoalAI(){
+  bacaSoalLKPD();
+  const materi=$("lkMateri").value.trim(),kelas=$("lkKelas").value,mapel=$("lkMapel").value.trim();
+  const status=$("lkStatusAI"),btn=$("lkBtnAI");
+  if(!materi){$("lkErr").textContent="Isi dulu Materi / Topik, baru buat soal dengan AI.";$("lkMateri").focus();return}
+  const adaIsi=lkpdSoal.some(s=>String(s.pertanyaan||"").trim());
+  if(adaIsi&&!confirm("Soal yang sudah terisi akan diganti soal dari AI. Lanjutkan?"))return;
+  $("lkErr").textContent="";btn.disabled=true;
+  status.textContent="⏳ Gemini sedang menyusun soal, tunggu sebentar…";
+  try{
+    const r=await apiRaw("generateSoalAI",TOKEN,kelas,mapel,materi,Number($("lkJumlahAI").value)||10);
+    const soal=(r&&r.soal)||[];
+    if(!soal.length)throw new Error("AI tidak menghasilkan soal, coba lagi.");
+    lkpdSoal=soal.map(s=>({tipe:s.tipe,pertanyaan:s.pertanyaan||s.soal||"",
+      pilihan:s.tipe==="pg"?[...s.pilihan]:undefined,kunci:s.kunci,poin:Number(s.poin)>0?Number(s.poin):10}));
+    if(!$("lkJudul").value.trim())$("lkJudul").value="LKPD "+materi;
+    renderSoalLKPD();
+    status.textContent="✅ "+soal.length+" soal dari AI terisi. Periksa dan ubah seperlunya sebelum disimpan.";
+  }catch(e){status.textContent="";$("lkErr").textContent=e.message}
+  btn.disabled=false;
+}
 function hapusSoalLKPD(i){bacaSoalLKPD();lkpdSoal.splice(i,1);
   if(!lkpdSoal.length)lkpdSoal=[soalBaru("pg")];renderSoalLKPD()}
 async function simpanLKPD(){
