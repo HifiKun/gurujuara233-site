@@ -204,7 +204,74 @@ function templateDoc(jenis,kelas,mapel,materi,alokasi){
     `Guru: ${USER.nama}\n${"=".repeat(64)}\n`;
   const isi={
    "Modul Ajar":`A. Informasi Umum\n   Satuan Pendidikan: UPT SDN 233 Ussu\n   Kelas/Fase: ${kelas}\n   Mata Pelajaran: ${mapel}\n   Materi Pokok: ${materi}\n   Alokasi Waktu: ${alokasi}\n   Profil Pelajar Pancasila: Beriman, Mandiri, Bernalar Kritis, Kreatif\nB. Tujuan Pembelajaran\n   Peserta didik mampu memahami dan menerapkan konsep ${materi} dalam kehidupan sehari-hari.\nC. Kegiatan Pembelajaran\n   1. Pendahuluan: salam, doa, apersepsi, menyampaikan tujuan.\n   2. Inti: mengamati, menanya, mencoba, menalar, mengomunikasikan materi ${materi}.\n   3. Penutup: refleksi, kesimpulan, tindak lanjut.\nD. Asesmen\n   Sikap: observasi. Pengetahuan: tes tertulis. Keterampilan: unjuk kerja/produk.\nE. Refleksi Guru\n   (diisi setelah pembelajaran)`,
-   "LKPD":`Nama: ....................  Kelas: ${kelas}\nPetunjuk: Bacalah materi ${materi} dengan cermat, lalu kerjakan tugas berikut!\n1. Tuliskan hal penting yang kamu temukan dari materi ${materi}.\n2. Kerjakan latihan sesuai arahan guru.\n3. Diskusikan jawabanmu bersama kelompok, lalu presentasikan.\nKesimpulan: ....................................................`,
+   "LKPD":`LEMBAR KERJA PESERTA DIDIK (LKPD)
+Mata Pelajaran : ${mapel}
+Kelas          : ${kelas}
+Materi         : ${materi}
+Nama           : ................................................
+Kelompok       : .................................................
+
+A. TUJUAN PEMBELAJARAN
+Setelah mengerjakan LKPD ini, peserta didik mampu:
+1. Menjelaskan pengertian dan konsep dasar ${materi} dengan bahasa sendiri.
+2. Mengidentifikasi contoh ${materi} dalam kehidupan sehari-hari.
+3. Menganalisis manfaat dan penerapan ${materi} di lingkungan sekitar.
+4. Menyajikan hasil pengamatan dan diskusi kelompok tentang ${materi} dengan percaya diri.
+
+B. PETUNJUK PENGERJAAN
+1. Bacalah setiap perintah dengan cermat sebelum mengerjakan.
+2. Kerjakan kegiatan secara berurutan bersama kelompokmu.
+3. Diskusikan jawaban dengan teman kelompok, lalu tuliskan hasilnya.
+4. Tanyakan kepada guru apabila ada hal yang belum dipahami.
+5. Jagalah kerapian dan kebersihan lembar kerja ini.
+
+C. AYO MENGAMATI
+Perhatikan gambar, benda, atau peristiwa yang ditunjukkan guru tentang ${materi}.
+Tuliskan hasil pengamatanmu!
+1. Apa yang kamu lihat? ..................................................................................
+2. Apa yang paling menarik perhatianmu? ................................................
+3. Pertanyaan apa yang muncul di benakmu? .............................................
+
+D. AYO MEMBACA DAN MEMAHAMI
+Bacalah materi ${materi} pada buku paket ${mapel} kelas ${kelas} atau bahan ajar dari guru.
+Tuliskan 5 kata kunci penting beserta artinya!
+1. ............................ artinya ................................................................
+2. ............................ artinya ................................................................
+3. ............................ artinya ................................................................
+4. ............................ artinya ................................................................
+5. ............................ artinya ................................................................
+
+E. AYO BERDISKUSI
+Diskusikan bersama kelompokmu, kemudian tuliskan jawabannya!
+1. Jelaskan dengan bahasamu sendiri apa itu ${materi}!
+   Jawab: ............................................................................................................
+2. Sebutkan 3 contoh ${materi} yang kamu temukan di rumah atau di sekolah!
+   a. ........................................  b. ........................................  c. ........................................
+3. Apa manfaat ${materi} bagi kehidupan kita sehari-hari?
+   Jawab: ............................................................................................................
+4. Apa yang terjadi apabila ${materi} tidak ada atau tidak dijaga dengan baik?
+   Jawab: ............................................................................................................
+
+F. AYO BERLATIH
+Kerjakan soal-soal berikut dengan teliti!
+1. Tuliskan pengertian ${materi} menurut pemahamanmu!
+2. Sebutkan bagian-bagian atau ciri-ciri ${materi} yang kamu ketahui!
+3. Berikan 2 contoh penerapan ${materi} dalam kehidupan sehari-hari!
+4. Mengapa kita perlu mempelajari ${materi}? Jelaskan alasanmu!
+5. Buatlah satu pertanyaan tentang ${materi} untuk ditanyakan kepada kelompok lain!
+
+G. TANTANGAN
+Buatlah gambar, poster mini, atau peta pikiran sederhana tentang ${materi} pada kertas yang disediakan guru. Tuliskan judul dan penjelasan singkat karyamu!
+
+H. REFLEKSI
+1. Hal baru yang kupelajari hari ini: ....................................................................
+2. Bagian yang paling kusukai: ..........................................................................
+3. Bagian yang masih sulit kupahami: ................................................................
+4. Perasaanku setelah belajar ${materi}:  senang / biasa saja / masih bingung (lingkari salah satu)
+
+I. PENILAIAN GURU
+Sikap: ..........   Pengetahuan: ..........   Keterampilan: ..........
+Catatan guru: ....................................................................................................`,
    "Rubrik Penilaian":`Aspek yang dinilai (skala 1-4):\n1. Pemahaman konsep ${materi}\n2. Ketepatan prosedur/langkah kerja\n3. Kreativitas dan kerapian hasil\n4. Kerja sama dan komunikasi\nKriteria: 4=Sangat Baik, 3=Baik, 2=Cukup, 1=Perlu Bimbingan.\nNilai akhir = (skor diperoleh / skor maksimum) x 100.`,
    "Asesmen":`Asesmen Formatif: pertanyaan lisan dan lembar pengamatan selama pembelajaran ${materi}.\nAsesmen Sumatif: tes tertulis 10 soal pilihan ganda dan 5 soal uraian tentang ${materi}.\nKKTP: peserta didik dinyatakan tuntas bila mencapai nilai minimal 70 dan menunjukkan pemahaman konsep dasar.`,
   };
