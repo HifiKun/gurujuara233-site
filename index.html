@@ -233,6 +233,92 @@ body.gelap .radioStatus label{color:#e2e8f0}
 body.gelap .chatBox{background:#0b1220;border-color:#1e293b}
 body.gelap .chatBubble.ai{background:#111a2e;border-color:#1e293b;color:#f1f5f9}
 body.gelap .dimensiItem{background:#111a2e;border-color:#1e293b;color:#e2e8f0}
+
+/* ===== Halaman AI gaya contoh Gemini: gelap navy, aksen biru/cyan ===== */
+.aiPage{background:linear-gradient(160deg,#070d1f,#0b1730 55%,#0a1a33);border:1px solid #1e3a5f;
+border-radius:22px;padding:22px;color:#e2e8f0;box-shadow:0 18px 40px rgba(2,8,23,.35)}
+.aiPage h3{color:#f1f5f9;margin-top:0}
+.aiPage .card{background:#101c36;border:1px solid #1e3a5f;color:#e2e8f0;box-shadow:none}
+.aiPage .card h3,.aiPage .card h4{color:#f1f5f9}
+.aiPage .muted{color:#94a3b8}
+.aiPage label{color:#93c5fd}
+.aiPage input,.aiPage select,.aiPage textarea{background:#0b1730;border-color:#2b4a73;color:#f1f5f9}
+.aiPage input::placeholder,.aiPage textarea::placeholder{color:#64748b}
+.aiPage .doc{background:#f8fafc;color:#0f172a;border-color:#334155}
+.aiPage .btn2{background:#0b1730;color:#7dd3fc;border-color:#2b4a73}
+.aiPage .btn2:hover{background:#12294d}
+.aiTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.aiTools .aiToolsLabel{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#38bdf8;margin-right:2px}
+.aiPill{background:#101c36;color:#cbd5e1;border:1px solid #2b4a73;border-radius:999px;
+padding:9px 17px;font-weight:800;font-size:13.5px}
+.aiPill:hover{border-color:#38bdf8;color:#fff}
+.aiPill.active{background:linear-gradient(90deg,#2563eb,#0891b2);color:#fff;border-color:transparent;
+box-shadow:0 8px 18px rgba(37,99,235,.4)}
+.aiGrid{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:18px;align-items:start}
+.aiGrid .card{margin-bottom:0}
+.hasilHead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.hasilHead h3{margin:0;flex:1}
+.emptyState{text-align:center;padding:52px 22px;color:#94a3b8}
+.emptyState .ikonKosong{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;
+background:#12294d;border:1px solid #2b4a73;display:flex;align-items:center;justify-content:center;color:#38bdf8}
+.emptyState .ikonKosong svg{width:38px;height:38px}
+.emptyState h4{color:#e2e8f0;margin:0 0 8px;font-size:18px}
+.emptyState p{margin:0 auto;max-width:420px;line-height:1.6;font-size:14px}
+.badgeMerdeka{display:inline-block;background:linear-gradient(90deg,#2563eb,#0891b2);color:#fff;
+font-size:11px;font-weight:900;letter-spacing:1.1px;border-radius:999px;padding:5px 13px;margin-bottom:12px}
+.chipWrap{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chipPilih{background:#0b1730;color:#cbd5e1;border:1px solid #2b4a73;border-radius:999px;
+padding:8px 15px;font-weight:700;font-size:13.5px}
+.chipPilih:hover{border-color:#38bdf8;color:#fff}
+.chipPilih.pilih{background:linear-gradient(90deg,#2563eb,#0891b2);color:#fff;border-color:transparent}
+.chipTambah{background:transparent;color:#38bdf8;border:1px dashed #2b4a73;border-radius:999px;
+padding:8px 15px;font-weight:800;font-size:13.5px}
+.chipTambah:hover{border-color:#38bdf8}
+.aiPage details{margin-top:14px;border-top:1px solid #1e3a5f;padding-top:10px}
+.aiPage summary{cursor:pointer;font-weight:800;color:#7dd3fc;font-size:14px}
+.chatLayout{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+.riwayatItem{display:block;width:100%;text-align:left;background:#0b1730;color:#cbd5e1;
+border:1px solid #1e3a5f;border-radius:12px;padding:11px 13px;margin:8px 0;font-size:13.5px;line-height:1.4}
+.riwayatItem:hover{border-color:#38bdf8;color:#fff}
+.riwayatItem.active{border-color:#2563eb;background:#12294d;color:#fff}
+.riwayatItem small{display:block;color:#64748b;margin-top:3px}
+.chatHead{border-bottom:1px solid #1e3a5f;padding-bottom:12px;margin-bottom:6px}
+.chatHead h3{margin:0}
+.chatHead .muted{margin:3px 0 0}
+.aiPage .chatBox{background:#0b1730;border-color:#1e3a5f;max-height:440px}
+.aiPage .chatBubble.ai{background:#12294d;border-color:#2b4a73;color:#f1f5f9}
+.contohChip{display:block;width:100%;text-align:left;background:#0b1730;color:#cbd5e1;
+border:1px solid #2b4a73;border-radius:14px;padding:13px 16px;margin:9px 0;font-size:14.5px;font-weight:600}
+.contohChip:hover{border-color:#38bdf8;color:#fff}
+.chatInputRow{display:flex;gap:10px;align-items:flex-end;margin-top:12px}
+.chatInputRow textarea{flex:1;resize:vertical}
+.kirimBtn{flex:none;width:52px;height:52px;border-radius:16px;border:0;color:#fff;font-size:21px;
+background:linear-gradient(135deg,#2563eb,#0891b2);box-shadow:0 8px 18px rgba(37,99,235,.4)}
+.kirimBtn:disabled{opacity:.5}
+.lkpdHero{max-width:860px;margin:0 auto;text-align:center}
+.lkpdHero .spark{width:84px;height:84px;margin:6px auto 16px;border-radius:26px;color:#fff;
+background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;
+box-shadow:0 16px 34px rgba(37,99,235,.45)}
+.lkpdHero .spark svg{width:44px;height:44px}
+.lkpdHero h3{font-size:25px;margin-bottom:8px}
+.lkpdPilihan{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;text-align:left}
+.lkpdKartu{background:#0b1730;border:1px solid #2b4a73;border-radius:18px;padding:20px}
+.lkpdKartu:hover{border-color:#38bdf8}
+.lkpdKartu h4{margin:10px 0 7px;font-size:18px;color:#f1f5f9}
+.lkpdKartu p{color:#94a3b8;font-size:14px;line-height:1.6;margin:0 0 16px}
+.lkpdKartu .btn{width:100%;padding:14px}
+.alatGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.alatKartu{background:#101c36;border:1px solid #1e3a5f;border-radius:18px;padding:20px;
+display:flex;flex-direction:column}
+.alatKartu:hover{border-color:#38bdf8}
+.alatKartu .ic{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:13px}
+.alatKartu .ic svg{width:26px;height:26px}
+.alatKartu h4{margin:0 0 7px;font-size:17px;color:#f1f5f9}
+.alatKartu p{margin:0 0 18px;color:#94a3b8;font-size:14px;line-height:1.55;flex:1}
+.alatKartu .btn{width:100%;padding:13px}
+@media(max-width:1020px){.alatGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.aiGrid,.chatLayout{grid-template-columns:1fr}}
+@media(max-width:640px){.alatGrid,.lkpdPilihan{grid-template-columns:1fr}.aiPage{padding:15px}}
 </style></head><body>
 
 <div id="loginWrap"><div class="loginCard">
@@ -314,10 +400,13 @@ const NAV=[
   {key:"download",label:"Download Perangkat Ajar",page:"download"},
   {key:"laporan",label:"Pusat Cetak Laporan",page:"laporan"}]},
  {grup:"KECERDASAN BUATAN (AI)",items:[
+  {key:"ai-kbc",label:"Perangkat Ajar KBC AI",page:"kbc",ai:true},
   {key:"ai-generator",label:"Generator Perangkat Ajar AI",page:"perangkat",ai:true},
   {key:"ai-modul",label:"Modul Ajar AI",page:"modul",ai:true},
+  {key:"ai-kokurikuler",label:"Modul Kokurikuler AI",page:"kokurikuler",ai:true},
   {key:"ai-asisten",label:"Asisten Guru AI",page:"asisten",ai:true},
   {key:"ai-lkpd",label:"Generator LKPD AI",page:"lkpdai",ai:true},
+  {key:"ai-soal",label:"Generator Soal AI",page:"soalai",ai:true},
   {key:"ai-lainnya",label:"Generator AI Lainnya",page:"ailain",ai:true}]},
  {grup:"LAINNYA",items:[
   {key:"pengaturan",label:"Pengaturan",page:"pengaturan"}]}];
@@ -327,6 +416,7 @@ jadwal:"Jadwal Mengajar",admin:"Input Absensi",nilai:"Input Penilaian",
 agenda:"Agenda Mengajar",bimbingan:"Bimbingan Guru Wali",
 download:"Download Perangkat Ajar",laporan:"Pusat Cetak Laporan",
 asisten:"Asisten Guru AI",modul:"Modul Ajar AI",lkpdai:"Generator LKPD AI",
+kbc:"Perangkat Ajar KBC AI",kokurikuler:"Modul Kokurikuler AI",soalai:"Generator Soal AI",
 ailain:"Generator AI Lainnya",pengaturan:"Pengaturan"};
 let NAVKEY="dashboard";
 let TOKEN=localStorage.getItem("gj_token")||"", USER=null, DEMO=false, PAGE="dashboard";
@@ -676,6 +766,7 @@ function go(p,anchor){PAGE=p;
     perangkat:pgPerangkat,lkpd:pgLKPD,jadwal:pgJadwalBaru,admin:pgAdmin,nilai:pgNilai,
     agenda:pgAgenda,bimbingan:pgBimbingan,download:pgDownload,laporan:pgPusatCetak,
     asisten:pgAsisten,modul:pgModulAI,lkpdai:pgLkpdAI,ailain:pgAiLain,
+    kbc:pgKbcAI,kokurikuler:pgKokurikulerAI,soalai:pgSoalAI,
     pengaturan:pgPengaturan})[p];
   const r=fn(++RENDER_SEQ);
   if(anchor){const gulir=()=>{const el=document.getElementById(anchor);
@@ -842,6 +933,52 @@ Catatan guru: ..................................................................
   return head+(isi[jenis]||umum)+
     `\n\nMengetahui,\nKepala Sekolah\t\t\tGuru Kelas/Mapel\n\nPATMAWATI, S.Hi.,M.Si.\t\t${USER.nama}`;
 }
+
+/* ---------- Bantuan tampilan AI gaya contoh Gemini ---------- */
+const NILAI_KBC=["Cinta Allah & Rasul","Cinta Ilmu","Cinta Lingkungan",
+ "Cinta Diri & Sesama","Cinta Tanah Air"];
+const MODEL_PEMBELAJARAN=["PBL","PjBL","Discovery Learning","Inquiry Learning",
+ "Cooperative Learning","Direct Instruction","Deep Learning"];
+const AI_TOOLS=[["ai-generator","Perangkat Ajar"],["ai-modul","Modul Ajar"],
+ ["ai-asisten","Asisten Guru"],["ai-lkpd","LKPD"],["ai-soal","Soal AI"],
+ ["ai-lainnya","Lainnya"]];
+function aiToolsNav(aktif){
+  return `<div class="aiTools"><span class="aiToolsLabel">AI TOOLS</span>`+
+   AI_TOOLS.map(([k,l])=>`<button class="aiPill ${k===aktif?"active":""}"
+    onclick="navKe('${k}')">${l}</button>`).join("")+`</div>`;
+}
+const kelasFaseOpts=sel=>CLASSES.map(c=>
+ `<option value="${c}" ${c===sel?"selected":""}>Kelas ${c} - ${faseKelas(c)}</option>`).join("");
+function chipGroupHTML(id,label,opsi){
+  return `<label>${esc(label)}</label><div class="chipWrap" id="${id}">`+
+   opsi.map(o=>`<button type="button" class="chipPilih" data-nilai="${esc(o)}"
+    onclick="this.classList.toggle('pilih')">${esc(o)}</button>`).join("")+
+   `<button type="button" class="chipTambah" onclick="tambahChip('${id}')">+ Tambah</button></div>`;
+}
+function tambahChip(id){
+  const v=(prompt("Tulis pilihan tambahan:")||"").trim();if(!v)return;
+  const wrap=$(id),btn=document.createElement("button");
+  btn.type="button";btn.className="chipPilih pilih";btn.dataset.nilai=v;
+  btn.textContent=v;btn.onclick=()=>btn.classList.toggle("pilih");
+  wrap.insertBefore(btn,wrap.lastElementChild);
+}
+const chipValues=id=>[...document.querySelectorAll("#"+id+" .chipPilih.pilih")]
+  .map(x=>x.dataset.nilai);
+function hasilKosongHTML(judul,teks){
+  return `<div class="emptyState"><div class="ikonKosong">${ikonSvg("perangkat")}</div>
+  <h4>${esc(judul)}</h4><p>${esc(teks)}</p></div>`;
+}
+function unduhHasilAI(){
+  if(typeof lastDoc==="undefined"||!lastDoc||!lastDoc.isi){
+    alert("Belum ada hasil. Generate dulu, lalu unduh.");return}
+  unduhWordDoc(lastDoc);
+}
+function hasilCardHTML(judul,kosongJudul,kosongTeks){
+  return `<div class="card"><div class="hasilHead"><h3>${esc(judul)}</h3>
+  <button class="btn2" onclick="unduhHasilAI()">⬇ Download .doc</button></div>
+  <div id="docOut">${hasilKosongHTML(kosongJudul,kosongTeks)}</div></div>`;
+}
+
 /* ---------- Generator Perangkat Ajar AI (12 dokumen) ---------- */
 const JENIS12=[
  ["Analisis CP","Analisis capaian pembelajaran per elemen fase."],
@@ -856,7 +993,7 @@ const JENIS12=[
  ["Soal & Kunci Jawaban","Soal asesmen lengkap dengan kunci jawaban."],
  ["Rubrik Penilaian","Rubrik penilaian sikap, pengetahuan, keterampilan."],
  ["Jurnal Refleksi","Jurnal refleksi guru setelah pembelajaran."]];
-let genState={jenis:"Modul Ajar"};
+let genState={jenis:"ATP"};
 const faseKelas=k=>["1","2.A","2.B"].includes(String(k))?"Fase A":
   ["3","4"].includes(String(k))?"Fase B":"Fase C";
 async function pgPerangkat(seq){
@@ -866,59 +1003,61 @@ async function pgPerangkat(seq){
   if(seq!==RENDER_SEQ)return;
   PENGATURAN=p;
   const today=new Date().toISOString().slice(0,10);
-  $ ("page").innerHTML=`<div class="card"><h3>Generator Perangkat Ajar AI ✨</h3>
-  <p class="muted">Identitas terisi dari Pengaturan Profil Guru &amp; Kop Sekolah.
-  Pilih kartu dokumen, lalu klik Generate dengan AI Gemini.</p>
-  <h4>Bagian A · Identitas</h4>
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-generator")}
+  <div class="aiGrid">
+  <div class="card"><h3>Parameter Perangkat Ajar</h3>
+  <label>Jenis Dokumen</label>
+  <select id="genJenis" onchange="pilihJenisGen(this.value)">
+  ${JENIS12.map(([j])=>`<option ${genState.jenis===j?"selected":""}>${esc(j)}</option>`).join("")}
+  </select>
+  <label>Mata Pelajaran</label><input id="genMapel" list="dlMapel" placeholder="mis. IPAS">
+  <label>Kelas / Fase</label>
+  <select id="genKelas" onchange="$('genFase').value=faseKelas(this.value)">${kelasFaseOpts("6")}</select>
+  <input id="genFase" type="hidden" value="Fase C">
   <div class="col2">
-  <div><label>Mata Pelajaran</label><input id="genMapel" list="dlMapel" placeholder="mis. IPAS"></div>
-  <div><label>Kelas</label><select id="genKelas" onchange="$('genFase').value=faseKelas(this.value)">${kelasOpts("4")}</select></div>
-  <div><label>Fase</label><input id="genFase" value="Fase B"></div>
   <div><label>Semester</label><select id="genSemester"><option ${semesterKini()==="Ganjil"?"selected":""}>Ganjil</option>
   <option ${semesterKini()==="Genap"?"selected":""}>Genap</option></select></div>
   <div><label>Tahun Ajaran</label><input id="genTA" value="${tahunAjaranKini()}"></div>
+  </div>
+  <label>Materi / Topik</label><input id="genMateri" placeholder="mis. Fotosintesis">
+  <div class="col2">
   <div><label>Alokasi Waktu</label><input id="genAlokasi" placeholder="mis. 2 x 35 menit"></div>
   <div><label>JP per Minggu</label><input id="genJP" placeholder="mis. 4 JP"></div>
-  <div><label>Materi / Topik</label><input id="genMateri" placeholder="mis. Fotosintesis"></div>
-  <div><label>Nama Guru Pengampu</label><input id="genGuru" value="${esc(atur("guruPengampu",USER.nama))}"></div>
-  <div><label>NIP Guru</label><input id="genNipGuru" value="${esc(atur("nipGuru",""))}"></div>
-  <div><label>Kota Tanda Tangan</label><input id="genKota" value="${esc(atur("kotaTtd","Ussu"))}"></div>
-  <div><label>Tanggal Tanda Tangan</label><input id="genTgl" type="date" value="${today}"></div>
-  <div><label>Kepala Sekolah</label><input id="genKepala" value="${esc(atur("kepala","PATMAWATI, S.Hi.,M.Si."))}"></div>
-  <div><label>NIP Kepala Sekolah</label><input id="genNipKepala" value="${esc(atur("nipKepala",""))}"></div>
-  </div>${datalistMapel()}
+  </div>
   <label>Capaian Pembelajaran (CP) Umum</label>
   <textarea id="genCpUmum" rows="3" placeholder="Tempel CP umum mata pelajaran dan fase ini dari dokumen resmi Kemendikdasmen..."></textarea>
   <label>CP per Elemen</label>
   <textarea id="genCpElemen" rows="3" placeholder="Tempel CP per elemen (satu elemen per baris)..."></textarea>
-  <h4 id="genCards">Pilih Dokumen yang Dibuat</h4>
-  <div class="docGrid">${JENIS12.map(([j,desk],i)=>`
-  <button class="docCard ${genState.jenis===j?"pilih":""}" data-jenis="${esc(j)}" onclick="pilihJenisGen('${esc(j)}')">
-  <span class="ic ${["ic-blue","ic-green","ic-violet","ic-amber","ic-pink","ic-cyan"][i%6]}">${ikonSvg("perangkat")}</span>
-  <h4>${esc(j)}</h4><p>${esc(desk)}</p></button>`).join("")}</div>
-  <p class="row"><button class="btn" id="genBtnAI" style="font-size:16px;padding:14px 26px" onclick="buatDocAI()">✨ Generate dengan AI Gemini</button>
-  <button class="btn2" onclick="buatDoc()">Buat dari Templat</button>
+  <details><summary>Identitas guru &amp; tanda tangan</summary>
+  <label>Nama Guru Pengampu</label><input id="genGuru" value="${esc(atur("guruPengampu",USER.nama))}">
+  <label>NIP Guru</label><input id="genNipGuru" value="${esc(atur("nipGuru",""))}">
+  <div class="col2">
+  <div><label>Kota Tanda Tangan</label><input id="genKota" value="${esc(atur("kotaTtd","Ussu"))}"></div>
+  <div><label>Tanggal Tanda Tangan</label><input id="genTgl" type="date" value="${today}"></div>
+  </div>
+  <label>Kepala Sekolah</label><input id="genKepala" value="${esc(atur("kepala","PATMAWATI, S.Hi.,M.Si."))}">
+  <label>NIP Kepala Sekolah</label><input id="genNipKepala" value="${esc(atur("nipKepala",""))}">
+  </details>
+  ${datalistMapel()}
+  <p style="margin-top:18px"><button class="btn" id="genBtnAI"
+   style="width:100%;font-size:16px;padding:15px" onclick="buatDocAI()">✨ Generate dengan AI</button></p>
+  <p class="row"><button class="btn2" onclick="buatDoc()">Buat dari Templat</button>
+  <button class="btn2" onclick="navKe('download')">⬇ Dokumen Tersimpan</button>
   <span class="muted" id="genInfo"></span></p>
-  <div id="docOut"></div></div>
-  <div class="card"><h3>Dokumen Tersimpan</h3>
-  <p class="muted">Riwayat lengkap, unduh Word, dan cetak ada di menu Download Perangkat Ajar.</p>
-  <p><button class="btn2" onclick="navKe('download')">⬇ Buka Download Perangkat Ajar</button></p></div>`;
-  // kompatibilitas menu AI lama yang memilih jenis lewat select tersembunyi
-  const s=document.createElement("select");s.id="dJenis";s.style.display="none";
-  s.innerHTML=JENIS12.map(([j])=>`<option>${esc(j)}</option>`).join("");
-  s.value=genState.jenis;
-  s.onchange=()=>pilihJenisGen(s.value);
-  $("page").appendChild(s);
+  </div>
+  ${hasilCardHTML("Hasil Dokumen","Belum ada dokumen",
+    "Isi parameter di sebelah kiri, lalu klik Generate dengan AI. Dokumen yang dibuat Gemini akan tampil di sini dan bisa diunduh sebagai .doc.")}
+  </div></div>`;
 }
 function pilihJenisGen(j){
   genState.jenis=j;
   document.querySelectorAll(".docCard").forEach(c=>
     c.classList.toggle("pilih",c.dataset.jenis===j));
-  const s=$("dJenis");if(s)s.value=j;
+  const s=$("genJenis")||$("dJenis");if(s)s.value=j;
   const info=$("genInfo");if(info)info.textContent="Dokumen terpilih: "+j;
 }
 function identitasGen(){
-  return{jenis:genState.jenis,kelas:$("genKelas").value,fase:$("genFase").value,
+  return{jenis:($("genJenis")?$("genJenis").value:genState.jenis),kelas:$("genKelas").value,fase:$("genFase").value,
     mapel:$("genMapel").value.trim()||"-",semester:$("genSemester").value,
     ta:$("genTA").value.trim(),alokasi:$("genAlokasi").value.trim()||"-",
     jp:$("genJP").value.trim(),materi:$("genMateri").value.trim()||"-",
@@ -951,7 +1090,7 @@ function tampilDocGen(idn,isi){
   <p class="row no-print"><button class="btn" onclick="simpanDoc()">💾 Simpan ke Server</button>
   <button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Dokumen tersalin.')">Salin</button>
   <button class="btn2" onclick="cetakDocGen()">🖨️ Cetak / PDF</button>
-  <button class="btn2" onclick="unduhWordDoc(lastDoc)">⬇ Unduh Word</button></p>`;
+  <button class="btn2" onclick="unduhWordDoc(lastDoc)">⬇ Download .doc</button></p>`;
   window._genIdn=idn;
   $("docOut").scrollIntoView({behavior:"smooth"});
 }
@@ -4199,55 +4338,96 @@ function cetakDocTersimpan(id){
     `<pre>${esc(d.isi||"")}</pre>`+ttdLaporan(),false);
 }
 
-/* ---------- Asisten Guru AI (tanya-jawab chat) ---------- */
-let asRiwayat=[];
+/* ---------- Asisten Guru AI (chat + riwayat per pengguna) ---------- */
+let asRiwayat=[],asChats=[],asChatId=null;
 const AS_CONTOH=[
- "Buatkan ide kegiatan pembuka 10 menit yang seru untuk materi ini",
- "Jelaskan materi ini dengan bahasa sederhana untuk siswa",
- "Buatkan 5 contoh soal latihan beserta kunci jawabannya",
- "Bagaimana mengatasi siswa yang sulit fokus saat pembelajaran?",
- "Buatkan contoh LKPD sederhana untuk materi ini"];
+ "Buatkan RPP untuk materi Pecahan Kelas 5",
+ "Berikan ide ice breaking untuk kelas pagi",
+ "Buatkan 5 soal pilihan ganda tentang Fotosintesis",
+ "Jelaskan konsep Kurikulum Merdeka secara singkat"];
+const asKey=()=>"gj_asisten_"+String((USER&&(USER.username||USER.nama))||"guru");
+function muatAsistenChats(){
+  try{asChats=JSON.parse(localStorage.getItem(asKey()))||[]}catch(e){asChats=[]}
+  if(!Array.isArray(asChats))asChats=[];
+  const aktif=asChats.find(c=>c.id===asChatId)||asChats[0];
+  if(aktif){asChatId=aktif.id;asRiwayat=aktif.pesan||[]}else{asChatId=null;asRiwayat=[]}
+}
+function simpanAsistenChats(){
+  const c=asChats.find(x=>x.id===asChatId);
+  if(c){c.pesan=asRiwayat;c.ts=Date.now()}
+  try{localStorage.setItem(asKey(),JSON.stringify(asChats.slice(0,30)))}catch(e){}
+}
+function chatBaruAsisten(){
+  asChatId=null;asRiwayat=[];
+  renderRiwayatAsisten();renderChatAsisten();
+  const t=$("asTanya");if(t)t.focus();
+}
+function bukaChatAsisten(id){
+  const c=asChats.find(x=>String(x.id)===String(id));if(!c)return;
+  asChatId=c.id;asRiwayat=c.pesan||[];
+  renderRiwayatAsisten();renderChatAsisten();
+}
+function renderRiwayatAsisten(){
+  const box=$("asRiwayatList");if(!box)return;
+  box.innerHTML=asChats.length?asChats.map(c=>`<button class="riwayatItem ${c.id===asChatId?"active":""}"
+    onclick="bukaChatAsisten('${esc(c.id)}')">${esc(c.judul||"Percakapan")}
+    <small>${new Date(c.ts||Date.now()).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}</small></button>`).join("")
+    :'<p class="muted">Belum ada riwayat chat.</p>';
+}
 async function pgAsisten(seq){
   seq=seq??++RENDER_SEQ;
   await muatMapel();
   if(seq!==RENDER_SEQ)return;
-  $("page").innerHTML=`<div class="card"><h3>Asisten Guru AI ✨</h3>
-  <p class="muted">Tanya-jawab langsung dengan Gemini seputar pembelajaran Kurikulum Merdeka:
-  ide kegiatan, penjelasan materi, contoh soal, strategi mengatasi siswa, dan lain-lain.
-  Riwayat percakapan di halaman ini ikut dikirim agar jawabannya nyambung.</p>
-  <div class="col2"><div><label>Kelas (bila relevan)</label><select id="asKelas">${kelasOpts("4")}</select></div>
-  <div><label>Mata Pelajaran (bila relevan)</label><input id="asMapel" list="dlMapel" placeholder="mis. IPAS"></div></div>
+  muatAsistenChats();
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-asisten")}
+  <div class="chatLayout">
+  <div class="card"><h3>Riwayat Chat</h3>
+  <button class="btn" style="width:100%" onclick="chatBaruAsisten()">+ Chat Baru</button>
+  <div id="asRiwayatList"></div>
+  <label>Kelas (bila relevan)</label><select id="asKelas">${kelasFaseOpts("4")}</select>
+  <label>Mata Pelajaran (bila relevan)</label><input id="asMapel" list="dlMapel" placeholder="mis. IPAS">
   ${datalistMapel()}
-  <label>Contoh pertanyaan cepat</label>
-  <p class="row">${AS_CONTOH.map((c,i)=>`<button class="btn2" onclick="contohAsisten(${i})">${esc(c)}</button>`).join("")}</p>
+  </div>
+  <div class="card">
+  <div class="chatHead"><h3>Asisten Guru AI</h3><p class="muted">Powered by Gemini</p></div>
   <div id="asChat" class="chatBox"></div>
-  <label>Pertanyaan / Permintaan</label>
-  <textarea id="asTanya" rows="3" placeholder="Tulis pertanyaanmu di sini, lalu klik Tanya Gemini (Enter untuk kirim)"
+  <div id="asContoh"></div>
+  <div class="chatInputRow">
+  <textarea id="asTanya" rows="2" placeholder="Ketik pesan Anda di sini..."
    onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();kirimAsisten()}"></textarea>
-  <p class="row"><button class="btn" id="asBtn" onclick="kirimAsisten()">✨ Tanya Gemini</button>
-  <button class="btn2" onclick="asRiwayat=[];renderChatAsisten()">Bersihkan Percakapan</button>
-  <span id="asAksi"></span></p></div>`;
-  renderChatAsisten();
+  <button class="kirimBtn" id="asBtn" onclick="kirimAsisten()" aria-label="Kirim pesan" title="Kirim">➤</button>
+  </div>
+  <p class="row" style="margin-top:12px"><span id="asAksi"></span></p>
+  </div></div></div>`;
+  renderRiwayatAsisten();renderChatAsisten();
 }
 function contohAsisten(i){
-  const mapel=$("asMapel").value.trim();
-  $("asTanya").value=AS_CONTOH[i]+(mapel?" ("+mapel+" kelas "+$("asKelas").value+")":"");
-  $("asTanya").focus();
+  $("asTanya").value=AS_CONTOH[i];
+  kirimAsisten();
 }
 function renderChatAsisten(){
   const box=$("asChat");if(!box)return;
-  box.innerHTML=asRiwayat.length?asRiwayat.map(m=>
+  const sambutan=`<div class="chatRow ai"><div class="chatBubble ai">
+   <b>✨ Gemini</b><div>Halo, ${esc(USER.nama)}! Saya Asisten Guru AI. Tanyakan apa saja seputar pembelajaran Kurikulum Merdeka — ide kegiatan, penjelasan materi, contoh soal, sampai strategi mengelola kelas. Klik salah satu contoh di bawah atau ketik pesan Anda.</div></div></div>`;
+  box.innerHTML=sambutan+asRiwayat.map(m=>
     `<div class="chatRow ${m.peran}"><div class="chatBubble ${m.peran}">
-     <b>${m.peran==="guru"?"🧑‍🏫 Kamu":"✨ Gemini"}</b><div>${esc(m.teks)}</div></div></div>`).join("")
-    :'<p class="muted">Belum ada percakapan. Tulis pertanyaan di bawah atau klik contoh pertanyaan cepat.</p>';
+     <b>${m.peran==="guru"?"🧑‍🏫 Kamu":"✨ Gemini"}</b><div>${esc(m.teks)}</div></div></div>`).join("");
+  const contoh=$("asContoh");
+  if(contoh)contoh.innerHTML=asRiwayat.length?"":AS_CONTOH.map((c,i)=>
+    `<button class="contohChip" onclick="contohAsisten(${i})">${esc(c)}</button>`).join("");
   box.scrollTop=box.scrollHeight;
 }
 async function kirimAsisten(){
   const tanya=$("asTanya").value.trim();
-  if(!tanya){alert("Pertanyaan belum diisi.");$("asTanya").focus();return}
+  if(!tanya){alert("Pesan belum diisi.");$("asTanya").focus();return}
   const kelas=$("asKelas").value,mapel=$("asMapel").value.trim()||"-";
+  if(!asChatId){
+    asChatId="chat"+Date.now();
+    asChats.unshift({id:asChatId,judul:tanya.slice(0,60),ts:Date.now(),pesan:asRiwayat});
+  }
   asRiwayat.push({peran:"guru",teks:tanya});
-  $("asTanya").value="";renderChatAsisten();
+  $("asTanya").value="";simpanAsistenChats();
+  renderRiwayatAsisten();renderChatAsisten();
   $("asBtn").disabled=true;
   asRiwayat.push({peran:"ai",teks:"⏳ Gemini sedang menyusun jawaban, tunggu sebentar..."});
   renderChatAsisten();
@@ -4266,7 +4446,7 @@ async function kirimAsisten(){
   }catch(e){
     asRiwayat[asRiwayat.length-1]={peran:"ai",teks:"⚠️ "+e.message};
   }
-  renderChatAsisten();
+  simpanAsistenChats();renderRiwayatAsisten();renderChatAsisten();
   const b=$("asBtn");if(b)b.disabled=false;
 }
 async function simpanDocAsisten(){
@@ -4301,45 +4481,56 @@ async function pgModulAI(seq){
   const p=await api("getPengaturan",TOKEN).catch(()=>({}));
   if(seq!==RENDER_SEQ)return;
   PENGATURAN=p;
-  $("page").innerHTML=`<div class="card"><h3>Modul Ajar AI — Deep Learning ✨</h3>
-  <p class="muted">Halaman khusus menyusun Modul Ajar Deep Learning per pertemuan dengan Gemini:
-  tujuan pembelajaran, kegiatan pendahuluan–inti–penutup, asesmen, dan refleksi tiap pertemuan.</p>
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-modul")}
+  <div class="aiGrid">
+  <div class="card"><span class="badgeMerdeka">KURIKULUM MERDEKA</span>
+  <h3>Parameter Modul</h3>
+  <label>Mata Pelajaran</label><input id="moMapel" list="dlMapel" placeholder="mis. IPAS">
   <div class="col2">
-  <div><label>Kelas</label><select id="moKelas" onchange="$('moFase').value=faseKelas(this.value)">${kelasOpts("4")}</select></div>
-  <div><label>Fase</label><input id="moFase" value="Fase B"></div>
-  <div><label>Mata Pelajaran</label><input id="moMapel" list="dlMapel" placeholder="mis. IPAS"></div>
-  <div><label>Materi / Topik</label><input id="moMateri" placeholder="mis. Fotosintesis"></div>
-  <div><label>Jumlah Pertemuan</label><select id="moPertemuan">
-    ${[1,2,3,4,5].map(n=>`<option ${n===2?"selected":""}>${n}</option>`).join("")}</select></div>
-  <div><label>Alokasi Waktu per Pertemuan</label><input id="moAlokasi" placeholder="mis. 2 x 35 menit"></div>
+  <div><label>Kelas</label><select id="moKelas" onchange="$('moFase').value=faseKelas(this.value)">${kelasOpts("6")}</select></div>
+  <div><label>Fase</label><input id="moFase" value="Fase C"></div>
   <div><label>Semester</label><select id="moSemester"><option ${semesterKini()==="Ganjil"?"selected":""}>Ganjil</option>
   <option ${semesterKini()==="Genap"?"selected":""}>Genap</option></select></div>
+  <div><label>Alokasi Waktu</label><input id="moAlokasi" value="2 x 35 Menit"></div>
+  </div>
+  <label>Materi Pokok</label><input id="moMateri" placeholder="mis. Fotosintesis">
+  <label>Tujuan Pembelajaran</label>
+  <textarea id="moTujuan" rows="3" placeholder="Tulis tujuan pembelajaran yang ingin dicapai (boleh dikosongkan, Gemini akan merumuskannya)"></textarea>
+  <div class="col2">
+  <div><label>Jumlah Pertemuan</label><select id="moPertemuan">
+    ${[1,2,3,4,5].map(n=>`<option ${n===2?"selected":""}>${n}</option>`).join("")}</select></div>
   <div><label>Tahun Ajaran</label><input id="moTA" value="${tahunAjaranKini()}"></div>
   </div>${datalistMapel()}
-  <label>Dimensi Profil Lulusan yang Dituju (boleh pilih lebih dari satu)</label>
-  <div class="dimensiGrid">${DIMENSI_LULUSAN.map(d=>
-    `<label class="dimensiItem"><input type="checkbox" name="moDimensi" value="${esc(d)}"> ${esc(d)}</label>`).join("")}</div>
+  ${chipGroupHTML("moProfil","Profil Lulusan (Pilih beberapa)",DIMENSI_LULUSAN)}
+  ${chipGroupHTML("moKbc","Nilai KBC (Kurikulum Berbasis Cinta)",NILAI_KBC)}
+  ${chipGroupHTML("moModel","Model Pembelajaran",MODEL_PEMBELAJARAN)}
   <label>Catatan Tambahan (opsional)</label>
   <textarea id="moCatatan" rows="2" placeholder="mis. siswa suka belajar di luar kelas, media yang tersedia hanya papan tulis dan gambar cetak"></textarea>
-  <p class="row"><button class="btn" id="moBtn" style="font-size:16px;padding:14px 26px"
-   onclick="buatModulAI()">✨ Generate Modul Ajar dengan Gemini</button></p>
-  <div id="docOut"></div></div>`;
+  <p style="margin-top:18px"><button class="btn" id="moBtn"
+   style="width:100%;font-size:16px;padding:15px" onclick="buatModulAI()">✨ Generate Modul Ajar</button></p>
+  </div>
+  ${hasilCardHTML("Hasil Modul Ajar","Belum ada modul",
+    "Isi Parameter Modul di sebelah kiri, pilih chip Profil Lulusan, Nilai KBC, dan Model Pembelajaran, lalu klik Generate Modul Ajar. Modul per pertemuan akan tampil di sini.")}
+  </div></div>`;
 }
 async function buatModulAI(){
   const kelas=$("moKelas").value,mapel=$("moMapel").value.trim(),
     materi=$("moMateri").value.trim(),pertemuan=Number($("moPertemuan").value)||1,
-    alokasi=$("moAlokasi").value.trim()||"-";
-  if(!materi){alert("Isi Materi / Topik dulu sebelum generate.");$("moMateri").focus();return}
-  const dimensi=[...document.querySelectorAll('input[name="moDimensi"]:checked')].map(x=>x.value);
+    alokasi=$("moAlokasi").value.trim()||"-",tujuan=$("moTujuan").value.trim();
+  if(!materi){alert("Isi Materi Pokok dulu sebelum generate.");$("moMateri").focus();return}
+  const profil=chipValues("moProfil"),kbc=chipValues("moKbc"),model=chipValues("moModel");
   const idn=idnDasar("Modul Ajar",kelas,mapel,materi,alokasi+" per pertemuan");
   idn.fase=$("moFase").value;idn.semester=$("moSemester").value;idn.ta=$("moTA").value.trim();
   const konteks=
     "Susun Modul Ajar Deep Learning (pembelajaran mendalam: mindful, meaningful, joyful) untuk "+
     pertemuan+" pertemuan, alokasi "+alokasi+" per pertemuan, semester "+idn.semester+
     " tahun ajaran "+idn.ta+".\n"+
-    (dimensi.length?"Dimensi Profil Lulusan yang dituju: "+dimensi.join(", ")+".\n":"")+
+    (tujuan?"Tujuan Pembelajaran dari guru: "+tujuan+"\n":"")+
+    (profil.length?"Profil Lulusan yang dipilih guru: "+profil.join(", ")+". Wujudkan dimensi ini secara nyata dalam kegiatan dan asesmen.\n":"")+
+    (kbc.length?"Nilai KBC (Kurikulum Berbasis Cinta) yang dipilih guru: "+kbc.join(", ")+". Integrasikan nilai cinta ini ke apersepsi, kegiatan inti, dan refleksi.\n":"")+
+    (model.length?"Model Pembelajaran yang dipilih guru: "+model.join(", ")+". Susun langkah kegiatan inti mengikuti sintaks model tersebut.\n":"")+
     ($("moCatatan").value.trim()?"Catatan guru: "+$("moCatatan").value.trim()+"\n":"")+
-    "Struktur wajib: (1) Tujuan Pembelajaran; (2) Dimensi Profil Lulusan; "+
+    "Struktur wajib: (1) Tujuan Pembelajaran; (2) Profil Lulusan, Nilai KBC, dan Model Pembelajaran yang dipakai; "+
     "(3) Sarana, media, dan sumber belajar; (4) untuk SETIAP pertemuan 1 sampai "+pertemuan+
     " tuliskan terpisah: tujuan pertemuan, kegiatan Pendahuluan, kegiatan Inti "+
     "(pengalaman belajar memahami–mengaplikasi–merefleksi, prinsip mindful/meaningful/joyful), "+
@@ -4355,29 +4546,33 @@ async function pgLkpdAI(seq){
   seq=seq??++RENDER_SEQ;
   await muatMapel();
   if(seq!==RENDER_SEQ)return;
-  $("page").innerHTML=`<div class="card"><h3>Generator LKPD AI ✨</h3>
-  <p class="muted">Buat Lembar Kerja Peserta Didik dengan bantuan Gemini. Isi form ini,
-  lalu pilih jenis LKPD yang mau dibuat.</p>
-  <div class="col2">
-  <div><label>Kelas</label><select id="lkAiKelas">${kelasOpts("4")}</select></div>
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-lkpd")}
+  <div class="card lkpdHero">
+  <div class="spark">${ikonSvg("ai")}</div>
+  <h3>Generator LKPD AI</h3>
+  <p class="muted">Buat Lembar Kerja Peserta Didik dengan bantuan Gemini, langsung di GURU JUARA.
+  Isi parameter ini, lalu pilih jenis LKPD yang mau dibuat.</p>
+  <div class="col2" style="text-align:left">
+  <div><label>Kelas / Fase</label><select id="lkAiKelas">${kelasFaseOpts("4")}</select></div>
   <div><label>Mata Pelajaran</label><input id="lkAiMapel" list="dlMapel" placeholder="mis. IPAS"></div>
   <div><label>Materi / Topik</label><input id="lkAiMateri" placeholder="mis. Fotosintesis"></div>
   <div><label>Jumlah Soal / Kegiatan</label><select id="lkAiJumlah">
     <option>5</option><option selected>10</option><option>15</option></select></div>
   </div>${datalistMapel()}
-  <div class="docGrid" style="grid-template-columns:repeat(2,1fr)">
-   <div class="docCard"><span class="ic ic-violet">${ikonSvg("ai")}</span>
+  <div class="lkpdPilihan">
+   <div class="lkpdKartu"><span class="ic ic-violet" style="width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center">${ikonSvg("ai")}</span>
     <h4>📱 LKPD Interaktif</h4>
     <p>Soal dibuatkan AI, siswa mengerjakan lewat link di HP/laptop tanpa login,
     nilai dihitung otomatis dan hasilnya tersimpan. Kamu bisa mengedit soalnya dulu sebelum disimpan.</p>
-    <p><button class="btn" onclick="mulaiLkpdInteraktifAI()">✨ Buat LKPD Interaktif dengan AI</button></p></div>
-   <div class="docCard"><span class="ic ic-amber">${ikonSvg("cetak")}</span>
+    <button class="btn" onclick="mulaiLkpdInteraktifAI()">✨ Buat LKPD Interaktif</button></div>
+   <div class="lkpdKartu"><span class="ic ic-amber" style="width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center">${ikonSvg("cetak")}</span>
     <h4>🖨️ LKPD Cetak</h4>
     <p>Dokumen LKPD berkop siap cetak: petunjuk, kegiatan mengamati–menanya–mencoba–menalar–
-    mengomunikasikan, soal latihan, dan refleksi. Bisa disimpan, disalin, dicetak, atau diunduh Word.</p>
-    <p><button class="btn" id="lkCetakBtn" onclick="buatLkpdCetakAI()">✨ Buat LKPD Cetak dengan AI</button></p></div>
+    mengomunikasikan, soal latihan, dan refleksi. Bisa disimpan, disalin, dicetak, atau diunduh .doc.</p>
+    <button class="btn" id="lkCetakBtn" onclick="buatLkpdCetakAI()">✨ Buat LKPD Cetak</button></div>
   </div>
-  <div id="docOut"></div></div>`;
+  <div id="docOut" style="text-align:left;margin-top:18px"></div>
+  </div></div>`;
 }
 function mulaiLkpdInteraktifAI(){
   const kelas=$("lkAiKelas").value,mapel=$("lkAiMapel").value.trim(),
@@ -4438,13 +4633,16 @@ const ALAT_AI=[
 async function pgAiLain(seq){
   seq=seq??++RENDER_SEQ;
   if(seq!==RENDER_SEQ)return;
-  $("page").innerHTML=`<div class="card"><h3>Generator AI Lainnya ✨</h3>
-  <p class="muted">Alat AI per kebutuhan guru. Klik satu kartu untuk membuka generator khusus alat itu —
-  form dan perintahnya berbeda-beda, bukan generator umum.</p>
-  <div class="docGrid">${ALAT_AI.map((a,i)=>`
-   <button class="docCard" onclick="bukaAlatAI('${a.key}')">
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-lainnya")}
+  <h3 style="font-size:22px">Generator AI Lainnya ✨</h3>
+  <p class="muted" style="margin-bottom:18px">Alat AI per kebutuhan guru. Klik Buka Aplikasi untuk
+  membuka generator khusus alat itu — form dan perintahnya berbeda-beda, bukan generator umum.</p>
+  <div class="alatGrid">${ALAT_AI.map((a,i)=>`
+   <div class="alatKartu">
    <span class="ic ${["ic-blue","ic-green","ic-violet","ic-amber","ic-pink","ic-cyan"][i%6]}">${ikonSvg("ai")}</span>
-   <h4>${esc(a.judul)}</h4><p>${esc(a.desk)}</p></button>`).join("")}</div></div>`;
+   <h4>${esc(a.judul)}</h4><p>${esc(a.desk)}</p>
+   <button class="btn" onclick="bukaAlatAI('${a.key}')">Buka Aplikasi</button></div>`).join("")}
+  </div></div>`;
 }
 async function bukaAlatAI(key){
   const alat=ALAT_AI.find(a=>a.key===key);if(!alat)return;
@@ -4457,18 +4655,23 @@ async function bukaAlatAI(key){
     :alat.khususTipe==="textarea"
     ?`<textarea id="alatKhusus" rows="4" placeholder="${esc(alat.khususPlaceholder||"")}"></textarea>`
     :`<input id="alatKhusus" placeholder="${esc(alat.khususPlaceholder||"")}">`;
-  $("page").innerHTML=`<div class="card"><h3>${esc(alat.judul)} AI ✨</h3>
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-lainnya")}
+  <div class="aiGrid">
+  <div class="card"><h3>Parameter ${esc(alat.judul)}</h3>
   <p class="muted">${esc(alat.desk)}</p>
-  <div class="col2">
-  <div><label>Kelas</label><select id="alatKelas">${kelasOpts("4")}</select></div>
-  <div><label>Mata Pelajaran</label><input id="alatMapel" list="dlMapel" placeholder="mis. IPAS"></div>
-  <div><label>Materi / Topik</label><input id="alatMateri" placeholder="mis. Fotosintesis"></div>
-  </div>${datalistMapel()}
+  <label>Kelas / Fase</label><select id="alatKelas">${kelasFaseOpts("4")}</select>
+  <label>Mata Pelajaran</label><input id="alatMapel" list="dlMapel" placeholder="mis. IPAS">
+  <label>Materi / Topik</label><input id="alatMateri" placeholder="mis. Fotosintesis">
+  ${datalistMapel()}
   <label>${esc(alat.khususLabel)}</label>${khusus}
-  <p class="row"><button class="btn" id="alatBtn" style="font-size:16px;padding:14px 26px"
-   onclick="buatAlatAI('${alat.key}')">✨ Generate ${esc(alat.judul)} dengan Gemini</button>
-  <button class="btn2" onclick="pgAiLain()">⬅ Alat Lainnya</button></p>
-  <div id="docOut"></div></div>`;
+  <p style="margin-top:18px"><button class="btn" id="alatBtn"
+   style="width:100%;font-size:16px;padding:15px"
+   onclick="buatAlatAI('${alat.key}')">✨ Generate dengan AI</button></p>
+  <p><button class="btn2" onclick="pgAiLain()">⬅ Alat Lainnya</button></p>
+  </div>
+  ${hasilCardHTML("Hasil "+alat.judul,"Belum ada hasil",
+    "Isi parameter di sebelah kiri, lalu klik Generate dengan AI. Hasil "+alat.judul+" akan tampil di sini dan bisa diunduh sebagai .doc.")}
+  </div></div>`;
   window.scrollTo(0,0);
 }
 async function buatAlatAI(key){
@@ -4483,6 +4686,185 @@ async function buatAlatAI(key){
   await generateKeDocOut("alatBtn",idn,konteks);
 }
 
+
+
+/* ---------- Perangkat Ajar KBC AI (Kurikulum Berbasis Cinta) ---------- */
+async function pgKbcAI(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  const p=await api("getPengaturan",TOKEN).catch(()=>({}));
+  if(seq!==RENDER_SEQ)return;
+  PENGATURAN=p;
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-generator")}
+  <div class="aiGrid">
+  <div class="card"><span class="badgeMerdeka">KURIKULUM BERBASIS CINTA</span>
+  <h3>Parameter Perangkat Ajar KBC</h3>
+  <label>Jenis Dokumen</label>
+  <select id="kbcJenis">${JENIS12.map(([j])=>
+    `<option ${j==="Modul Ajar"?"selected":""}>${esc(j)}</option>`).join("")}</select>
+  <label>Mata Pelajaran</label><input id="kbcMapel" list="dlMapel" placeholder="mis. Pendidikan Agama Islam">
+  <label>Kelas / Fase</label><select id="kbcKelas">${kelasFaseOpts("4")}</select>
+  <div class="col2">
+  <div><label>Semester</label><select id="kbcSemester"><option ${semesterKini()==="Ganjil"?"selected":""}>Ganjil</option>
+  <option ${semesterKini()==="Genap"?"selected":""}>Genap</option></select></div>
+  <div><label>Tahun Ajaran</label><input id="kbcTA" value="${tahunAjaranKini()}"></div>
+  </div>
+  <label>Materi / Topik</label><input id="kbcMateri" placeholder="mis. Akhlak terpuji kepada sesama">
+  <label>Alokasi Waktu</label><input id="kbcAlokasi" value="2 x 35 Menit">
+  ${datalistMapel()}
+  ${chipGroupHTML("kbcNilai","Nilai KBC (Kurikulum Berbasis Cinta)",NILAI_KBC)}
+  ${chipGroupHTML("kbcProfil","Profil Lulusan (Pilih beberapa)",DIMENSI_LULUSAN)}
+  <label>Catatan Tambahan (opsional)</label>
+  <textarea id="kbcCatatan" rows="2" placeholder="mis. tekankan praktik berbagi dan peduli lingkungan sekolah"></textarea>
+  <p style="margin-top:18px"><button class="btn" id="kbcBtn"
+   style="width:100%;font-size:16px;padding:15px" onclick="buatKbcAI()">✨ Generate dengan AI</button></p>
+  </div>
+  ${hasilCardHTML("Hasil Perangkat Ajar KBC","Belum ada dokumen",
+    "Isi parameter di sebelah kiri dan pilih Nilai KBC yang ingin ditanamkan, lalu klik Generate dengan AI. Perangkat ajar berbasis cinta akan tampil di sini.")}
+  </div></div>`;
+}
+async function buatKbcAI(){
+  const jenis=$("kbcJenis").value,kelas=$("kbcKelas").value,
+    mapel=$("kbcMapel").value.trim(),materi=$("kbcMateri").value.trim(),
+    alokasi=$("kbcAlokasi").value.trim()||"-";
+  if(!materi){alert("Isi Materi / Topik dulu sebelum generate.");$("kbcMateri").focus();return}
+  const nilai=chipValues("kbcNilai"),profil=chipValues("kbcProfil");
+  const idn=idnDasar("Perangkat Ajar KBC - "+jenis,kelas,mapel,materi,alokasi);
+  idn.semester=$("kbcSemester").value;idn.ta=$("kbcTA").value.trim();
+  const konteks=
+    "Susun "+jenis+" berbasis Kurikulum Berbasis Cinta (KBC) untuk kelas "+kelas+
+    " ("+faseKelas(kelas)+"), mata pelajaran "+(mapel||"-")+", materi "+materi+
+    ", semester "+idn.semester+" tahun ajaran "+idn.ta+", alokasi "+alokasi+".\n"+
+    (nilai.length?"Nilai KBC yang dipilih guru: "+nilai.join(", ")+
+      ". Tanamkan nilai cinta ini secara eksplisit dan nyata: sebutkan di tujuan, wujudkan dalam kegiatan pembuka, inti, dan penutup, beri contoh perilaku konkret siswa, dan nilai ketercapaiannya di asesmen sikap.\n"
+      :"Pilih dan tanamkan nilai Kurikulum Berbasis Cinta yang paling relevan (Cinta Allah & Rasul, Cinta Ilmu, Cinta Lingkungan, Cinta Diri & Sesama, Cinta Tanah Air) secara eksplisit dalam tujuan, kegiatan, dan asesmen.\n")+
+    (profil.length?"Profil Lulusan yang dituju: "+profil.join(", ")+".\n":"")+
+    ($("kbcCatatan").value.trim()?"Catatan guru: "+$("kbcCatatan").value.trim()+"\n":"")+
+    "Gunakan pendekatan pembelajaran mendalam (mindful, meaningful, joyful) dan bahasa yang hangat. "+
+    "Bagian identitas tidak perlu diulang karena sudah ditampilkan terpisah.";
+  await generateKeDocOut("kbcBtn",idn,konteks);
+}
+
+/* ---------- Modul Kokurikuler AI ---------- */
+async function pgKokurikulerAI(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  const p=await api("getPengaturan",TOKEN).catch(()=>({}));
+  if(seq!==RENDER_SEQ)return;
+  PENGATURAN=p;
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-modul")}
+  <div class="aiGrid">
+  <div class="card"><span class="badgeMerdeka">KURIKULUM MERDEKA</span>
+  <h3>Parameter Modul Kokurikuler</h3>
+  <label>Tema Kokurikuler</label>
+  <input id="koTema" placeholder="mis. Hidup Sehat dan Bersih di Sekolahku">
+  <label>Kelas / Fase</label><select id="koKelas">${kelasFaseOpts("4")}</select>
+  <div class="col2">
+  <div><label>Semester</label><select id="koSemester"><option ${semesterKini()==="Ganjil"?"selected":""}>Ganjil</option>
+  <option ${semesterKini()==="Genap"?"selected":""}>Genap</option></select></div>
+  <div><label>Tahun Ajaran</label><input id="koTA" value="${tahunAjaranKini()}"></div>
+  </div>
+  <div class="col2">
+  <div><label>Alokasi Waktu</label><input id="koAlokasi" placeholder="mis. 2 JP per minggu"></div>
+  <div><label>Jumlah Pertemuan</label><select id="koPertemuan">
+    ${[2,3,4,5,6,8].map(n=>`<option ${n===4?"selected":""}>${n}</option>`).join("")}</select></div>
+  </div>
+  <label>Tujuan Kegiatan</label>
+  <textarea id="koTujuan" rows="3" placeholder="Tulis tujuan kegiatan kokurikuler ini (boleh dikosongkan, Gemini akan merumuskannya)"></textarea>
+  ${chipGroupHTML("koProfil","Profil Lulusan (Pilih beberapa)",DIMENSI_LULUSAN)}
+  ${chipGroupHTML("koKbc","Nilai KBC (Kurikulum Berbasis Cinta)",NILAI_KBC)}
+  <label>Catatan Tambahan (opsional)</label>
+  <textarea id="koCatatan" rows="2" placeholder="mis. hasil akhir berupa pameran karya dan aksi nyata di lingkungan sekolah"></textarea>
+  <p style="margin-top:18px"><button class="btn" id="koBtn"
+   style="width:100%;font-size:16px;padding:15px" onclick="buatKokurikulerAI()">✨ Generate Modul Kokurikuler</button></p>
+  </div>
+  ${hasilCardHTML("Hasil Modul Kokurikuler","Belum ada modul",
+    "Isi tema dan parameter di sebelah kiri, pilih dimensi Profil Lulusan, lalu klik Generate Modul Kokurikuler. Modul kegiatan per pertemuan akan tampil di sini.")}
+  </div></div>`;
+}
+async function buatKokurikulerAI(){
+  const tema=$("koTema").value.trim(),kelas=$("koKelas").value,
+    alokasi=$("koAlokasi").value.trim()||"-",pertemuan=Number($("koPertemuan").value)||4,
+    tujuan=$("koTujuan").value.trim();
+  if(!tema){alert("Isi Tema Kokurikuler dulu sebelum generate.");$("koTema").focus();return}
+  const profil=chipValues("koProfil"),kbc=chipValues("koKbc");
+  const idn=idnDasar("Modul Kokurikuler",kelas,"Kokurikuler",tema,alokasi);
+  idn.semester=$("koSemester").value;idn.ta=$("koTA").value.trim();
+  const konteks=
+    "Susun Modul Kokurikuler Kurikulum Merdeka bertema \""+tema+"\" untuk kelas "+kelas+
+    " ("+faseKelas(kelas)+"), semester "+idn.semester+" tahun ajaran "+idn.ta+
+    ", alokasi "+alokasi+", sebanyak "+pertemuan+" pertemuan.\n"+
+    (tujuan?"Tujuan kegiatan dari guru: "+tujuan+"\n":"")+
+    (profil.length?"Dimensi Profil Lulusan yang dituju: "+profil.join(", ")+". Wujudkan dalam aktivitas dan asesmen.\n":"")+
+    (kbc.length?"Nilai KBC yang dipilih guru: "+kbc.join(", ")+". Integrasikan ke kegiatan dan refleksi.\n":"")+
+    ($("koCatatan").value.trim()?"Catatan guru: "+$("koCatatan").value.trim()+"\n":"")+
+    "Struktur wajib: (1) Rasional dan tujuan kegiatan; (2) Dimensi Profil Lulusan dan nilai yang dituju; "+
+    "(3) Alur kegiatan untuk SETIAP pertemuan 1 sampai "+pertemuan+
+    " (tahap pengenalan, kontekstualisasi, aksi, refleksi, dan tindak lanjut) lengkap dengan aktivitas siswa dan peran guru; "+
+    "(4) Produk/aksi nyata hasil akhir; (5) Asesmen proses dan hasil beserta rubrik singkat; "+
+    "(6) Refleksi siswa dan guru. Kegiatan harus lintas mata pelajaran, menyenangkan, dan bisa dilakukan dengan sarana sederhana di sekolah dasar. "+
+    "Bagian identitas tidak perlu diulang karena sudah ditampilkan terpisah.";
+  await generateKeDocOut("koBtn",idn,konteks);
+}
+
+/* ---------- Generator Soal AI ---------- */
+async function pgSoalAI(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  const p=await api("getPengaturan",TOKEN).catch(()=>({}));
+  if(seq!==RENDER_SEQ)return;
+  PENGATURAN=p;
+  $("page").innerHTML=`<div class="aiPage">${aiToolsNav("ai-soal")}
+  <div class="aiGrid">
+  <div class="card"><span class="badgeMerdeka">KURIKULUM MERDEKA</span>
+  <h3>Parameter Soal</h3>
+  <label>Mata Pelajaran</label><input id="soMapel" list="dlMapel" placeholder="mis. IPAS">
+  <label>Kelas / Fase</label><select id="soKelas">${kelasFaseOpts("4")}</select>
+  <label>Materi / Topik</label><input id="soMateri" placeholder="mis. Fotosintesis">
+  <div class="col2">
+  <div><label>Jumlah Soal</label><select id="soJumlah">
+    ${[5,10,15,20,25,30].map(n=>`<option ${n===10?"selected":""}>${n}</option>`).join("")}</select></div>
+  <div><label>Tingkat Kesulitan</label><select id="soSulit">
+    <option>Mudah</option><option selected>Campuran mudah–sedang–sulit</option>
+    <option>Sedang</option><option>Sulit / HOTS</option></select></div>
+  <div><label>Semester</label><select id="soSemester"><option ${semesterKini()==="Ganjil"?"selected":""}>Ganjil</option>
+  <option ${semesterKini()==="Genap"?"selected":""}>Genap</option></select></div>
+  <div><label>Tahun Ajaran</label><input id="soTA" value="${tahunAjaranKini()}"></div>
+  </div>${datalistMapel()}
+  ${chipGroupHTML("soBentuk","Bentuk Soal (Pilih beberapa)",
+    ["Pilihan Ganda","Isian Singkat","Uraian","Benar / Salah","Menjodohkan"])}
+  <label>Catatan Tambahan (opsional)</label>
+  <textarea id="soCatatan" rows="2" placeholder="mis. sertakan soal cerita dari kehidupan sehari-hari di Luwu Timur"></textarea>
+  <p style="margin-top:18px"><button class="btn" id="soBtn"
+   style="width:100%;font-size:16px;padding:15px" onclick="buatSoalGeneratorAI()">✨ Generate Soal dengan AI</button></p>
+  </div>
+  ${hasilCardHTML("Hasil Soal & Kunci Jawaban","Belum ada soal",
+    "Isi Parameter Soal di sebelah kiri, pilih bentuk soal, lalu klik Generate Soal dengan AI. Soal beserta kunci jawaban akan tampil di sini dan bisa disimpan atau diunduh .doc.")}
+  </div></div>`;
+}
+async function buatSoalGeneratorAI(){
+  const mapel=$("soMapel").value.trim(),kelas=$("soKelas").value,
+    materi=$("soMateri").value.trim(),jumlah=Number($("soJumlah").value)||10,
+    sulit=$("soSulit").value;
+  if(!materi){alert("Isi Materi / Topik dulu sebelum generate.");$("soMateri").focus();return}
+  const bentuk=chipValues("soBentuk");
+  const idn=idnDasar("Soal & Kunci Jawaban",kelas,mapel,materi,"-");
+  idn.semester=$("soSemester").value;idn.ta=$("soTA").value.trim();
+  const konteks=
+    "Susun "+jumlah+" soal asesmen siap pakai untuk kelas "+kelas+" ("+faseKelas(kelas)+
+    "), mata pelajaran "+(mapel||"-")+", materi "+materi+", semester "+idn.semester+
+    " tahun ajaran "+idn.ta+". Tingkat kesulitan: "+sulit+".\n"+
+    (bentuk.length?"Bentuk soal yang dipilih guru: "+bentuk.join(", ")+
+      ". Bagi jumlah soal secara seimbang di antara bentuk-bentuk itu dan beri judul bagian untuk tiap bentuk.\n"
+      :"Gunakan campuran pilihan ganda, isian singkat, dan uraian.\n")+
+    ($("soCatatan").value.trim()?"Catatan guru: "+$("soCatatan").value.trim()+"\n":"")+
+    "Untuk pilihan ganda sediakan 4 pilihan (A-D) dengan pengecoh yang masuk akal. "+
+    "Tulis semua soal dulu tanpa kunci, lalu di bagian akhir tuliskan KUNCI JAWABAN lengkap "+
+    "beserta pembahasan singkat dan pedoman penskoran (skor tiap soal dan cara menghitung nilai akhir). "+
+    "Bahasa soal sederhana dan sesuai anak kelas "+kelas+". "+
+    "Bagian identitas tidak perlu diulang karena sudah ditampilkan terpisah.";
+  await generateKeDocOut("soBtn",idn,konteks);
+}
 
 /* ---------- Input Absensi: manual + scan QR (grid bulanan tetap di bawah) ---------- */
 let absManual={tab:"manual",tanggal:"",kelas:"1",mapel:"",siswa:[],status:{}};
