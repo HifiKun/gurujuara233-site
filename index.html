@@ -301,7 +301,7 @@ background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:cent
 box-shadow:0 16px 34px rgba(37,99,235,.45)}
 .lkpdHero .spark svg{width:44px;height:44px}
 .lkpdHero h3{font-size:25px;margin-bottom:8px}
-.lkpdPilihan{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;text-align:left}
+.lkpdPilihan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:20px;text-align:left}
 .lkpdKartu{background:#0b1730;border:1px solid #2b4a73;border-radius:18px;padding:20px}
 .lkpdKartu:hover{border-color:#38bdf8}
 .lkpdKartu h4{margin:10px 0 7px;font-size:18px;color:#f1f5f9}
@@ -602,7 +602,9 @@ async function demoApi(fn,...a){
       grand.total=grand.H+grand.S+grand.I+grand.A;
       grand.persenHadir=persen(grand.H,grand.total);
       return{bulanList,kelas:cakupan.length===1?cakupan[0]:"semua",perKelas,total:grand}}
-    case "generateAI":{me();return "Dokumen "+a[1]+" (contoh demo lokal)\n"+
+    case "generateAI":{me();
+      if(String(a[1]).includes("LKPD Gambar"))return JSON.stringify(lkPosterDemo(a[4]||"Fotosintesis"));
+      return "Dokumen "+a[1]+" (contoh demo lokal)\n"+
       "Kelas "+a[2]+" · "+a[3]+" · Materi "+a[4]+"\n\n"+
       "Ini contoh hasil generator pada mode demo lokal. Di situs online, isi dokumen "+
       "disusun model Gemini sesuai materi dan CP yang dimasukkan guru.\n"+
@@ -4570,6 +4572,12 @@ async function pgLkpdAI(seq){
     <p>Dokumen LKPD berkop siap cetak: petunjuk, kegiatan mengamati–menanya–mencoba–menalar–
     mengomunikasikan, soal latihan, dan refleksi. Bisa disimpan, disalin, dicetak, atau diunduh .doc.</p>
     <button class="btn" id="lkCetakBtn" onclick="buatLkpdCetakAI()">✨ Buat LKPD Cetak</button></div>
+   <div class="lkpdKartu"><span class="ic ic-pink" style="width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center">${ikonSvg("ai")}</span>
+    <h4>🖼️ LKPD Gambar (Poster)</h4>
+    <p>Poster LKPD warna-warni satu halaman A4 seperti contoh: identitas, tujuan, materi bergambar,
+    kegiatan Ayo Mengamati–Menanya–Mencoba–Menalar–Mengomunikasikan, uji pemahaman, kesimpulan, dan refleksi.
+    Bisa diunduh PNG atau dicetak.</p>
+    <button class="btn" id="lkGambarBtn" onclick="buatLkpdGambarAI()">✨ Buat LKPD Gambar</button></div>
   </div>
   <div id="docOut" style="text-align:left;margin-top:18px"></div>
   </div></div>`;
@@ -4602,6 +4610,265 @@ async function buatLkpdCetakAI(){
     "Jangan cantumkan alokasi waktu. Bahasa sederhana sesuai anak kelas "+kelas+". "+
     "Bagian identitas sekolah tidak perlu diulang karena sudah ditampilkan terpisah.";
   await generateKeDocOut("lkCetakBtn",idn,konteks);
+}
+
+/* ---------- LKPD Gambar (Poster) ---------- */
+let lkPosterSVG="";
+function lkPosterDemo(materi){
+  return{tujuan:["Menjelaskan pengertian "+materi.toLowerCase()+".",
+    "Menyebutkan bahan yang diperlukan untuk fotosintesis.",
+    "Menjelaskan proses sederhana terjadinya fotosintesis.",
+    "Menjelaskan manfaat fotosintesis bagi kehidupan."],
+   materiSingkat:"Fotosintesis adalah proses tumbuhan membuat makanannya sendiri dengan bantuan cahaya matahari.",
+   poinPenting:["Cahaya Matahari","Karbon Dioksida (CO2)","Air (H2O)","Oksigen (O2)"],
+   hasil:["Glukosa bagi tumbuhan","Oksigen ke udara"],
+   mengamati:["Bagian tumbuhan manakah yang menjadi tempat utama terjadinya fotosintesis?",
+    "Dari manakah tumbuhan memperoleh air?",
+    "Apa yang dibutuhkan tumbuhan dari matahari?",
+    "Gas apa yang diserap tumbuhan dari udara?"],
+   menanya:"Tuliskan 2 pertanyaanmu!",
+   mencobaJudul:"Bahan yang diperlukan tumbuhan:",
+   mencoba:["","","",""],
+   mencobaHasil:["",""],
+   menalar:["Mengapa tumbuhan membutuhkan cahaya matahari?",
+    "Apa yang terjadi jika tumbuhan tidak mendapatkan air dalam waktu lama?",
+    "Mengapa tumbuhan sangat penting bagi kehidupan manusia?"],
+   mengomunikasikan:"Hasil diskusi kelompokmu:",
+   soalPG:[
+    {soal:"Proses tumbuhan membuat makanannya sendiri disebut ....",opsi:["respirasi","fotosintesis","penguapan","perkemangbiakan"]},
+    {soal:"Bagian tumbuhan yang menjadi tempat utama fotosintesis adalah ....",opsi:["akar","batang","daun","bunga"]},
+    {soal:"Zat hijau daun yang membantu proses fotosintesis disebut ....",opsi:["klorofil","oksigen","glukosa","karbon dioksida"]},
+    {soal:"Gas yang diserap tumbuhan dari udara untuk fotosintesis adalah ....",opsi:["oksigen","nitrogen","karbon dioksida","hidrogen"]},
+    {soal:"Salah satu hasil fotosintesis yang dibutuhkan manusia untuk bernapas adalah ....",opsi:["air","oksigen","tanah","pupuk"]}],
+   kesimpulan:["Fotosintesis adalah proses","Tumbuhan membutuhkan","Hasil fotosintesis berupa","Fotosintesis bermanfaat bagi kehidupan karena"],
+   refleksi:["Saya memahami pengertian fotosintesis.","Saya dapat menyebutkan bahan fotosintesis.",
+    "Saya dapat menjelaskan proses fotosintesis.","Saya mengetahui manfaat fotosintesis."],
+   pesanHariIni:"Jagalah tumbuhan di sekitar kita, karena tumbuhan adalah sumber kehidupan bagi seluruh makhluk hidup.",
+   emojiIlustrasi:"🌱"};
+}
+async function buatLkpdGambarAI(){
+  const kelas=$("lkAiKelas").value,mapel=$("lkAiMapel").value.trim()||"IPAS",
+    materi=$("lkAiMateri").value.trim(),jumlah=Number($("lkAiJumlah").value)||5;
+  if(!materi){alert("Isi Materi / Topik dulu sebelum membuat LKPD.");$("lkAiMateri").focus();return}
+  const btn=$("lkGambarBtn");if(btn)btn.disabled=true;
+  $("docOut").innerHTML='<p class="muted">⏳ Gemini sedang menyusun LKPD Gambar (Poster) '+esc(materi)+', tunggu sebentar...</p>';
+  const konteks=
+    "Susun isi LKPD poster satu halaman untuk siswa kelas "+kelas+" mata pelajaran "+mapel+
+    " materi "+materi+". Struktur kegiatan WAJIB mengikuti alur LKPD kami: "+
+    "AYO MENGAMATI (pertanyaan pengamatan gambar/materi), AYO MENANYA (ajakan menulis pertanyaan), "+
+    "AYO MENCOBA (melengkapi bagian yang kosong), AYO MENALAR (pertanyaan diskusi), "+
+    "AYO MENGOMUNIKASIKAN (menulis hasil diskusi), lalu uji pemahaman pilihan ganda. "+
+    "Balas HANYA JSON valid tanpa code fence, tanpa teks lain, dengan kunci persis: "+
+    '{"tujuan":[4 tujuan pembelajaran singkat],"materiSingkat":"2-3 kalimat materi inti",'+
+    '"poinPenting":[4 label singkat untuk ilustrasi],"hasil":[2 hasil/manfaat singkat],'+
+    '"mengamati":[4 pertanyaan mengamati singkat],"menanya":"1 kalimat ajakan menulis pertanyaan",'+
+    '"mencobaJudul":"judul isian melengkapi","mencoba":[4 label isian singkat],'+
+    '"mencobaHasil":[2 label hasil isian],"menalar":[3 pertanyaan diskusi singkat],'+
+    '"mengomunikasikan":"1 kalimat ajakan menulis hasil diskusi",'+
+    '"soalPG":['+Math.min(jumlah,5)+' soal {"soal":"...","opsi":[4 opsi singkat]}],'+
+    '"kesimpulan":[4 awal kalimat rumpang],"refleksi":[4 pernyataan refleksi diri singkat],'+
+    '"pesanHariIni":"1-2 kalimat pesan moral sesuai materi","emojiIlustrasi":"1 emoji yang mewakili materi"} '+
+    "Semua teks SANGAT SINGKAT (poster satu halaman): tujuan maks 9 kata, menanya dan mengomunikasikan maks 6 kata, hasil maks 4 kata per poin, pertanyaan maks 11 kata. Bahasa sederhana anak kelas "+kelas+
+    ". Jangan cantumkan kunci jawaban. Jangan cantumkan alokasi waktu.";
+  try{
+    const isi=await apiRaw("generateAI",TOKEN,"LKPD Gambar (Poster)",kelas,mapel,materi,"-",konteks);
+    let teks=String(isi||"").replace(/```json|```/g,"").trim();
+    const a=teks.indexOf("{"),b=teks.lastIndexOf("}");
+    if(a<0||b<=a)throw new Error("Hasil AI tidak berbentuk data poster. Coba generate lagi.");
+    const data=JSON.parse(teks.slice(a,b+1));
+    lkPosterSVG=renderPosterLKPD(data,kelas,mapel,materi);
+    $("docOut").innerHTML=
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">'+
+      '<button class="btn" onclick="unduhPosterPNG()">⬇️ Unduh PNG</button>'+
+      '<button class="btn2" onclick="cetakPoster()">🖨️ Cetak Poster</button></div>'+
+      '<div id="posterWrap" style="background:#fff;border-radius:14px;padding:10px">'+
+      lkPosterSVG.replace("<svg",'<svg style="width:100%;height:auto;display:block"')+"</div>";
+    $("docOut").scrollIntoView({behavior:"smooth"});
+  }catch(e){
+    $("docOut").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+"</p>";
+  }
+  const bb=$("lkGambarBtn");if(bb)bb.disabled=false;
+}
+function unduhPosterPNG(){
+  if(!lkPosterSVG)return;
+  const img=new Image();
+  const url=URL.createObjectURL(new Blob([lkPosterSVG],{type:"image/svg+xml;charset=utf-8"}));
+  img.onload=()=>{
+    const c=document.createElement("canvas");c.width=2480;c.height=3508;
+    const x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,c.width,c.height);
+    x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    c.toBlob(bl=>{
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(bl);a.download="LKPD-Gambar-Poster.png";a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    },"image/png");
+  };
+  img.src=url;
+}
+function cetakPoster(){
+  if(!lkPosterSVG)return;
+  const w=window.open("","_blank");
+  w.document.write("<html><head><title>LKPD Gambar (Poster)</title>"+
+    "<style>@page{size:A4 portrait;margin:6mm}body{margin:0}svg{width:100%;height:auto}</style></head><body>"+
+    lkPosterSVG+"</body></html>");
+  w.document.close();w.focus();setTimeout(()=>w.print(),350);
+}
+/* --- Render poster SVG A4 1240x1754, gaya contoh pengguna --- */
+function posterWrap(teks,maxChars,maxLines){
+  const kata=String(teks??"").split(/\s+/).filter(Boolean);const semua=[];let kini="";
+  for(const k of kata){
+    if((kini+" "+k).trim().length>maxChars&&kini){semua.push(kini);kini=k}
+    else kini=(kini+" "+k).trim();
+  }
+  if(kini)semua.push(kini);
+  const baris=semua.slice(0,maxLines);
+  if(semua.length>maxLines&&baris.length)
+    baris[maxLines-1]=baris[maxLines-1].replace(/\s*\S*$/,"")+"…";
+  return baris;
+}
+function posterTeks(x,y,teks,fs,maxChars,maxLines,opt={}){
+  const lh=opt.lh||Math.round(fs*1.28);
+  return posterWrap(teks,maxChars,maxLines).map((b,i)=>
+    `<text x="${x}" y="${y+i*lh}" font-size="${fs}" fill="${opt.fill||"#1e293b"}"`+
+    `${opt.bold?' font-weight="700"':""}${opt.anchor?` text-anchor="${opt.anchor}"`:""}>${esc(b)}</text>`).join("");
+}
+function posterKotak(x,y,w,h,judul,warna,isiLatar){
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="${isiLatar||"#ffffff"}" stroke="${warna}" stroke-width="4"/>`+
+   `<rect x="${x+14}" y="${y-2}" width="${Math.min(w-16,judul.length*13.8+42)}" height="44" rx="14" fill="${warna}"/>`+
+   `<text x="${x+34}" y="${y+30}" font-size="22" font-weight="800" fill="#ffffff">${esc(judul)}</text>`;
+}
+function renderPosterLKPD(d,kelas,mapel,materi){
+  const arr=(v,n)=>Array.isArray(v)?v.slice(0,n):[];
+  const romawi={"1":"I","2":"II","2.A":"II","2.B":"II","3":"III","4":"IV","5":"V","6":"VI"}[kelas]||kelas;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1754" viewBox="0 0 1240 1754" font-family="'Segoe UI',Arial,sans-serif">`;
+  s+=`<defs><linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#bae6fd"/><stop offset="0.55" stop-color="#e0f2fe"/>
+    <stop offset="1" stop-color="#dcfce7"/></linearGradient></defs>`;
+  s+=`<rect width="1240" height="1754" fill="url(#langit)"/>`;
+  s+=`<circle cx="90" cy="90" r="46" fill="#fde047"/><circle cx="1150" cy="80" r="38" fill="#ffffff" opacity="0.85"/>
+      <circle cx="1100" cy="95" r="28" fill="#ffffff" opacity="0.85"/><circle cx="150" cy="150" r="26" fill="#ffffff" opacity="0.8"/>`;
+  /* Header papan kayu + pita */
+  s+=`<rect x="220" y="22" width="800" height="124" rx="26" fill="#d97706" stroke="#92400e" stroke-width="6"/>
+      <rect x="238" y="42" width="764" height="96" rx="20" fill="#f59e0b"/>`;
+  s+=`<text x="620" y="86" text-anchor="middle" font-size="52" font-weight="900" fill="#1e3a8a">Lembar Kerja Peserta Didik</text>
+      <text x="620" y="132" text-anchor="middle" font-size="46" font-weight="900" fill="#1e3a8a">(LKPD)</text>`;
+  s+=`<rect x="330" y="152" width="580" height="62" rx="16" fill="#0284c7" stroke="#075985" stroke-width="4"/>
+      <text x="620" y="196" text-anchor="middle" font-size="42" font-weight="900" fill="#ffffff">${esc(mapel)} Kelas ${esc(romawi)}</text>`;
+  s+=`<rect x="280" y="222" width="680" height="54" rx="14" fill="#facc15" stroke="#a16207" stroke-width="4"/>`;
+  s+=posterTeks(620,258,"Materi: "+materi,32,44,1,{bold:true,anchor:"middle",fill:"#422006"});
+  /* A Identitas */
+  s+=posterKotak(36,300,360,150,"A. Identitas Peserta Didik","#0284c7","#f0f9ff");
+  ["Nama","Kelas","Hari/Tanggal"].forEach((l,i)=>{
+    const y=374+i*32;
+    s+=`<text x="60" y="${y}" font-size="24" fill="#1e293b">${l}</text>
+        <text x="196" y="${y}" font-size="24" fill="#64748b">: ........................</text>`;});
+  /* B Tujuan */
+  s+=posterKotak(36,466,360,340,"B. Tujuan Pembelajaran","#16a34a","#f0fdf4");
+  s+=posterTeks(60,540,"Setelah mengerjakan LKPD ini:",20,32,1);
+  let yB=570;
+  arr(d.tujuan,4).forEach((t,i)=>{
+    const baris=posterWrap(t,27,3);
+    s+=`<text x="60" y="${yB}" font-size="22" font-weight="700" fill="#166534">${i+1}.</text>`;
+    s+=baris.map((b,j)=>`<text x="92" y="${yB+j*21}" font-size="19" fill="#1e293b">${esc(b)}</text>`).join("");
+    yB+=baris.length*21+5;});
+  /* C Materi Singkat + ilustrasi */
+  s+=posterKotak(412,300,792,506,"C. Materi Singkat","#059669","#ecfdf5");
+  s+=posterTeks(440,372,d.materiSingkat,25,58,3);
+  const emoji=String(d.emojiIlustrasi||"🌱").slice(0,4);
+  s+=`<circle cx="700" cy="598" r="118" fill="#bbf7d0" stroke="#16a34a" stroke-width="4" stroke-dasharray="10 8"/>
+      <text x="700" y="668" text-anchor="middle" font-size="155">${esc(emoji)}</text>`;
+  const labelPos=[[470,486],[880,486],[470,688],[880,688]];
+  arr(d.poinPenting,4).forEach((p,i)=>{
+    const[px,py]=labelPos[i];
+    s+=`<rect x="${px}" y="${py}" width="252" height="56" rx="31" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>`;
+    s+=posterTeks(px+126,py+28,p,21,22,2,{bold:true,anchor:"middle",fill:"#075985",lh:24});});
+  const hasil=arr(d.hasil,2);
+  if(hasil.length){
+    s+=`<rect x="440" y="756" width="736" height="38" rx="12" fill="#fce7f3"/>`;
+    s+=posterTeks(808,782,"Hasilnya: "+hasil.join("  •  "),18,68,1,{bold:true,anchor:"middle",fill:"#9d174d"});}
+  /* D Ayo Mengamati */
+  s+=posterKotak(36,822,389,360,"D. Kegiatan 1: Mengamati","#0284c7","#f0f9ff");
+  s+=posterTeks(58,880,"Perhatikan gambar di atas!",20,34,1);
+  let yD=912;
+  arr(d.mengamati,4).forEach((q,i)=>{
+    const baris=posterWrap(q,32,3);
+    s+=`<text x="58" y="${yD}" font-size="21" font-weight="700" fill="#075985">${i+1}.</text>`;
+    s+=baris.map((b,j)=>`<text x="88" y="${yD+j*20}" font-size="18" fill="#1e293b">${esc(b)}</text>`).join("");
+    yD+=baris.length*20;
+    s+=`<text x="88" y="${yD+2}" font-size="20" fill="#64748b">Jawab: ..............................</text>`;
+    yD+=22;});
+  /* E Ayo Menanya & Mencoba */
+  s+=posterKotak(441,822,389,360,"E. Menanya & Mencoba","#16a34a","#f0fdf4");
+  s+=posterTeks(463,884,"Ayo Menanya: "+(d.menanya||"Tuliskan pertanyaanmu tentang materi ini!"),20,33,2);
+  s+=`<text x="463" y="940" font-size="20" fill="#64748b">1. ............................................</text>
+      <text x="463" y="968" font-size="20" fill="#64748b">2. ............................................</text>`;
+  s+=posterTeks(463,1006,"Ayo Mencoba — lengkapi!",20,32,1,{bold:true,fill:"#166534"});
+  s+=posterTeks(463,1038,d.mencobaJudul||"Lengkapilah:",20,33,1);
+  let yE=1070;
+  arr(d.mencoba,4).forEach((m,i)=>{
+    s+=posterTeks(463,yE,(i+1)+". "+(m?m+" ":"")+"........................",20,33,1);
+    yE+=28;});
+  /* F Ayo Menalar & Mengomunikasikan */
+  s+=posterKotak(846,822,358,360,"F. Kegiatan 3: Diskusi","#7c3aed","#f5f3ff");
+  s+=posterTeks(868,880,"Ayo Menalar: diskusi kelompok!",20,30,1);
+  let yF=918;
+  arr(d.menalar,3).forEach((q,i)=>{
+    const baris=posterWrap(q,26,3);
+    s+=`<text x="868" y="${yF}" font-size="21" font-weight="700" fill="#5b21b6">${i+1}.</text>`;
+    s+=baris.map((b,j)=>`<text x="898" y="${yF+j*21}" font-size="19" fill="#1e293b">${esc(b)}</text>`).join("");
+    yF+=baris.length*21+6;});
+  s+=`<rect x="868" y="1124" width="314" height="48" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>`;
+  s+=posterTeks(884,1148,d.mengomunikasikan||"Tuliskan hasil diskusi kelompokmu:",19,28,1,{bold:true,fill:"#5b21b6"});
+  s+=`<text x="884" y="1168" font-size="19" fill="#64748b">........................................</text>`;
+  /* G Uji Pemahaman */
+  s+=posterKotak(36,1198,600,362,"G. Kegiatan 4: Uji Pemahaman","#d97706","#fffbeb");
+  s+=posterTeks(58,1262,"Pilihlah jawaban yang paling tepat!",20,52,1,{bold:true,fill:"#92400e"});
+  let yG=1288;
+  arr(d.soalPG,5).forEach((so,i)=>{
+    const baris=posterWrap(so.soal,62,2);
+    s+=`<text x="58" y="${yG}" font-size="20" font-weight="700" fill="#92400e">${i+1}.</text>`;
+    s+=baris.map((b,j)=>`<text x="88" y="${yG+j*21}" font-size="18" fill="#1e293b">${esc(b)}</text>`).join("");
+    yG+=baris.length*21;
+    const opsi=arr(so.opsi,4).map((o,j)=>"abcd"[j]+". "+o).join("    ");
+    s+=posterTeks(88,yG,opsi,17,66,1);
+    yG+=23;});
+  /* H Kesimpulan */
+  s+=posterKotak(652,1198,272,362,"H. Kesimpulan","#059669","#ecfdf5");
+  s+=posterTeks(672,1262,"Lengkapilah kalimat berikut!",19,28,1);
+  let yH=1300;
+  arr(d.kesimpulan,4).forEach(k=>{
+    const baris=posterWrap(k,27,2);
+    s+=baris.map((b,j)=>`<text x="672" y="${yH+j*23}" font-size="19" fill="#1e293b">${esc(b)}</text>`).join("");
+    yH+=baris.length*23;
+    s+=`<text x="672" y="${yH+2}" font-size="19" fill="#64748b">................................</text>`;
+    yH+=32;});
+  /* I Refleksi Diri */
+  s+=posterKotak(940,1198,264,362,"I. Refleksi Diri","#db2777","#fdf2f8");
+  s+=posterTeks(956,1262,"Berilah tanda centang (✓) pada kolom yang sesuai!",18,27,2);
+  const tx=956,ty=1298,tw=232;
+  s+=`<rect x="${tx}" y="${ty}" width="${tw}" height="34" fill="#fbcfe8"/>
+      <text x="${tx+8}" y="${ty+24}" font-size="18" font-weight="700" fill="#9d174d">Pernyataan</text>
+      <text x="${tx+172}" y="${ty+24}" font-size="16" font-weight="700" fill="#9d174d">Ya</text>
+      <text x="${tx+198}" y="${ty+24}" font-size="16" font-weight="700" fill="#9d174d">Belum</text>`;
+  let yI=ty+34;
+  arr(d.refleksi,4).forEach(r=>{
+    const baris=posterWrap(r,18,3);const hh=Math.max(40,baris.length*18+6);
+    s+=`<rect x="${tx}" y="${yI}" width="${tw}" height="${hh}" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+        <line x1="${tx+168}" y1="${yI}" x2="${tx+168}" y2="${yI+hh}" stroke="#f9a8d4" stroke-width="2"/>
+        <line x1="${tx+200}" y1="${yI}" x2="${tx+200}" y2="${yI+hh}" stroke="#f9a8d4" stroke-width="2"/>`;
+    s+=baris.map((b,j)=>`<text x="${tx+8}" y="${yI+21+j*18}" font-size="15" fill="#1e293b">${esc(b)}</text>`).join("");
+    yI+=hh;});
+  /* Footer pesan */
+  s+=`<rect x="36" y="1580" width="760" height="140" rx="24" fill="#f59e0b" stroke="#92400e" stroke-width="5"/>
+      <rect x="52" y="1594" width="728" height="112" rx="18" fill="#fbbf24"/>`;
+  s+=`<text x="416" y="1634" text-anchor="middle" font-size="30" font-weight="900" fill="#7c2d12">Pesan Hari Ini:</text>`;
+  s+=posterTeks(416,1672,'"'+(d.pesanHariIni||"Selamat belajar, tetap semangat!")+'"',24,58,2,
+    {bold:true,anchor:"middle",fill:"#422006",lh:30});
+  s+=`<rect x="820" y="1580" width="384" height="140" rx="24" fill="#0284c7" stroke="#075985" stroke-width="5"/>`;
+  s+=`<text x="1012" y="1642" text-anchor="middle" font-size="40" font-weight="900" fill="#ffffff">Selamat Belajar</text>
+      <text x="1012" y="1692" text-anchor="middle" font-size="36" font-weight="900" fill="#fef08a">dan Tetap Semangat!</text>`;
+  s+=`</svg>`;
+  return s;
 }
 
 /* ---------- Generator AI Lainnya (alat per kebutuhan) ---------- */
