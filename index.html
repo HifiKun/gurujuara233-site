@@ -219,6 +219,20 @@ body.gelap .docCard.pilih{background:#172554;border-color:#2563eb}
 body.gelap .radioStatus label{color:#e2e8f0}
 @media print{#bottomNav{display:none!important}}
 
+/* ===== Halaman AI khusus: chat asisten, dimensi modul ===== */
+.chatBox{border:1px solid #e6eaf2;border-radius:16px;padding:14px;margin:14px 0;max-height:460px;overflow-y:auto;background:#f8fafc}
+.chatRow{display:flex;margin:8px 0}
+.chatRow.guru{justify-content:flex-end}
+.chatBubble{max-width:82%;border-radius:16px;padding:10px 14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.chatBubble.guru{background:#2563eb;color:#fff;border-bottom-right-radius:4px}
+.chatBubble.ai{background:#fff;border:1px solid #e6eaf2;color:#0f172a;border-bottom-left-radius:4px}
+.dimensiGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
+.dimensiItem{display:flex;align-items:center;gap:7px;margin:0;font-size:13.5px;font-weight:600;color:#0f172a;cursor:pointer;border:1px solid #e6eaf2;border-radius:10px;padding:9px 11px;background:#fff}
+.dimensiItem input{width:auto;transform:scale(1.25)}
+@media(max-width:820px){.dimensiGrid{grid-template-columns:repeat(2,1fr)}.chatBubble{max-width:94%}}
+body.gelap .chatBox{background:#0b1220;border-color:#1e293b}
+body.gelap .chatBubble.ai{background:#111a2e;border-color:#1e293b;color:#f1f5f9}
+body.gelap .dimensiItem{background:#111a2e;border-color:#1e293b;color:#e2e8f0}
 </style></head><body>
 
 <div id="loginWrap"><div class="loginCard">
@@ -301,10 +315,10 @@ const NAV=[
   {key:"laporan",label:"Pusat Cetak Laporan",page:"laporan"}]},
  {grup:"KECERDASAN BUATAN (AI)",items:[
   {key:"ai-generator",label:"Generator Perangkat Ajar AI",page:"perangkat",ai:true},
-  {key:"ai-modul",label:"Modul Ajar AI",page:"perangkat",jenis:"Modul Ajar",ai:true},
+  {key:"ai-modul",label:"Modul Ajar AI",page:"modul",ai:true},
   {key:"ai-asisten",label:"Asisten Guru AI",page:"asisten",ai:true},
-  {key:"ai-lkpd",label:"Generator LKPD AI",page:"perangkat",jenis:"LKPD",ai:true},
-  {key:"ai-lainnya",label:"Generator AI Lainnya",page:"perangkat",anchor:"genCards",ai:true}]},
+  {key:"ai-lkpd",label:"Generator LKPD AI",page:"lkpdai",ai:true},
+  {key:"ai-lainnya",label:"Generator AI Lainnya",page:"ailain",ai:true}]},
  {grup:"LAINNYA",items:[
   {key:"pengaturan",label:"Pengaturan",page:"pengaturan"}]}];
 const JUDUL={dashboard:"Dashboard",siswa:"Kelola Siswa",kartu:"Cetak Kartu QR",
@@ -312,7 +326,8 @@ mapel:"Kelola Mapel",perangkat:"Generator Perangkat Ajar AI",lkpd:"LKPD Interakt
 jadwal:"Jadwal Mengajar",admin:"Input Absensi",nilai:"Input Penilaian",
 agenda:"Agenda Mengajar",bimbingan:"Bimbingan Guru Wali",
 download:"Download Perangkat Ajar",laporan:"Pusat Cetak Laporan",
-asisten:"Asisten Guru AI",pengaturan:"Pengaturan"};
+asisten:"Asisten Guru AI",modul:"Modul Ajar AI",lkpdai:"Generator LKPD AI",
+ailain:"Generator AI Lainnya",pengaturan:"Pengaturan"};
 let NAVKEY="dashboard";
 let TOKEN=localStorage.getItem("gj_token")||"", USER=null, DEMO=false, PAGE="dashboard";
 /* Nomor urut render halaman: tiap pindah menu menaikkannya, sehingga hasil
@@ -660,7 +675,8 @@ function go(p,anchor){PAGE=p;
   const fn=({dashboard:pgDashboard,siswa:pgSiswa,kartu:pgKartu,mapel:pgMapel,
     perangkat:pgPerangkat,lkpd:pgLKPD,jadwal:pgJadwalBaru,admin:pgAdmin,nilai:pgNilai,
     agenda:pgAgenda,bimbingan:pgBimbingan,download:pgDownload,laporan:pgPusatCetak,
-    asisten:pgAsisten,pengaturan:pgPengaturan})[p];
+    asisten:pgAsisten,modul:pgModulAI,lkpdai:pgLkpdAI,ailain:pgAiLain,
+    pengaturan:pgPengaturan})[p];
   const r=fn(++RENDER_SEQ);
   if(anchor){const gulir=()=>{const el=document.getElementById(anchor);
     if(el)el.scrollIntoView({behavior:"smooth",block:"start"})};
@@ -4183,42 +4199,288 @@ function cetakDocTersimpan(id){
     `<pre>${esc(d.isi||"")}</pre>`+ttdLaporan(),false);
 }
 
-/* ---------- Asisten Guru AI ---------- */
+/* ---------- Asisten Guru AI (tanya-jawab chat) ---------- */
+let asRiwayat=[];
+const AS_CONTOH=[
+ "Buatkan ide kegiatan pembuka 10 menit yang seru untuk materi ini",
+ "Jelaskan materi ini dengan bahasa sederhana untuk siswa",
+ "Buatkan 5 contoh soal latihan beserta kunci jawabannya",
+ "Bagaimana mengatasi siswa yang sulit fokus saat pembelajaran?",
+ "Buatkan contoh LKPD sederhana untuk materi ini"];
 async function pgAsisten(seq){
   seq=seq??++RENDER_SEQ;
   await muatMapel();
   if(seq!==RENDER_SEQ)return;
-  $ ("page").innerHTML=`<div class="card"><h3>Asisten Guru AI ✨</h3>
-  <p class="muted">Tanya apa saja seputar pembelajaran Kurikulum Merdeka: ide kegiatan, penjelasan materi,
-  contoh soal, strategi mengatasi siswa, dan lain-lain. Dijawab model Gemini.</p>
-  <div class="col2"><div><label>Kelas (bila relevan)</label><select id="asKelas">${kelasOpts()}</select></div>
+  $("page").innerHTML=`<div class="card"><h3>Asisten Guru AI ✨</h3>
+  <p class="muted">Tanya-jawab langsung dengan Gemini seputar pembelajaran Kurikulum Merdeka:
+  ide kegiatan, penjelasan materi, contoh soal, strategi mengatasi siswa, dan lain-lain.
+  Riwayat percakapan di halaman ini ikut dikirim agar jawabannya nyambung.</p>
+  <div class="col2"><div><label>Kelas (bila relevan)</label><select id="asKelas">${kelasOpts("4")}</select></div>
   <div><label>Mata Pelajaran (bila relevan)</label><input id="asMapel" list="dlMapel" placeholder="mis. IPAS"></div></div>
   ${datalistMapel()}
+  <label>Contoh pertanyaan cepat</label>
+  <p class="row">${AS_CONTOH.map((c,i)=>`<button class="btn2" onclick="contohAsisten(${i})">${esc(c)}</button>`).join("")}</p>
+  <div id="asChat" class="chatBox"></div>
   <label>Pertanyaan / Permintaan</label>
-  <textarea id="asTanya" rows="4" placeholder="mis. Buatkan ide kegiatan pembuka 10 menit untuk materi fotosintesis kelas 4 yang seru"></textarea>
-  <p><button class="btn" id="asBtn" onclick="tanyaAsisten()">✨ Tanya Gemini</button></p>
-  <div id="asOut"></div></div>`;
+  <textarea id="asTanya" rows="3" placeholder="Tulis pertanyaanmu di sini, lalu klik Tanya Gemini (Enter untuk kirim)"
+   onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();kirimAsisten()}"></textarea>
+  <p class="row"><button class="btn" id="asBtn" onclick="kirimAsisten()">✨ Tanya Gemini</button>
+  <button class="btn2" onclick="asRiwayat=[];renderChatAsisten()">Bersihkan Percakapan</button>
+  <span id="asAksi"></span></p></div>`;
+  renderChatAsisten();
 }
-async function tanyaAsisten(){
+function contohAsisten(i){
+  const mapel=$("asMapel").value.trim();
+  $("asTanya").value=AS_CONTOH[i]+(mapel?" ("+mapel+" kelas "+$("asKelas").value+")":"");
+  $("asTanya").focus();
+}
+function renderChatAsisten(){
+  const box=$("asChat");if(!box)return;
+  box.innerHTML=asRiwayat.length?asRiwayat.map(m=>
+    `<div class="chatRow ${m.peran}"><div class="chatBubble ${m.peran}">
+     <b>${m.peran==="guru"?"🧑‍🏫 Kamu":"✨ Gemini"}</b><div>${esc(m.teks)}</div></div></div>`).join("")
+    :'<p class="muted">Belum ada percakapan. Tulis pertanyaan di bawah atau klik contoh pertanyaan cepat.</p>';
+  box.scrollTop=box.scrollHeight;
+}
+async function kirimAsisten(){
   const tanya=$("asTanya").value.trim();
   if(!tanya){alert("Pertanyaan belum diisi.");$("asTanya").focus();return}
+  const kelas=$("asKelas").value,mapel=$("asMapel").value.trim()||"-";
+  asRiwayat.push({peran:"guru",teks:tanya});
+  $("asTanya").value="";renderChatAsisten();
   $("asBtn").disabled=true;
-  $("asOut").innerHTML='<p class="muted">⏳ Gemini sedang menyusun jawaban, tunggu sebentar...</p>';
+  asRiwayat.push({peran:"ai",teks:"⏳ Gemini sedang menyusun jawaban, tunggu sebentar..."});
+  renderChatAsisten();
+  const riwayatSingkat=asRiwayat.slice(0,-2).slice(-6)
+    .map(m=>(m.peran==="guru"?"Guru: ":"Gemini: ")+m.teks).join("\n");
   try{
-    const isi=await apiRaw("generateAI",TOKEN,"Jawaban Asisten Guru AI",$("asKelas").value,
-      $("asMapel").value.trim()||"-",tanya,"-",
-      "Jawab langsung pertanyaan/permintaan guru ini dengan praktis dan siap pakai, bukan format dokumen resmi: "+tanya);
-    lastDoc={jenis:"Asisten Guru AI",kelas:$("asKelas").value,
-      mapel:$("asMapel").value.trim()||"-",materi:tanya.slice(0,80),isi};
-    $("asOut").innerHTML=`<div class="doc">${esc(isi)}</div>
-    <p class="row no-print"><button class="btn" onclick="simpanDocAsisten()">Simpan ke Server</button>
-    <button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Jawaban tersalin.')">Salin</button>
-    <button class="btn2" onclick="window.print()">Cetak / PDF</button></p>`;
-  }catch(e){$("asOut").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+"</p>"}
-  $("asBtn").disabled=false;
+    const isi=await apiRaw("generateAI",TOKEN,"Jawaban Asisten Guru AI",kelas,mapel,tanya,"-",
+      "Ini percakapan tanya-jawab dengan guru, bukan dokumen resmi. "+
+      "Jawab langsung, praktis, dan siap pakai dalam Bahasa Indonesia.\n"+
+      (riwayatSingkat?"Riwayat percakapan sebelumnya:\n"+riwayatSingkat+"\n":"")+
+      "Pertanyaan guru sekarang: "+tanya);
+    asRiwayat[asRiwayat.length-1]={peran:"ai",teks:isi};
+    lastDoc={jenis:"Asisten Guru AI",kelas,mapel,materi:tanya.slice(0,80),isi};
+    $("asAksi").innerHTML=`<button class="btn2" onclick="simpanDocAsisten()">💾 Simpan Jawaban Terakhir</button>
+    <button class="btn2" onclick="navigator.clipboard.writeText(lastDoc.isi);alert('Jawaban tersalin.')">Salin Jawaban Terakhir</button>`;
+  }catch(e){
+    asRiwayat[asRiwayat.length-1]={peran:"ai",teks:"⚠️ "+e.message};
+  }
+  renderChatAsisten();
+  const b=$("asBtn");if(b)b.disabled=false;
 }
 async function simpanDocAsisten(){
   await api("save",TOKEN,"Dokumen",lastDoc);alert("Jawaban tersimpan di Download Perangkat Ajar.");
+}
+
+/* ---------- Bantuan bersama halaman AI khusus ---------- */
+function idnDasar(jenis,kelas,mapel,materi,alokasi){
+  return{jenis,kelas,fase:faseKelas(kelas),mapel:mapel||"-",
+    semester:semesterKini(),ta:tahunAjaranKini(),alokasi:alokasi||"-",jp:"",
+    materi:materi||"-",guru:atur("guruPengampu",USER.nama),nipGuru:atur("nipGuru",""),
+    kota:atur("kotaTtd","Ussu"),tgl:new Date().toISOString().slice(0,10),
+    kepala:atur("kepala","PATMAWATI, S.Hi.,M.Si."),nipKepala:atur("nipKepala","")};
+}
+async function generateKeDocOut(btnId,idn,konteks){
+  const btn=$(btnId);if(btn)btn.disabled=true;
+  $("docOut").innerHTML='<p class="muted">⏳ Gemini sedang menyusun '+esc(idn.jenis)+', tunggu sebentar...</p>';
+  try{
+    const isi=await apiRaw("generateAI",TOKEN,idn.jenis,idn.kelas,idn.mapel,
+      idn.materi,idn.alokasi,konteks);
+    tampilDocGen(idn,isi);
+  }catch(e){$("docOut").innerHTML='<p style="color:#b91c1c;font-weight:700">'+esc(e.message)+"</p>"}
+  const b=$(btnId);if(b)b.disabled=false;
+}
+
+/* ---------- Modul Ajar AI (Deep Learning, per pertemuan) ---------- */
+const DIMENSI_LULUSAN=["Keimanan dan Ketakwaan","Kewargaan","Penalaran Kritis",
+ "Kreativitas","Kolaborasi","Kemandirian","Kesehatan","Komunikasi"];
+async function pgModulAI(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  const p=await api("getPengaturan",TOKEN).catch(()=>({}));
+  if(seq!==RENDER_SEQ)return;
+  PENGATURAN=p;
+  $("page").innerHTML=`<div class="card"><h3>Modul Ajar AI — Deep Learning ✨</h3>
+  <p class="muted">Halaman khusus menyusun Modul Ajar Deep Learning per pertemuan dengan Gemini:
+  tujuan pembelajaran, kegiatan pendahuluan–inti–penutup, asesmen, dan refleksi tiap pertemuan.</p>
+  <div class="col2">
+  <div><label>Kelas</label><select id="moKelas" onchange="$('moFase').value=faseKelas(this.value)">${kelasOpts("4")}</select></div>
+  <div><label>Fase</label><input id="moFase" value="Fase B"></div>
+  <div><label>Mata Pelajaran</label><input id="moMapel" list="dlMapel" placeholder="mis. IPAS"></div>
+  <div><label>Materi / Topik</label><input id="moMateri" placeholder="mis. Fotosintesis"></div>
+  <div><label>Jumlah Pertemuan</label><select id="moPertemuan">
+    ${[1,2,3,4,5].map(n=>`<option ${n===2?"selected":""}>${n}</option>`).join("")}</select></div>
+  <div><label>Alokasi Waktu per Pertemuan</label><input id="moAlokasi" placeholder="mis. 2 x 35 menit"></div>
+  <div><label>Semester</label><select id="moSemester"><option ${semesterKini()==="Ganjil"?"selected":""}>Ganjil</option>
+  <option ${semesterKini()==="Genap"?"selected":""}>Genap</option></select></div>
+  <div><label>Tahun Ajaran</label><input id="moTA" value="${tahunAjaranKini()}"></div>
+  </div>${datalistMapel()}
+  <label>Dimensi Profil Lulusan yang Dituju (boleh pilih lebih dari satu)</label>
+  <div class="dimensiGrid">${DIMENSI_LULUSAN.map(d=>
+    `<label class="dimensiItem"><input type="checkbox" name="moDimensi" value="${esc(d)}"> ${esc(d)}</label>`).join("")}</div>
+  <label>Catatan Tambahan (opsional)</label>
+  <textarea id="moCatatan" rows="2" placeholder="mis. siswa suka belajar di luar kelas, media yang tersedia hanya papan tulis dan gambar cetak"></textarea>
+  <p class="row"><button class="btn" id="moBtn" style="font-size:16px;padding:14px 26px"
+   onclick="buatModulAI()">✨ Generate Modul Ajar dengan Gemini</button></p>
+  <div id="docOut"></div></div>`;
+}
+async function buatModulAI(){
+  const kelas=$("moKelas").value,mapel=$("moMapel").value.trim(),
+    materi=$("moMateri").value.trim(),pertemuan=Number($("moPertemuan").value)||1,
+    alokasi=$("moAlokasi").value.trim()||"-";
+  if(!materi){alert("Isi Materi / Topik dulu sebelum generate.");$("moMateri").focus();return}
+  const dimensi=[...document.querySelectorAll('input[name="moDimensi"]:checked')].map(x=>x.value);
+  const idn=idnDasar("Modul Ajar",kelas,mapel,materi,alokasi+" per pertemuan");
+  idn.fase=$("moFase").value;idn.semester=$("moSemester").value;idn.ta=$("moTA").value.trim();
+  const konteks=
+    "Susun Modul Ajar Deep Learning (pembelajaran mendalam: mindful, meaningful, joyful) untuk "+
+    pertemuan+" pertemuan, alokasi "+alokasi+" per pertemuan, semester "+idn.semester+
+    " tahun ajaran "+idn.ta+".\n"+
+    (dimensi.length?"Dimensi Profil Lulusan yang dituju: "+dimensi.join(", ")+".\n":"")+
+    ($("moCatatan").value.trim()?"Catatan guru: "+$("moCatatan").value.trim()+"\n":"")+
+    "Struktur wajib: (1) Tujuan Pembelajaran; (2) Dimensi Profil Lulusan; "+
+    "(3) Sarana, media, dan sumber belajar; (4) untuk SETIAP pertemuan 1 sampai "+pertemuan+
+    " tuliskan terpisah: tujuan pertemuan, kegiatan Pendahuluan, kegiatan Inti "+
+    "(pengalaman belajar memahami–mengaplikasi–merefleksi, prinsip mindful/meaningful/joyful), "+
+    "kegiatan Penutup, dan asesmen formatif pertemuan itu; "+
+    "(5) Asesmen sumatif dan rubrik singkat; (6) Refleksi guru dan tindak lanjut; "+
+    "(7) Diferensiasi untuk siswa yang membutuhkan dukungan dan pengayaan. "+
+    "Bagian identitas tidak perlu diulang karena sudah ditampilkan terpisah.";
+  await generateKeDocOut("moBtn",idn,konteks);
+}
+
+/* ---------- Generator LKPD AI (interaktif / cetak) ---------- */
+async function pgLkpdAI(seq){
+  seq=seq??++RENDER_SEQ;
+  await muatMapel();
+  if(seq!==RENDER_SEQ)return;
+  $("page").innerHTML=`<div class="card"><h3>Generator LKPD AI ✨</h3>
+  <p class="muted">Buat Lembar Kerja Peserta Didik dengan bantuan Gemini. Isi form ini,
+  lalu pilih jenis LKPD yang mau dibuat.</p>
+  <div class="col2">
+  <div><label>Kelas</label><select id="lkAiKelas">${kelasOpts("4")}</select></div>
+  <div><label>Mata Pelajaran</label><input id="lkAiMapel" list="dlMapel" placeholder="mis. IPAS"></div>
+  <div><label>Materi / Topik</label><input id="lkAiMateri" placeholder="mis. Fotosintesis"></div>
+  <div><label>Jumlah Soal / Kegiatan</label><select id="lkAiJumlah">
+    <option>5</option><option selected>10</option><option>15</option></select></div>
+  </div>${datalistMapel()}
+  <div class="docGrid" style="grid-template-columns:repeat(2,1fr)">
+   <div class="docCard"><span class="ic ic-violet">${ikonSvg("ai")}</span>
+    <h4>📱 LKPD Interaktif</h4>
+    <p>Soal dibuatkan AI, siswa mengerjakan lewat link di HP/laptop tanpa login,
+    nilai dihitung otomatis dan hasilnya tersimpan. Kamu bisa mengedit soalnya dulu sebelum disimpan.</p>
+    <p><button class="btn" onclick="mulaiLkpdInteraktifAI()">✨ Buat LKPD Interaktif dengan AI</button></p></div>
+   <div class="docCard"><span class="ic ic-amber">${ikonSvg("cetak")}</span>
+    <h4>🖨️ LKPD Cetak</h4>
+    <p>Dokumen LKPD berkop siap cetak: petunjuk, kegiatan mengamati–menanya–mencoba–menalar–
+    mengomunikasikan, soal latihan, dan refleksi. Bisa disimpan, disalin, dicetak, atau diunduh Word.</p>
+    <p><button class="btn" id="lkCetakBtn" onclick="buatLkpdCetakAI()">✨ Buat LKPD Cetak dengan AI</button></p></div>
+  </div>
+  <div id="docOut"></div></div>`;
+}
+function mulaiLkpdInteraktifAI(){
+  const kelas=$("lkAiKelas").value,mapel=$("lkAiMapel").value.trim(),
+    materi=$("lkAiMateri").value.trim(),jumlah=$("lkAiJumlah").value;
+  if(!materi){alert("Isi Materi / Topik dulu sebelum membuat LKPD.");$("lkAiMateri").focus();return}
+  buatLKPD();
+  $("lkJudul").value="LKPD "+materi;
+  $("lkKelas").value=kelas;
+  $("lkMapel").value=mapel;
+  $("lkMateri").value=materi;
+  $("lkJumlahAI").value=jumlah;
+  buatSoalAI();
+}
+async function buatLkpdCetakAI(){
+  const kelas=$("lkAiKelas").value,mapel=$("lkAiMapel").value.trim(),
+    materi=$("lkAiMateri").value.trim(),jumlah=Number($("lkAiJumlah").value)||10;
+  if(!materi){alert("Isi Materi / Topik dulu sebelum membuat LKPD.");$("lkAiMateri").focus();return}
+  const idn=idnDasar("LKPD",kelas,mapel,materi,"-");
+  const konteks=
+    "Susun LKPD (Lembar Kerja Peserta Didik) siap cetak untuk siswa kelas "+kelas+
+    " materi "+materi+". Struktur wajib: judul LKPD; kolom identitas siswa (Nama, Kelas, Tanggal); "+
+    "petunjuk pengerjaan yang sederhana; tujuan kegiatan; alat dan bahan bila perlu; "+
+    "kegiatan berurutan AYO MENGAMATI, AYO MENANYA, AYO MENCOBA, AYO MENALAR, AYO MENGOMUNIKASIKAN "+
+    "dengan ruang jawaban bertitik-titik; "+jumlah+" soal latihan campuran (pilihan ganda, isian, uraian singkat) "+
+    "tanpa kunci jawaban di lembar siswa; refleksi siswa di akhir; "+
+    "lalu kunci jawaban dan pedoman penskoran terpisah di halaman terakhir untuk guru. "+
+    "Jangan cantumkan alokasi waktu. Bahasa sederhana sesuai anak kelas "+kelas+". "+
+    "Bagian identitas sekolah tidak perlu diulang karena sudah ditampilkan terpisah.";
+  await generateKeDocOut("lkCetakBtn",idn,konteks);
+}
+
+/* ---------- Generator AI Lainnya (alat per kebutuhan) ---------- */
+const ALAT_AI=[
+ {key:"kisi",judul:"Kisi-Kisi Soal",desk:"Kisi-kisi asesmen: materi, indikator, level kognitif, bentuk dan nomor soal.",
+  khususLabel:"Jumlah Soal dan Bentuknya",khususTipe:"input",
+  khususPlaceholder:"mis. 20 soal: 15 pilihan ganda, 5 uraian",
+  prompt:k=>"Susun kisi-kisi soal asesmen dalam bentuk tabel teks (kolom: No, Materi, Indikator Soal, Level Kognitif C1-C6, Bentuk Soal, Nomor Soal). "+(k?"Ketentuan guru: "+k+". ":"")+"Indikator harus terukur dan sesuai materi."},
+ {key:"soal",judul:"Soal & Kunci Jawaban",desk:"Paket soal asesmen lengkap dengan kunci jawaban dan pedoman penskoran.",
+  khususLabel:"Jumlah Soal dan Tingkat Kesulitan",khususTipe:"input",
+  khususPlaceholder:"mis. 15 soal, campuran mudah-sedang-sulit",
+  prompt:k=>"Susun paket soal asesmen siap pakai. "+(k?"Ketentuan guru: "+k+". ":"")+"Campur pilihan ganda, isian singkat, dan uraian. Tulis semua soal dulu, lalu kunci jawaban dan pedoman penskoran terpisah di bagian akhir."},
+ {key:"rubrik",judul:"Rubrik Penilaian",desk:"Rubrik penilaian sikap, pengetahuan, keterampilan, atau proyek dengan kriteria dan skor.",
+  khususLabel:"Jenis Penilaian",khususTipe:"select",
+  khususOpsi:["Pengetahuan","Keterampilan","Sikap","Proyek / Produk"],
+  prompt:k=>"Susun rubrik penilaian "+(k||"pengetahuan")+" dalam bentuk tabel teks (kolom: Kriteria, Skor 4, Skor 3, Skor 2, Skor 1) beserta cara menghitung nilai akhir. Jangan cantumkan alokasi waktu."},
+ {key:"jurnal",judul:"Jurnal Refleksi Guru",desk:"Jurnal refleksi setelah pembelajaran: keberhasilan, kendala, dan tindak lanjut.",
+  khususLabel:"Catatan Kejadian di Kelas",khususTipe:"textarea",
+  khususPlaceholder:"mis. siswa antusias saat percobaan, tetapi waktu diskusi kurang dan 5 siswa belum selesai",
+  prompt:k=>"Susun jurnal refleksi guru setelah pembelajaran. "+(k?"Catatan kejadian dari guru: "+k+". ":"")+"Struktur: ringkasan pembelajaran, yang berjalan baik, kendala yang dihadapi, analisis penyebab, rencana tindak lanjut konkret untuk pertemuan berikutnya."},
+ {key:"cp",judul:"Analisis CP",desk:"Analisis Capaian Pembelajaran per elemen menjadi tujuan-tujuan pembelajaran.",
+  khususLabel:"Capaian Pembelajaran (tempel dari dokumen resmi)",khususTipe:"textarea",
+  khususPlaceholder:"Tempel CP mata pelajaran dan fase ini di sini...",
+  prompt:k=>"Analisis Capaian Pembelajaran berikut per elemen: uraikan kompetensi dan lingkup materi, lalu turunkan menjadi Tujuan Pembelajaran (TP) yang terukur dan berurutan. "+(k?"CP dari guru:\n"+k:"CP belum ditempel guru; gunakan CP umum mata pelajaran dan fase ini menurut Kurikulum Merdeka, dan beri catatan agar guru memeriksa dokumen resmi.")},
+ {key:"kktp",judul:"KKTP",desk:"Kriteria Ketercapaian Tujuan Pembelajaran dengan rubrik dan interval nilai.",
+  khususLabel:"Tujuan Pembelajaran yang Dinilai",khususTipe:"textarea",
+  khususPlaceholder:"mis. Siswa mampu menjelaskan proses fotosintesis dan faktor yang memengaruhinya",
+  prompt:k=>"Susun KKTP (Kriteria Ketercapaian Tujuan Pembelajaran). "+(k?"Tujuan pembelajaran dari guru: "+k+". ":"")+"Gunakan pendekatan rubrik deskripsi kriteria (belum berkembang, mulai berkembang, berkembang sesuai harapan, sangat berkembang) dan interval nilai, beserta tindak lanjut untuk tiap kategori."}];
+async function pgAiLain(seq){
+  seq=seq??++RENDER_SEQ;
+  if(seq!==RENDER_SEQ)return;
+  $("page").innerHTML=`<div class="card"><h3>Generator AI Lainnya ✨</h3>
+  <p class="muted">Alat AI per kebutuhan guru. Klik satu kartu untuk membuka generator khusus alat itu —
+  form dan perintahnya berbeda-beda, bukan generator umum.</p>
+  <div class="docGrid">${ALAT_AI.map((a,i)=>`
+   <button class="docCard" onclick="bukaAlatAI('${a.key}')">
+   <span class="ic ${["ic-blue","ic-green","ic-violet","ic-amber","ic-pink","ic-cyan"][i%6]}">${ikonSvg("ai")}</span>
+   <h4>${esc(a.judul)}</h4><p>${esc(a.desk)}</p></button>`).join("")}</div></div>`;
+}
+async function bukaAlatAI(key){
+  const alat=ALAT_AI.find(a=>a.key===key);if(!alat)return;
+  const seq=++RENDER_SEQ;
+  await muatMapel();
+  if(seq!==RENDER_SEQ)return;
+  $("pageTitle").textContent=alat.judul+" AI";
+  const khusus=alat.khususTipe==="select"
+    ?`<select id="alatKhusus">${alat.khususOpsi.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`
+    :alat.khususTipe==="textarea"
+    ?`<textarea id="alatKhusus" rows="4" placeholder="${esc(alat.khususPlaceholder||"")}"></textarea>`
+    :`<input id="alatKhusus" placeholder="${esc(alat.khususPlaceholder||"")}">`;
+  $("page").innerHTML=`<div class="card"><h3>${esc(alat.judul)} AI ✨</h3>
+  <p class="muted">${esc(alat.desk)}</p>
+  <div class="col2">
+  <div><label>Kelas</label><select id="alatKelas">${kelasOpts("4")}</select></div>
+  <div><label>Mata Pelajaran</label><input id="alatMapel" list="dlMapel" placeholder="mis. IPAS"></div>
+  <div><label>Materi / Topik</label><input id="alatMateri" placeholder="mis. Fotosintesis"></div>
+  </div>${datalistMapel()}
+  <label>${esc(alat.khususLabel)}</label>${khusus}
+  <p class="row"><button class="btn" id="alatBtn" style="font-size:16px;padding:14px 26px"
+   onclick="buatAlatAI('${alat.key}')">✨ Generate ${esc(alat.judul)} dengan Gemini</button>
+  <button class="btn2" onclick="pgAiLain()">⬅ Alat Lainnya</button></p>
+  <div id="docOut"></div></div>`;
+  window.scrollTo(0,0);
+}
+async function buatAlatAI(key){
+  const alat=ALAT_AI.find(a=>a.key===key);if(!alat)return;
+  const kelas=$("alatKelas").value,mapel=$("alatMapel").value.trim(),
+    materi=$("alatMateri").value.trim(),khusus=$("alatKhusus").value.trim();
+  if(!materi&&!khusus){alert("Isi Materi / Topik atau kolom khusus dulu sebelum generate.");$("alatMateri").focus();return}
+  const idn=idnDasar(alat.judul,kelas,mapel,materi,"-");
+  const konteks=alat.prompt(khusus)+
+    " Hasil harus spesifik untuk kelas "+kelas+", mata pelajaran "+(mapel||"-")+
+    ", materi "+(materi||"-")+". Bagian identitas tidak perlu diulang karena sudah ditampilkan terpisah.";
+  await generateKeDocOut("alatBtn",idn,konteks);
 }
 
 
